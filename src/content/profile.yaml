@@ -68,16 +68,6 @@ kanan:
       target: "#people"
       label: "The People"
 
-  digitalNote:
-    title: "A note about Digital Kanan"
-    body:
-      - >-
-        At some point there'll be a digital version of me on this page — one you can actually
-        talk to about the research, the projects, or the sketches in the margins. It'll say
-        "I", because it'll be me, just the digital version.
-      - >-
-        It isn't built yet. I'd rather leave an empty chair here than put a fake one in it.
-
   seo:
     title: "Kanan Mittal — research notebook"
     description: >-

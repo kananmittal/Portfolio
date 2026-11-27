@@ -67,6 +67,14 @@
     Mentors, collaborators, other students stuck on the same questions. Most of what I've done
     so far started with a conversation.
 
+- id: d-digital
+  kind: direction
+  title: Build a digital me
+  body: >-
+    Someday this notebook should be able to talk back — a digital version of me that can walk
+    you through the research in my own voice, and say so honestly when it doesn't know
+    something. It isn't built yet, and I'd rather not fake it.
+
 - id: i-researchers
   kind: invitation
   title: Researchers

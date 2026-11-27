@@ -105,18 +105,6 @@ const cvOk = publicFileExists(p.cv);
         </ul>
       </nav>
 
-      <aside class="digital card" aria-labelledby="digital-heading" data-reveal>
-        <span class="tape digital__tape" aria-hidden="true"></span>
-        <p class="label digital__label">not built yet</p>
-        <h3 id="digital-heading" class="digital__title">{p.digitalNote.title}</h3>
-        {p.digitalNote.body.map((para) => <p set:html={inline(para)} />)}
-        <div class="digital__chair" aria-hidden="true">
-          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M24 12 L24 46 M24 46 L60 46 M24 30 L52 30 Q56 30 56 26 L56 12" />
-            <path d="M28 46 L26 70 M56 46 L58 70 M24 46 Q22 52 22 56" />
-          </svg>
-        </div>
-      </aside>
     </div>
 
     <div class="intro__doodle" aria-hidden="true">
@@ -241,8 +229,7 @@ const cvOk = publicFileExists(p.cv);
   }
   @media (min-width: 820px) {
     .intro__cards {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      align-items: start;
+      max-width: 40rem;
     }
   }
 
@@ -287,43 +274,6 @@ const cvOk = publicFileExists(p.cv);
   }
   .begin__link:hover {
     text-decoration: underline;
-  }
-
-  /* the sticky note */
-  .digital {
-    background: linear-gradient(180deg, rgb(106 86 130 / 0.09), rgb(106 86 130 / 0.05)), var(--paper-card);
-    padding: 1.7rem 1.5rem 1.3rem;
-    transform: rotate(-0.8deg);
-    border-color: rgb(106 86 130 / 0.22);
-  }
-  .digital__tape {
-    top: -0.7rem;
-    right: 1.5rem;
-    transform: rotate(4deg);
-  }
-  .digital__label {
-    color: var(--violet);
-    margin: 0 0 0.4rem;
-  }
-  .digital__title {
-    font-size: var(--step-1);
-    font-weight: 520;
-    margin-bottom: 0.7rem;
-  }
-  .digital p {
-    font-size: 0.98rem;
-    color: var(--ink-soft);
-  }
-  .digital p:last-of-type {
-    font-style: italic;
-    color: var(--ink);
-  }
-  .digital__chair {
-    width: 3.2rem;
-    color: var(--violet);
-    opacity: 0.75;
-    margin-left: auto;
-    margin-top: -0.4rem;
   }
 
   .intro__doodle {

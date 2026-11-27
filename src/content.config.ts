@@ -59,7 +59,6 @@ const profile = defineCollection({
     whereToBegin: z.array(
       z.object({ prompt: z.string(), target: z.string(), label: z.string() }),
     ),
-    digitalNote: z.object({ title: z.string(), body: z.array(z.string()) }),
     seo: z.object({ title: z.string(), description: z.string() }),
   }),
 });

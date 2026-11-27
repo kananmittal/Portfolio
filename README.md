@@ -50,7 +50,7 @@ npm test           # type-check + build + verify, all in one
 
 ```
 src/content/              ← EVERYTHING THE SITE SAYS. Edit these.
-  profile.yaml            name, intro, links, portrait, "where to begin", Digital Kanan note
+  profile.yaml            name, intro, links, portrait, "where to begin"
   sections.yaml           opening lines of each of the five sections
   publications.yaml       papers (with DOI, abstract, margin note, code link)
   projects.yaml           research code, systems, community work
@@ -280,4 +280,4 @@ all text at WCAG AA contrast.
 `persona/` holds the specification for a future conversational version of Kanan — how it
 speaks, what it knows, where its boundaries are, and how visitor data must be handled.
 **It is a design document, not a working system**: nothing on the site is connected to an
-AI API, and the site says so plainly. See `persona/README.md`.
+AI API, and the site says so plainly (The Next Chapter: "Build a digital me"). See `persona/README.md`.

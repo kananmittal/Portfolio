@@ -4,7 +4,7 @@ The specification for **Digital Kanan** — a future conversational version of K
 could welcome visitors to the site and talk about her work in her own first-person voice.
 
 **Nothing here is live.** No AI API is connected, no model is trained, and the site doesn't
-pretend otherwise (it says "not built yet" in the introduction). These files are design
+pretend otherwise (The Next Chapter lists it as something not built yet). These files are design
 documents, kept in the repo so the decisions travel with the code. They are not part of the
 built site and are never deployed.
 

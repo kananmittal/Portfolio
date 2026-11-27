@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -34,16 +34,19 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      # origin + base path come from the repo's Pages settings, so the same
+      # workflow works for kananmittal.github.io and for a project repo.
+      # Exported once so Build and Verify both see them.
+      - name: Export site URL and base path
+        run: |
+          echo "SITE_URL=${{ steps.pages.outputs.origin }}" >> "$GITHUB_ENV"
+          echo "BASE_PATH=${{ steps.pages.outputs.base_path }}" >> "$GITHUB_ENV"
+
       - name: Install
         run: npm ci
 
       - name: Build
         run: npm run build
-        env:
-          # origin + base path come from the repo's Pages settings, so the same
-          # workflow works for kananmittal.github.io and for a project repo.
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Verify build output
         run: npm run verify

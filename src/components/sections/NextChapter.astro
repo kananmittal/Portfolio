@@ -1,0 +1,261 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import SectionHead from '../SectionHead.astro';
+import Sketch from '../Sketch.astro';
+import { fileOrder, inline, isPublic, themeNames } from '../../lib/site';
+
+const head = (await getEntry('sections', 'next'))!.data;
+const profile = (await getEntry('profile', 'kanan'))!.data;
+const all = (await getCollection('directions')).filter(isPublic).sort(fileOrder('directions.yaml'));
+const questions = all.filter((d) => d.data.kind === 'question');
+const directions = all.filter((d) => d.data.kind === 'direction');
+const invitations = all.filter((d) => d.data.kind === 'invitation');
+---
+
+<section id="next-chapter" class="chapter next" aria-labelledby="next-heading">
+  <div class="page">
+    <SectionHead id="next-heading" number={head.number} title={head.title} kicker={head.kicker} lede={head.lede} aside={head.aside} />
+
+    <div class="qsheet graph" data-reveal>
+      <div class="qsheet__head">
+        <h3 id="open-questions">Open questions</h3>
+        <p class="hand qsheet__sub">the ones I can’t stop poking at</p>
+        <div class="qsheet__mark" aria-hidden="true"><Sketch name="question" draw stroke={2} /></div>
+      </div>
+      <ol class="questions">
+        {
+          questions.map((q, i) => (
+            <li class="q">
+              <span class="q__num hand" aria-hidden="true">
+                {i + 1}.
+              </span>
+              <div>
+                <p class="q__title" set:html={inline(q.data.title)} />
+                {q.data.body && <p class="q__body" set:html={inline(q.data.body)} />}
+                {q.data.themes.length > 0 && (
+                  <p class="q__themes mono">
+                    <span class="visually-hidden">Related areas: </span>
+                    {q.data.themes.map((t) => themeNames[t] ?? t).join(' · ')}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="subhead">
+      <span class="label">3.2</span>
+      <h3 id="directions">Where I’d like to go</h3>
+    </div>
+    <div class="dirs">
+      {
+        directions.map((d, i) => (
+          <article class="dir" data-reveal>
+            <p class="label dir__n">{String(i + 1).padStart(2, '0')}</p>
+            <h4 class="dir__title">{d.data.title}</h4>
+            {d.data.body && <p set:html={inline(d.data.body)} />}
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="subhead">
+      <span class="label">3.3</span>
+      <h3 id="conversation">Where a conversation could start</h3>
+    </div>
+    <div class="talk">
+      <ul class="invites">
+        {
+          invitations.map((d) => (
+            <li data-reveal>
+              <h4 class="invites__who">{d.data.title}</h4>
+              {d.data.body && <p set:html={inline(d.data.body)} />}
+            </li>
+          ))
+        }
+      </ul>
+
+      <aside class="reach card" aria-labelledby="reach-heading" data-reveal>
+        <span class="tape reach__tape" aria-hidden="true"></span>
+        <h4 id="reach-heading" class="reach__title">Talk to the real me</h4>
+        <p>
+          The quickest way to reach me is LinkedIn. If it’s about research, tell me what you’re working on — I’m much better at
+          conversations that start with a question.
+        </p>
+        <ul class="link-row">
+          {
+            profile.links.map((l) => (
+              <li>
+                <a class="ink-link" href={l.url} rel="noopener">
+                  {l.label}
+                  <span class="arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+          {
+            profile.email && (
+              <li>
+                <a class="ink-link" href={`mailto:${profile.email}`}>
+                  {profile.email}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+        <div class="reach__plane" aria-hidden="true"><Sketch name="plane" draw /></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .qsheet {
+    position: relative;
+    background-color: var(--paper-card);
+    border: 1px solid rgb(38 37 31 / 0.09);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-paper);
+    padding: clamp(1.4rem, 1rem + 2vw, 2.8rem);
+  }
+  .qsheet__head {
+    position: relative;
+    margin-bottom: 1.6rem;
+    padding-right: 4rem;
+  }
+  .qsheet__head h3 {
+    font-size: var(--step-3);
+    font-weight: 500;
+  }
+  .qsheet__sub {
+    font-size: 1.4rem;
+    color: var(--red);
+    margin: 0.2rem 0 0;
+  }
+  .qsheet__mark {
+    position: absolute;
+    right: 0;
+    top: -0.4rem;
+    width: 2.6rem;
+    color: var(--red);
+    opacity: 0.7;
+    transform: rotate(8deg);
+  }
+  .questions {
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+  .q {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 1.2rem 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .q__num {
+    font-size: 1.8rem;
+    color: var(--blue-soft);
+    line-height: 1;
+  }
+  .q__title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: 1.35;
+    color: var(--ink);
+    margin: 0 0 0.4rem;
+    max-width: 48rem;
+  }
+  .q__body {
+    color: var(--ink-soft);
+    margin: 0 0 0.4rem;
+    max-width: 46rem;
+  }
+  .q__themes {
+    color: var(--pencil);
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  .dirs {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .dir {
+    border-top: 2px solid var(--ink);
+    padding-top: 0.9rem;
+  }
+  .dir__n {
+    margin: 0 0 0.3rem;
+  }
+  .dir__title {
+    font-size: var(--step-2);
+    font-weight: 460;
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+  .dir p:last-child {
+    color: var(--ink-soft);
+  }
+
+  .talk {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 900px) {
+    .talk {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .invites {
+    list-style: none;
+  }
+  .invites li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .invites__who {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: var(--red);
+  }
+  .invites p {
+    margin: 0;
+    max-width: 40rem;
+  }
+  .reach {
+    padding: 1.8rem 1.6rem 1.4rem;
+    transform: rotate(0.6deg);
+  }
+  .reach__tape {
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+  }
+  .reach__title {
+    font-size: var(--step-2);
+    font-weight: 480;
+    margin-bottom: 0.7rem;
+  }
+  .reach p {
+    color: var(--ink-soft);
+  }
+  .reach__plane {
+    width: 6rem;
+    color: var(--blue-soft);
+    margin: 1rem 0 0 auto;
+    opacity: 0.7;
+  }
+</style>

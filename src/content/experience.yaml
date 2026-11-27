@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  EXPERIENCE, RESEARCH COLLABORATION, LEADERSHIP
+#  `period` is left blank where dates haven't been confirmed — blank is better
+#  than wrong. Add dates once you've checked them against an offer letter,
+#  certificate, or club record.
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: rootstock
+  organisation: Rootstock Technology Pvt. Ltd.
+  role: R&D Lead · AI development
+  period: ""
+  kind: work
+  summary: >-
+    Rootstock works on emotionally intelligent AI and human–robot collaboration. My side of it
+    is research and development — designing, building and evaluating AI systems — plus a share
+    of the communication work: explaining what we're building to people outside the team.
+  reflection: >-
+    A lot of what I build there isn't public yet, so it lives on this page as a single
+    sentence. That's just how unlaunched work goes. What I can say is that it's where I learnt
+    to treat evaluation as part of the product rather than something you do at the end.
+  visibility: public
+  verification: user-provided
+  sources: ["Kanan (self-reported)", "https://github.com/kananmittal (profile README: 'Building at Rootstock Technology')"]
+
+- id: unical-collaboration
+  organisation: Research collaboration — University of Calabria
+  role: Co-author
+  period: "2025 →"
+  kind: research
+  summary: >-
+    Two of my papers — SAFE-GUARD at IEEE CAI and the human–robot collaboration review in
+    Discover Robotics — are co-authored with Dr. Rashmi Chawla and Prof. Giancarlo Fortino,
+    whose group at DIMES, University of Calabria, works on emotion-aware human–robot
+    collaboration. I also built the website for their MUSIC4D project.
+  visibility: public
+  verification: verified
+  sources:
+    - https://doi.org/10.1109/CAI68641.2026.11536405
+    - https://doi.org/10.1007/s44430-026-00028-2
+
+- id: rotaract
+  organisation: Rotaract Club of Delhi Dynamic Leaders (RID 3011)
+  role: Secretary (2025–26) · Joint Secretary (2024–25)
+  period: "2024 → 2026"
+  kind: leadership
+  summary: >-
+    Two years on the club's board — first as Joint Secretary, then as Secretary. Initiatives
+    I've been part of include Eco Sevika, Project Unnati, and work with the Breast Cancer
+    Prevention Action Group.
+  reflection: >-
+    Being Secretary taught me that most of leadership is the part nobody sees: the follow-up
+    message, the checklist, making sure the person who said yes actually knows where to be.
+    It also taught me that people show up for things they feel part of, not things they're
+    told about. I think about that more than I expected to when I'm designing anything that
+    a person has to use.
+  initiatives: [Eco Sevika, Project Unnati, Breast Cancer Prevention Action Group]
+  visibility: public
+  verification: user-provided
+  sources: ["Kanan (self-reported)"]
+
+- id: theatre
+  organisation: Theatre at IGDTUW
+  role: Led a street play (first year) · led a stage play (second year)
+  period: ""
+  kind: community
+  summary: >-
+    In first year I led a street play and played Dora. In second year I led a stage play.
+    More on why that mattered in The Story.
+  visibility: public
+  verification: user-provided
+  sources: ["Kanan (self-reported)"]
+
+# Participation details for NCC Air Wing haven't been confirmed yet.
+# Add role/years/what you did, then set visibility: public.
+- id: ncc-air-wing
+  organisation: NCC Air Wing
+  role: "[to be confirmed]"
+  period: ""
+  kind: community
+  summary: "[to be written]"
+  visibility: draft
+  verification: user-provided

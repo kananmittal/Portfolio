@@ -1,0 +1,283 @@
+# Kanan Mittal — research notebook
+
+The personal academic site of Kanan Mittal: a research diary in five sections —
+**Introduction, The Work, The Next Chapter, The Story, The People.**
+
+It is a static site (Astro + TypeScript, no backend, no database, no paid services, no
+trackers) built for GitHub Pages. Everything the site *says* lives in plain YAML and
+Markdown files, so updating it never means touching a component.
+
+---
+
+## Contents
+
+- [Run it locally](#run-it-locally)
+- [Where everything lives](#where-everything-lives)
+- [Updating content](#updating-content) — papers, projects, story, people, courses, CV
+- [Photos, sketches and documents](#photos-sketches-and-documents)
+- [Deploying to GitHub Pages](#deploying-to-github-pages)
+- [Checks](#checks)
+- [Privacy rules for this repository](#privacy-rules-for-this-repository)
+- [Digital Kanan](#digital-kanan)
+
+---
+
+## Run it locally
+
+Needs **Node 22.12 or newer** (`node --version`).
+
+```bash
+npm install
+npm run dev        # http://localhost:4321 — live-reloads as you edit content
+npm run build      # builds the static site into dist/
+npm run verify     # checks the build: links, anchors, images, privacy, secrets
+npm run preview    # serves dist/ locally, exactly as it will be deployed
+npm test           # type-check + build + verify, all in one
+```
+
+> **Astro version note.** Astro is pinned to `~7.3.8` because this machine runs Node 22.16,
+> and Astro 7.4+ needs Node ≥ 22.23.4. `npm audit` reports one moderate advisory for this
+> range; neither part of it affects this site (it concerns dynamic tag names built from
+> untrusted input and the `@astrojs/node` server adapter — this is a static build of authored
+> content). Once Node is upgraded, `npm install astro@latest` clears it.
+
+> Astro sends anonymous usage telemetry by default. To turn it off on your machine:
+> `npx astro telemetry disable`. (It's already disabled in CI.)
+
+---
+
+## Where everything lives
+
+```
+src/content/              ← EVERYTHING THE SITE SAYS. Edit these.
+  profile.yaml            name, intro, links, portrait, "where to begin", Digital Kanan note
+  sections.yaml           opening lines of each of the five sections
+  publications.yaml       papers (with DOI, abstract, margin note, code link)
+  projects.yaml           research code, systems, community work
+  experience.yaml         Rootstock, research collaboration, Rotaract, theatre
+  interests.yaml          the research-interest map in The Work
+  toolbox.yaml            tools "explored" and "developing" (the "used" list is automatic)
+  courses.yaml            coursework, grouped by area
+  directions.yaml         open questions, directions, invitations (The Next Chapter)
+  people.yaml             mentors, co-authors, communities (The People)
+  documents.yaml          CV and other public files
+  reading.yaml            reading archive (hidden until it has a public entry)
+  story/*.md              The Story — one Markdown file per moment
+
+public/images/            photos & scans (see public/images/README.md)
+public/documents/         public PDFs: CV, posters, accepted manuscripts
+
+src/components/           the design — you shouldn't need to touch these to update content
+src/content.config.ts     the schema: which fields exist, which are required
+scripts/verify-build.mjs  post-build checks (run in CI before every deploy)
+
+docs/identity-and-voice.md   who Kanan is, bios, and the writing voice — read before writing copy
+persona/                     the future Digital Kanan specification (not live, not deployed)
+private/                     fact audit & working notes — gitignored, never committed or deployed
+```
+
+---
+
+## Updating content
+
+### Rules that apply everywhere
+
+- **`visibility: public`** shows an entry. **`visibility: draft`** keeps it in the file but
+  never renders it. Use drafts for things you haven't confirmed yet.
+- **Order on the page = order in the file.** Move an entry up to move it up the page.
+  (Publications are the exception: they sort newest-first by `date`.)
+- **Inline formatting** in text fields: `*italic*`, `**bold**`, `[label](https://…)`.
+  HTML is escaped, so nothing in a content file can break the page.
+- **`verification`** (`verified` / `user-provided` / `aspirational`) is never shown on the
+  site. It's there so future edits stay honest — see `private/fact-audit.md`.
+- **The repository may be public.** A `draft` entry is hidden from the *site*, not from
+  anyone reading the source. Never put anything confidential in `src/content/`, even as a draft.
+
+### Add a paper
+
+Copy an entry in `src/content/publications.yaml`:
+
+```yaml
+- id: short-unique-slug
+  title: "Exact title from the publisher"
+  authors: [First Author, Kanan Mittal, Third Author]
+  me: 1                       # 0-based position of Kanan in `authors`
+  venue: Full venue name
+  venueShort: IEEE XYZ 2027
+  kind: conference            # journal | conference | preprint | chapter | in-review | in-preparation
+  status: published           # published | accepted | under-review | in-preparation
+  year: 2027
+  date: "2027-03-01"          # used for ordering
+  doi: 10.1109/...
+  code: https://github.com/kananmittal/...      # only if the repo really is this paper's code
+  abstract: >-
+    Paste the published abstract.
+  note: >-
+    One or two first-person lines: why this paper matters to you.
+  visibility: public
+  verification: verified
+```
+
+**Papers under review** (e.g. the SPIN submission, already in the file as a draft): set
+`kind: in-review`, `status: under-review`, fill in the title, and flip `visibility: public`
+when you're happy to say it publicly. The site labels it "under review" — never "published".
+
+**Citation counts** are deliberately not stored. The site links to Google Scholar instead,
+where they stay current.
+
+### Add a project
+
+Copy an entry in `src/content/projects.yaml`. Two things to know:
+
+- `group:` — `research`, `systems` or `community` decides which shelf it goes on.
+- `stack:` — list **only tools that are actually in the project's code**. The "Toolbox,
+  sorted by evidence" section is generated from these lists, so it can never claim more
+  than the code shows.
+
+`paper: <publication id>` adds a "→ the paper" link. `featured: true` adds tape and lines.
+
+### Add a story moment
+
+Create `src/content/story/09-something.md`:
+
+```markdown
+---
+order: 9                    # position in The Story (it's deliberately not chronological)
+marker: second year         # the small red label — "now", "much earlier", "2025", …
+title: A short title
+sketch: masks               # one of: laptop, robot-arm, waveform, network, masks, pot,
+                            #         notebook, people, plane, pencil, question
+photo:                      # optional — replaces the sketch if the file exists
+  src: images/story/stage.jpg
+  alt: Describe the photo for someone who can't see it.
+  caption: handwritten caption
+connects:                   # optional "connects to →" link
+  label: why speech, specifically
+  href: "#work"
+visibility: public
+---
+
+Write it in first person. Short paragraphs. Only things that actually happened.
+```
+
+The NCC Air Wing moment (`08-ncc.md`) is already there as a draft — fill it in and publish.
+
+### Add a person
+
+`src/content/people.yaml`. Groups: `mentor` (gets the large card), `coauthor`,
+`research-community`, `community`, `teacher`, `friend`. **Ask people before naming them**,
+use only public professional information, and never write a quote they didn't give you.
+
+### Coursework
+
+`src/content/courses.yaml`. As you confirm each course against the official IGDTUW scheme
+or your transcript, add `semester`, `credits`, and `syllabus` (official URL). Never add marks,
+roll numbers or transcripts.
+
+### CV and other documents
+
+1. Put the PDF in `public/documents/` — e.g. `public/documents/kanan-mittal-cv.pdf`.
+2. The CV entry already exists in `src/content/documents.yaml`; it appears automatically once
+   the file is there (in The Work → Documents). To also show a "CV" link in the
+   introduction, set `cv: documents/kanan-mittal-cv.pdf` in `profile.yaml`.
+
+Missing files are skipped silently — a typo never shows a broken link.
+
+### Email
+
+`profile.yaml → email:` is blank on purpose. Add a public address only if you want it
+scraped by every bot on the internet; otherwise LinkedIn is the contact route.
+
+---
+
+## Photos, sketches and documents
+
+| Folder | What goes there |
+|---|---|
+| `public/images/profile/` | Portrait. `portrait.jpg` is the current one (from the public MUSIC4D site). Replace the file, keep the name — or change `portrait.src` in `profile.yaml`. |
+| `public/images/story/` | Photos for story moments (theatre, Rotaract, drawings, pottery…). |
+| `public/images/research/` | Figures, posters, diagrams from papers. |
+| `public/images/projects/` | Screenshots / photos for project cards (`image:` in `projects.yaml`). |
+| `public/images/people/` | Photos of people — **only with their permission**. |
+| `public/images/sketches/` | Scans of your own drawings. |
+| `public/documents/` | Public PDFs only (see the rules in `public/documents/README.md`). |
+
+**Sizes:** keep photos around 1200–1600px on the long edge and under ~400 KB (JPEG quality
+~80 or WebP). The site reads each image's dimensions at build time so nothing jumps while
+loading, and lazy-loads everything below the first screen.
+
+**Missing photos never break the page.** Any photo slot whose file doesn't exist shows a
+pencil sketch and a "photo to come" note instead.
+
+---
+
+## Deploying to GitHub Pages
+
+The workflow is ready at `.github/workflows/deploy.yml`. It builds, runs `npm run verify`
+(a failure blocks the deploy), and publishes `dist/`. The base path is detected
+automatically, so the same setup works for either repository name:
+
+| Repository name | Site address | Base path |
+|---|---|---|
+| `kananmittal.github.io` | `https://kananmittal.github.io/` | `/` |
+| `portfolio` (or anything else) | `https://kananmittal.github.io/portfolio/` | `/portfolio` |
+
+**This site:** repository [`kananmittal/Portfolio`](https://github.com/kananmittal/Portfolio),
+published at **https://kananmittal.github.io/Portfolio/** (Pages source: GitHub Actions).
+
+**Setting it up again from scratch** (e.g. on a new machine or a new repo):
+
+```bash
+git remote add origin https://github.com/kananmittal/Portfolio.git
+git push -u origin main
+```
+
+Then on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+Re-run the workflow from the Actions tab if the first run happened before Pages was on.
+
+> Commits use the GitHub no-reply address (`…+kananmittal@users.noreply.github.com`, set in
+> this repo's local git config) so a personal email never appears in the public history.
+
+**After that:** edit content, commit, push. The site updates itself in about a minute.
+
+**Custom domain** (optional, later): add it under Settings → Pages, then set
+`SITE_URL` in the workflow to `https://your-domain` and `BASE_PATH` to `/`.
+
+---
+
+## Checks
+
+| Check | How |
+|---|---|
+| Types & content schema | `npm run check` |
+| Build | `npm run build` |
+| Links, anchors, images, heading order, `lang` | `npm run verify` |
+| Privacy: no `private/` files, no restricted product names, no emails/phone numbers | `npm run verify` |
+| Secrets: API keys, tokens, private keys | `npm run verify` |
+| Clichés the brief rules out ("passionate", "cutting-edge"…) | `npm run verify` (warnings) |
+| Accessibility | Tested with axe-core (WCAG 2.1 AA + best practices): 0 violations |
+| Responsiveness | Tested at 375px, 820px and 1440px: no horizontal scroll |
+
+The site respects `prefers-reduced-motion` (no reveals, no pencil-drawing, no smooth
+scroll), works fully without JavaScript, has a skip link, visible focus states, and keeps
+all text at WCAG AA contrast.
+
+---
+
+## Privacy rules for this repository
+
+- `private/` is gitignored and never deployed. The fact audit lives there.
+- No transcripts, roll numbers, private emails, phone numbers, passwords or tokens — anywhere.
+- No internal Rootstock material, unlaunched products, client data, architecture or
+  partner details. Not in content, not in drafts, not in comments.
+- No private conversations, and no quotes or endorsements anyone didn't give.
+- `npm run verify` enforces the mechanical parts of this before every deploy.
+
+---
+
+## Digital Kanan
+
+`persona/` holds the specification for a future conversational version of Kanan — how it
+speaks, what it knows, where its boundaries are, and how visitor data must be handled.
+**It is a design document, not a working system**: nothing on the site is connected to an
+AI API, and the site says so plainly. See `persona/README.md`.

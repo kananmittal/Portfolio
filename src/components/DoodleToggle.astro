@@ -1,0 +1,43 @@
+---
+/** Pause / play the margin doodles. Hidden until JS confirms motion is on. */
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+---
+
+<button type="button" class:list={['doodle-toggle', cls]} data-doodle-toggle aria-pressed="false" hidden>
+  <span class="doodle-toggle__icon" aria-hidden="true">✎</span>
+  <span data-doodle-label>pause doodles</span>
+</button>
+
+<style>
+  .doodle-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--pencil);
+    background: transparent;
+    border: 1px dashed rgb(38 37 31 / 0.25);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    min-height: 32px;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .doodle-toggle[hidden] {
+    display: none;
+  }
+  .doodle-toggle:hover {
+    color: var(--red);
+    border-color: var(--red);
+  }
+  .doodle-toggle__icon {
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,244 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  PROJECTS
+#  group:  research  -> research code, usually tied to a paper
+#          systems   -> things built to be used
+#          community -> sites and tools built for other people / groups
+#  stack:  ONLY tools with evidence in this project's code (requirements, README).
+#          The "Toolbox" on the site is generated from these lists, so it stays honest.
+#  image:  optional. Put files in public/images/projects/. Missing files are fine —
+#          the card just shows a sketch instead.
+#
+#  Rootstock / client work that isn't public stays OUT of this file entirely.
+#  (This repository may be public. A "draft" entry is still visible in the source.)
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: affective-state-prediction
+  title: Multimodal affective state prediction
+  group: research
+  status: in-progress
+  year: "2026 →"
+  context: B.Tech research (minor → major project)
+  featured: true
+  summary: >-
+    Most emotion recognition looks at one clip and outputs one label. I'm trying to treat
+    affect as something that *moves* — tracked over time, shaped by context, and eventually
+    predicted after an agent acts.
+  body: >-
+    The governing question: how can a multimodal system model, track and predict how a
+    person's affective state changes during an interaction? The audio encoder (Wav2Vec2-based,
+    multi-task) and the visual encoder (VLM-based) both run. Right now I'm aligning them onto a
+    shared representation — categorical emotion plus continuous valence/arousal — and a common
+    time base. The temporal model is next; the action-conditioned predictor is the part I'm
+    most excited about and furthest from. I'm not claiming temporal emotion recognition is
+    new. The gap I'm after is linking affective trajectories to *what the agent just did*.
+  stack: [Python, PyTorch, Wav2Vec2, Hugging Face Transformers]
+  themes: [affective, multimodal, hri, embodied]
+  links:
+    - label: Code (work in progress)
+      url: https://github.com/kananmittal/multimodal-affective-state-prediction
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/multimodal-affective-state-prediction]
+
+- id: voice-distress-detection
+  title: Voice distress detection
+  group: research
+  status: complete
+  year: "2025–26"
+  paper: safe-guard-cai-2026
+  featured: true
+  summary: >-
+    The code behind SAFE-GUARD. Whisper transcribes, TorchAudio pulls prosodic and spectral
+    features (MFCCs, mel-spectrograms, pitch, energy), and a fine-tuned language model reasons
+    over both to produce a distress level and a safety action.
+  body: >-
+    Served through FastAPI with a small web interface for uploading audio. The design choice I
+    care about most is that the model has to explain itself in a fixed schema — level,
+    confidence, reasoning, action — so whoever reads the output can check it instead of just
+    trusting it.
+  stack: [Python, PyTorch, TorchAudio, Whisper, Hugging Face Transformers, FastAPI]
+  themes: [affective, trustworthy, care]
+  links:
+    - label: Code
+      url: https://github.com/kananmittal/Emotion-Recognition
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/Emotion-Recognition]
+
+- id: multilingual-ser
+  title: Multilingual multimodal speech emotion recognition
+  group: research
+  status: active
+  year: "2025"
+  featured: true
+  summary: >-
+    Wav2Vec2 for audio, XLM-RoBERTa for text, bidirectional cross-modal attention between
+    them. Then the part I actually care about: letting the model say *this isn't something I
+    should be classifying*.
+  body: >-
+    Out-of-distribution inputs are handled with OpenMax and Class Anchor Clustering, and
+    outputs are calibrated with temperature scaling, so a confidence of 0.9 is supposed to
+    mean something. Training uses class-balanced focal loss, supervised contrastive learning
+    and learnable emotion prototypes. It's set up for zero-shot evaluation on Hindi, Bengali
+    and Telugu speech, because most emotion datasets are English-speaking actors in a studio,
+    and most people are neither.
+  stack: [Python, PyTorch, TorchAudio, Wav2Vec2, XLM-RoBERTa, Hugging Face Transformers, Whisper, scikit-learn]
+  themes: [affective, multimodal, trustworthy]
+  links:
+    - label: Code
+      url: https://github.com/kananmittal/Multilingual-Multimodal-Speech-Emotion-Recognition
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/Multilingual-Multimodal-Speech-Emotion-Recognition]
+
+- id: llm-hallucination
+  title: Where grounding breaks — LLM hallucination across documents
+  group: research
+  status: complete
+  year: "2025"
+  summary: >-
+    Does a model's grounding degrade when the evidence is split across several documents
+    instead of sitting in one? I compared DeepSeek, LLaMA 3, Mistral and Qwen under both
+    conditions.
+  body: >-
+    The multi-document case is the interesting one. A wrong join between sources doesn't look
+    like a failure — it shows up as a fluent, confident, unsupported claim, and a reader
+    without the sources can't tell the difference. That's exactly why I wanted to measure it
+    rather than just mitigate it. Environment pinned in Docker so the runs can be reproduced.
+  stack: [Python, Ollama, Docker]
+  themes: [trustworthy]
+  links:
+    - label: Code
+      url: https://github.com/kananmittal/comparison-of-llm-models
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/comparison-of-llm-models]
+
+- id: fabric-classification
+  title: Fabric classification for textile-waste sorting
+  group: research
+  status: complete
+  year: "2025"
+  paper: fabric-icai-tems-2025
+  summary: >-
+    MobileNetV2 with two-phase transfer learning, benchmarked against a CNN trained from
+    scratch, served behind a small Flask app. The companion code to my ICAI-TEMS paper.
+  stack: [Python, TensorFlow / Keras, Flask]
+  themes: [vision]
+  links:
+    - label: Code
+      url: https://github.com/kananmittal/Fabric-Classification
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/Fabric-Classification]
+
+- id: financial-rag
+  title: Multi-GPU retrieval pipeline for financial documents
+  group: systems
+  status: complete
+  year: "2026"
+  summary: >-
+    Earnings-call transcripts, analyst notes and investor presentations — three very
+    differently shaped documents. One GPU runs the vision stack (Qwen2-VL + PaddleOCR) on
+    slides; the other runs text reasoning. Built to compare consolidating everything first
+    against extracting in parallel, on the same corpus.
+  stack: [Python, Qwen2-VL, PaddleOCR, Ollama, Gemini API, Hugging Face Transformers]
+  themes: [multimodal, trustworthy]
+  links:
+    - label: Code
+      url: https://github.com/kananmittal/pipelines
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/pipelines]
+
+- id: gridlock
+  title: Gridlock — event-driven congestion intelligence
+  group: systems
+  status: complete
+  year: "2026"
+  context: Flipkart Gridlock Hackathon 2.0, Round 2
+  summary: >-
+    Four layers on the Bengaluru ASTraM incident dataset (8,173 events × 46 columns): forecast
+    where and when events happen, score their impact, prescribe a response (officers,
+    barricades, diversions), and learn from what happened.
+  body: >-
+    LightGBM-Poisson forecasts for corridor counts, an Event Impact Score checked against
+    observed severity, and an integer-programming step that allocates officers city-wide. The
+    dashboard lets you replay a surge day or score a hypothetical event the moment it's
+    created.
+  stack: [Python, LightGBM, scikit-learn, PuLP, Streamlit, pandas]
+  themes: []
+  links:
+    - label: Code
+      url: https://github.com/kananmittal/Flipkart-Gridlock-TrafficSolver
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/Flipkart-Gridlock-TrafficSolver]
+
+- id: cwc-connect
+  title: CWC Connect — a visitor enquiry system
+  group: systems
+  status: complete
+  year: "2025"
+  context: Built for the Central Water Commission office
+  summary: >-
+    A visitor walks into a government office and needs to find the right person. This lets
+    them search staff by name, designation or department and browse the organisation's
+    hierarchy — instead of queueing at reception.
+  body: >-
+    The bit I'm quietly proud of: it degrades gracefully. If the database is down it still
+    answers from what it has; if the language model is unavailable it falls back to plain
+    search. I like systems that fail politely.
+  stack: [Next.js, Node.js, Express, MongoDB, Ollama]
+  themes: [trustworthy]
+  links:
+    - label: Live
+      url: https://cwc-connect.vercel.app
+    - label: Code
+      url: https://github.com/kananmittal/CWC-Connect
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/CWC-Connect]
+
+- id: icai-tems-site
+  title: The ICAI-TEMS conference website
+  group: community
+  status: active
+  year: "2025 →"
+  context: 1st IEEE International Conference on Application of Information Technologies in Engineering, Management and Science
+  summary: >-
+    I built and maintain the official site for the conference — the same conference where my
+    first paper appeared. Calls for papers, schedules, committees: the unglamorous
+    infrastructure that a conference quietly runs on.
+  stack: [HTML, CSS, JavaScript]
+  themes: []
+  links:
+    - label: icai-tems.eu
+      url: https://www.icai-tems.eu
+    - label: Code
+      url: https://github.com/kananmittal/icai_tems
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/icai_tems]
+
+- id: music4d-site
+  title: A website for the MUSIC4D project
+  group: community
+  status: active
+  year: "2025–26"
+  context: MUSIC4D, University of Calabria
+  summary: >-
+    MUSIC4D studies human–robot collaboration in classical music — robots, orchestras and
+    emotion, all at once. I built a site that brings the project's team, publications, events
+    and demos into one place, including an interface for TuttiBot, which analyses a recorded
+    performance against its score.
+  stack: [React, Vite, JavaScript]
+  themes: [hri, affective, embodied]
+  links:
+    - label: Live
+      url: https://music4-d.vercel.app
+    - label: Code
+      url: https://github.com/kananmittal/Music4D
+  visibility: public
+  verification: verified
+  sources: [https://github.com/kananmittal/Music4D, https://music4-d.vercel.app]

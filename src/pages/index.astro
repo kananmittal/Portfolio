@@ -1,0 +1,53 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Intro from '../components/sections/Intro.astro';
+import Work from '../components/sections/Work.astro';
+import NextChapter from '../components/sections/NextChapter.astro';
+import Story from '../components/sections/Story.astro';
+import People from '../components/sections/People.astro';
+import { isPublic } from '../lib/site';
+
+const profile = (await getEntry('profile', 'kanan'))!.data;
+const s = Object.fromEntries((await getCollection('sections')).map((e) => [e.id, e.data]));
+
+const navItems = [
+  { id: 'intro', number: s.intro.number, title: s.intro.title },
+  { id: 'work', number: s.work.number, title: s.work.title },
+  { id: 'next-chapter', number: s.next.number, title: s.next.title },
+  { id: 'story', number: s.story.number, title: s.story.title },
+  { id: 'people', number: s.people.number, title: s.people.title },
+];
+
+// Structured data so search engines can connect this page to the papers.
+const pubs = (await getCollection('publications')).filter((p) => isPublic(p) && p.data.status === 'published');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  affiliation: { '@type': 'CollegeOrUniversity', name: profile.university },
+  address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
+  sameAs: profile.links.map((l) => l.url),
+  knowsAbout: ['Affective computing', 'Multimodal AI', 'Human–robot interaction', 'Speech emotion recognition', 'Trustworthy AI'],
+  subjectOf: pubs.map((p) => ({
+    '@type': 'ScholarlyArticle',
+    headline: p.data.title,
+    datePublished: p.data.date ?? String(p.data.year),
+    ...(p.data.doi ? { sameAs: `https://doi.org/${p.data.doi}` } : {}),
+  })),
+};
+---
+
+<Base title={profile.seo.title} description={profile.seo.description} image={profile.portrait?.src}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <Nav slot="nav" name={profile.name} items={navItems} />
+  <Intro profile={profile} />
+  <Work />
+  <NextChapter />
+  <Story />
+  <People />
+  <Footer slot="footer" name={profile.name} links={profile.links} />
+</Base>

@@ -1,0 +1,309 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import SectionHead from '../SectionHead.astro';
+import Sketch from '../Sketch.astro';
+import Photo from '../Photo.astro';
+import { fileOrder, inline, isPublic, publicFileExists } from '../../lib/site';
+
+const head = (await getEntry('sections', 'people'))!.data;
+const people = (await getCollection('people')).filter(isPublic).sort(fileOrder('people.yaml'));
+const by = (g: string) => people.filter((p) => p.data.group === g);
+const mentors = by('mentor');
+const coauthors = by('coauthor');
+const research = by('research-community');
+const teachers = by('teacher');
+const friends = by('friend');
+const communities = by('community');
+
+function initials(name: string) {
+  return name
+    .replace(/^(Dr\.|Prof\.)\s*/g, '')
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
+}
+---
+
+<section id="people" class="chapter people" aria-labelledby="people-heading">
+  <div class="page">
+    <SectionHead id="people-heading" number={head.number} title={head.title} kicker={head.kicker} lede={head.lede} aside={head.aside} />
+
+    {
+      mentors.map((m) => {
+        const hasImg = m.data.image && publicFileExists(m.data.image.src);
+        return (
+          <article class="mentor card" aria-labelledby={`p-${m.id}`} data-reveal>
+            <div class="mentor__badge">
+              {hasImg && m.data.image ? (
+                <Photo src={m.data.image.src} alt={m.data.image.alt} variant="cutout" tape="none" tilt={-2} />
+              ) : (
+                <span class="mentor__initials" aria-hidden="true">
+                  {initials(m.data.name)}
+                </span>
+              )}
+            </div>
+            <div>
+              <p class="label mentor__label">{m.data.relation}</p>
+              <h3 id={`p-${m.id}`} class="mentor__name">
+                {m.data.url ? (
+                  <a href={m.data.url} rel="noopener">
+                    {m.data.name}
+                  </a>
+                ) : (
+                  m.data.name
+                )}
+              </h3>
+              {m.data.affiliation && <p class="mentor__aff mono">{m.data.affiliation}</p>}
+              {m.data.note && <p class="mentor__note" set:html={inline(m.data.note)} />}
+            </div>
+          </article>
+        );
+      })
+    }
+
+    <div class="ack">
+      {
+        coauthors.length > 0 && (
+          <section class="ack__group" aria-labelledby="ack-coauthors" data-reveal>
+            <h3 id="ack-coauthors" class="ack__title">
+              People I’ve written papers with
+            </h3>
+            <ul>
+              {coauthors.map((p) => (
+                <li>
+                  <p class="ack__name">
+                    {p.data.url ? (
+                      <a href={p.data.url} rel="noopener">
+                        {p.data.name}
+                      </a>
+                    ) : (
+                      p.data.name
+                    )}
+                  </p>
+                  {p.data.affiliation && <p class="ack__aff mono">{p.data.affiliation}</p>}
+                  <p class="ack__rel">{p.data.relation}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <div class="ack__side">
+        {
+          research.length > 0 && (
+            <section class="ack__group" aria-labelledby="ack-research" data-reveal>
+              <h3 id="ack-research" class="ack__title">
+                Research communities
+              </h3>
+              <ul>
+                {research.map((p) => (
+                  <li>
+                    <p class="ack__name">
+                      {p.data.url ? (
+                        <a href={p.data.url} rel="noopener">
+                          {p.data.name}
+                        </a>
+                      ) : (
+                        p.data.name
+                      )}
+                    </p>
+                    {p.data.affiliation && <p class="ack__aff mono">{p.data.affiliation}</p>}
+                    {p.data.note && <p class="ack__rel" set:html={inline(p.data.note)} />}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          communities.length > 0 && (
+            <section class="ack__group" aria-labelledby="ack-communities" data-reveal>
+              <h3 id="ack-communities" class="ack__title">
+                Communities
+              </h3>
+              <ul>
+                {communities.map((p) => (
+                  <li>
+                    <p class="ack__name">{p.data.name}</p>
+                    <p class="ack__rel">{p.data.relation}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          [...teachers, ...friends].length > 0 && (
+            <section class="ack__group" aria-labelledby="ack-close" data-reveal>
+              <h3 id="ack-close" class="ack__title">
+                Teachers &amp; friends
+              </h3>
+              <ul>
+                {[...teachers, ...friends].map((p) => (
+                  <li>
+                    <p class="ack__name">{p.data.name}</p>
+                    <p class="ack__rel">{p.data.relation}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="missing" data-reveal>
+      <div class="missing__sketch" aria-hidden="true"><Sketch name="people" draw /></div>
+      <p class="missing__text">
+        There are people missing from this page, on purpose. Some of the most important ones would rather not be on the internet,
+        and I respect that more than I want a complete list. If you’re one of them: you know.
+      </p>
+      <p class="missing__thanks hand">thank you.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mentor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem 2.2rem;
+    padding: clamp(1.4rem, 1rem + 2vw, 2.4rem);
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4rem);
+    background:
+      linear-gradient(90deg, transparent 0, transparent 0.5rem, rgb(156 58 46 / 0.08) 0.5rem, rgb(156 58 46 / 0.08) calc(0.5rem + 2px), transparent calc(0.5rem + 2px)),
+      var(--paper-card);
+  }
+  @media (min-width: 700px) {
+    .mentor {
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+  }
+  .mentor__initials {
+    display: grid;
+    place-items: center;
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--red);
+    font-family: var(--font-hand);
+    font-size: 2.6rem;
+    color: var(--red);
+    transform: rotate(-6deg);
+  }
+  .mentor__label {
+    color: var(--red);
+    margin: 0 0 0.3rem;
+  }
+  .mentor__name {
+    font-size: var(--step-3);
+    font-weight: 460;
+    margin-bottom: 0.4rem;
+  }
+  .mentor__name a {
+    color: inherit;
+    text-decoration-color: rgb(156 58 46 / 0.4);
+  }
+  .mentor__aff {
+    color: var(--pencil);
+    margin: 0 0 1rem;
+    max-width: 44rem;
+  }
+  .mentor__note {
+    max-width: 44rem;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .ack {
+    display: grid;
+    gap: 2.5rem 4rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 900px) {
+    .ack {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+  .ack__side {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .ack__title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .ack__group ul {
+    list-style: none;
+  }
+  .ack__group li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .ack__name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-variant: small-caps;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+  .ack__name a {
+    color: inherit;
+  }
+  .ack__aff {
+    color: var(--pencil);
+    margin: 0.1rem 0 0;
+    font-size: 0.72rem;
+  }
+  .ack__rel {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .missing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 2.5rem;
+    margin-top: clamp(3.5rem, 3rem + 3vw, 6rem);
+    align-items: center;
+    max-width: 52rem;
+  }
+  @media (min-width: 700px) {
+    .missing {
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+  }
+  .missing__sketch {
+    width: 8rem;
+    color: var(--pencil);
+    opacity: 0.6;
+  }
+  .missing__text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .missing__thanks {
+    grid-column: 1 / -1;
+    justify-self: end;
+    font-size: 2.2rem;
+    color: var(--red);
+    transform: rotate(-4deg);
+    margin: 0.5rem 1rem 0 0;
+  }
+</style>

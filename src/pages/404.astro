@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Sketch from '../components/Sketch.astro';
+import { withBase } from '../lib/site';
+---
+
+<Base title="Page not found — Kanan Mittal" description="This page doesn't exist.">
+  <section class="chapter">
+    <div class="page lost">
+      <p class="label">p. 404</p>
+      <h1>This page got torn out.</h1>
+      <p class="lede">Or it never existed. Either way, the rest of the notebook is still here.</p>
+      <p><a class="ink-link" href={withBase('/')}>Back to the first page <span class="arrow" aria-hidden="true">→</span></a></p>
+      <div class="lost__sketch" aria-hidden="true"><Sketch name="question" draw stroke={2} /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 420;
+    margin: 0.6rem 0 1rem;
+  }
+  .lost__sketch {
+    width: 4rem;
+    color: var(--red);
+    margin-top: 2rem;
+  }
+</style>

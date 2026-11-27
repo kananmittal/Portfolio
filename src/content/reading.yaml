@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  READING ARCHIVE — papers I've read, with a line on why they mattered.
+#  Starts empty on purpose: only add things you've actually read.
+#  The archive appears on the site once at least one entry is public.
+#
+#  - id: short-slug
+#    title: Paper title
+#    authors: Surname et al.
+#    year: 2024
+#    url: https://doi.org/...
+#    themes: [affective, trustworthy]
+#    note: One honest line on what you took from it.
+#    visibility: public
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: placeholder
+  title: "[first entry]"
+  visibility: draft

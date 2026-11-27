@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  TOOLBOX
+#  "Used in my projects" is generated automatically from the `stack` field in
+#  projects.yaml — edit it there. The two lists below are for everything else,
+#  kept separate so the site never implies more than the evidence shows.
+# ─────────────────────────────────────────────────────────────────────────────
+exploring:
+  title: Explored through research
+  note: Models and methods I've read about, compared, or tried — not yet the backbone of a finished project.
+  items:
+    - Vision-language models (Qwen-VL, InternVL)
+    - DeepSeek, LLaMA 3, Mistral, Qwen — compared for grounding
+    - Retrieval-augmented generation
+    - OpenMax & open-set recognition
+    - Temperature scaling & calibration
+    - Supervised contrastive learning
+
+developing:
+  title: Currently developing
+  note: Things I'm actively learning by building them right now.
+  items:
+    - Temporal affective-state modelling
+    - Aligning audio and visual encoders on one time base
+    - Action-conditioned prediction for human–robot interaction

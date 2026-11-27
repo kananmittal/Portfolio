@@ -1,0 +1,86 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  PROFILE — the first page of the notebook.
+#  Edit freely. Keep it in first person. Keep it specific.
+#  Inline formatting allowed in text fields: *italic*, **bold**, [label](url)
+# ─────────────────────────────────────────────────────────────────────────────
+kanan:
+  name: Kanan Mittal
+  givenName: Kanan
+  role: Undergraduate researcher
+  # Degree title as Kanan describes it. Confirm against the official IGDTUW
+  # scheme before an application deadline (see private/fact-audit.md).
+  degree: B.Tech. in Electronics and Communication Engineering with Artificial Intelligence
+  university: Indira Gandhi Delhi Technical University for Women
+  universityShort: IGDTUW
+  city: Delhi, India
+  graduation: "2027"
+
+  # Leave blank to hide. Use a public address only — never a personal one
+  # you don't want scraped.
+  email: ""
+
+  greeting: "Hi, I'm Kanan."
+
+  intro:
+    - >-
+      I'm an undergraduate researcher at IGDTUW in Delhi, studying Electronics and
+      Communication Engineering with AI. Most of my work is about emotion recognition —
+      getting a machine to pick up how a person is feeling from their voice, their words,
+      their face — usually in places where people and machines have to work together.
+    - >-
+      The part I keep coming back to is what happens when the machine *isn't sure*. Next to
+      a robot, or in a safety system listening to a public space, a confident wrong answer is
+      worse than no answer at all. So honestly, I spend more time trying to make that failure
+      visible than trying to squeeze out one more point of accuracy.
+
+  marginNote: "professional extrovert, personal introvert. both true."
+
+  portrait:
+    src: images/profile/portrait.jpg
+    alt: "Kanan Mittal standing outdoors in a black blazer with a Rotaract badge, smiling at the camera."
+    caption: "hi — that's me"
+
+  links:
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=Ov1pJ-0AAAAJ
+      kind: scholar
+    - label: GitHub
+      url: https://github.com/kananmittal
+      kind: github
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/kanan-mittal-0a1b54289
+      kind: linkedin
+
+  # Path under public/, e.g. "documents/kanan-mittal-cv.pdf". Blank = hidden.
+  cv: ""
+
+  whereToBegin:
+    - prompt: "Here for the research?"
+      target: "#work"
+      label: "The Work"
+    - prompt: "Curious where it's heading?"
+      target: "#next-chapter"
+      label: "The Next Chapter"
+    - prompt: "Want the person behind it?"
+      target: "#story"
+      label: "The Story"
+    - prompt: "Wondering who helped?"
+      target: "#people"
+      label: "The People"
+
+  digitalNote:
+    title: "A note about Digital Kanan"
+    body:
+      - >-
+        At some point there'll be a digital version of me on this page — one you can actually
+        talk to about the research, the projects, or the sketches in the margins. It'll say
+        "I", because it'll be me, just the digital version.
+      - >-
+        It isn't built yet. I'd rather leave an empty chair here than put a fake one in it.
+
+  seo:
+    title: "Kanan Mittal — research notebook"
+    description: >-
+      Kanan Mittal is an undergraduate researcher at IGDTUW, Delhi, working on emotion
+      recognition, multimodal AI and human–robot interaction — and on making those systems
+      honest about uncertainty.

@@ -1,0 +1,269 @@
+/**
+ * Content model for the site.
+ *
+ * Every piece of text on the website lives in src/content/ — not in components.
+ * To change what the site says, edit the YAML / Markdown there. To add a new
+ * paper, project, person or story moment, copy an existing entry and edit it.
+ *
+ * Two fields appear on almost everything:
+ *
+ *   visibility:   public  -> rendered on the site
+ *                 draft   -> kept in the file, never rendered
+ *
+ *   verification: verified        -> backed by a public source (DOI, repo, site)
+ *                 user-provided   -> Kanan's own statement; awaiting a document
+ *                 aspirational    -> a direction or intention, not a fact
+ *   (verification is NOT shown on the site — it exists so future edits stay honest.
+ *    The full audit lives in private/fact-audit.md, which is never committed.)
+ */
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { file, glob } from 'astro/loaders';
+
+const visibility = z.enum(['public', 'draft']).default('public');
+const verification = z
+  .enum(['verified', 'user-provided', 'aspirational'])
+  .default('verified');
+
+const link = z.object({
+  label: z.string(),
+  url: z.string(),
+  kind: z.string().optional(),
+});
+
+/** An image that lives under public/. Missing files fall back to a sketch. */
+const image = z.object({
+  src: z.string(), // e.g. "images/profile/portrait.jpg" (no leading slash)
+  alt: z.string(),
+  caption: z.string().optional(),
+});
+
+const profile = defineCollection({
+  loader: file('src/content/profile.yaml'),
+  schema: z.object({
+    name: z.string(),
+    givenName: z.string(),
+    role: z.string(),
+    degree: z.string(),
+    university: z.string(),
+    universityShort: z.string(),
+    city: z.string(),
+    graduation: z.string(),
+    email: z.string().optional().default(''),
+    greeting: z.string(),
+    intro: z.array(z.string()),
+    marginNote: z.string().optional(),
+    portrait: image.optional(),
+    links: z.array(link),
+    cv: z.string().optional().default(''),
+    whereToBegin: z.array(
+      z.object({ prompt: z.string(), target: z.string(), label: z.string() }),
+    ),
+    digitalNote: z.object({ title: z.string(), body: z.array(z.string()) }),
+    seo: z.object({ title: z.string(), description: z.string() }),
+  }),
+});
+
+/** Intro copy for each of the five sections. Keyed by section id. */
+const sections = defineCollection({
+  loader: file('src/content/sections.yaml'),
+  schema: z.object({
+    number: z.string(),
+    title: z.string(),
+    kicker: z.string(),
+    lede: z.array(z.string()),
+    aside: z.string().optional(),
+  }),
+});
+
+const publications = defineCollection({
+  loader: file('src/content/publications.yaml'),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.string()),
+    /** Index into `authors` that is Kanan (0-based). Used for highlighting. */
+    me: z.number(),
+    venue: z.string(),
+    venueShort: z.string(),
+    kind: z.enum(['journal', 'conference', 'preprint', 'chapter', 'in-review', 'in-preparation']),
+    status: z.enum(['published', 'accepted', 'under-review', 'in-preparation']).default('published'),
+    year: z.number(),
+    date: z.string().optional(),
+    pages: z.string().optional(),
+    doi: z.string().optional(),
+    url: z.string().optional(),
+    scholar: z.string().optional(),
+    code: z.string().optional(),
+    pdf: z.string().optional(), // path under public/documents/, only if publicly shareable
+    abstract: z.string().optional(),
+    note: z.string().optional(), // a first-person marginal note
+    contribution: z.string().optional(), // only when established
+    themes: z.array(z.string()).default([]),
+    visibility,
+    verification,
+    sources: z.array(z.string()).default([]),
+  }),
+});
+
+const projects = defineCollection({
+  loader: file('src/content/projects.yaml'),
+  schema: z.object({
+    title: z.string(),
+    group: z.enum(['research', 'systems', 'community']),
+    summary: z.string(),
+    body: z.string().optional(),
+    status: z.enum(['active', 'complete', 'archived', 'in-progress']).default('complete'),
+    year: z.string().optional(),
+    context: z.string().optional(),
+    /** Only tools with evidence in this project's code. Feeds the Toolbox. */
+    stack: z.array(z.string()).default([]),
+    themes: z.array(z.string()).default([]),
+    links: z.array(link).default([]),
+    paper: z.string().optional(), // id of a publication
+    image: image.optional(),
+    featured: z.boolean().default(false),
+    visibility,
+    verification,
+    sources: z.array(z.string()).default([]),
+  }),
+});
+
+const experience = defineCollection({
+  loader: file('src/content/experience.yaml'),
+  schema: z.object({
+    organisation: z.string(),
+    role: z.string(),
+    period: z.string().optional().default(''),
+    kind: z.enum(['work', 'research', 'leadership', 'community', 'service']),
+    summary: z.string(),
+    reflection: z.string().optional(),
+    initiatives: z.array(z.string()).default([]),
+    links: z.array(link).default([]),
+    visibility,
+    verification,
+    sources: z.array(z.string()).default([]),
+  }),
+});
+
+const interests = defineCollection({
+  loader: file('src/content/interests.yaml'),
+  schema: z.object({
+    order: z.number().default(0),
+    title: z.string(),
+    short: z.string(),
+    line: z.string(),
+    why: z.string(),
+    connects: z.array(z.string()).default([]),
+    colour: z.enum(['blue', 'red', 'olive', 'violet', 'graphite']).default('blue'),
+    visibility,
+  }),
+});
+
+const courses = defineCollection({
+  loader: file('src/content/courses.yaml'),
+  schema: z.object({
+    title: z.string(),
+    area: z.enum(['signals', 'systems', 'computing', 'ai', 'broader']),
+    semester: z.string().optional(),
+    credits: z.number().optional(),
+    syllabus: z.string().optional(),
+    topics: z.array(z.string()).default([]),
+    connection: z.string().optional(),
+    visibility,
+    verification,
+  }),
+});
+
+const directions = defineCollection({
+  loader: file('src/content/directions.yaml'),
+  schema: z.object({
+    kind: z.enum(['question', 'direction', 'invitation']),
+    title: z.string(),
+    body: z.string().optional(),
+    themes: z.array(z.string()).default([]),
+    visibility,
+    verification: verification.default('aspirational'),
+  }),
+});
+
+const people = defineCollection({
+  loader: file('src/content/people.yaml'),
+  schema: z.object({
+    name: z.string(),
+    group: z.enum(['mentor', 'coauthor', 'research-community', 'community', 'teacher', 'friend']),
+    affiliation: z.string().optional(),
+    relation: z.string(),
+    note: z.string().optional(),
+    url: z.string().optional(),
+    image: image.optional(),
+    visibility,
+    verification,
+    sources: z.array(z.string()).default([]),
+  }),
+});
+
+const documents = defineCollection({
+  loader: file('src/content/documents.yaml'),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    file: z.string(), // path under public/, e.g. "documents/cv.pdf"
+    kind: z.enum(['cv', 'paper', 'poster', 'slides', 'certificate', 'other']),
+    visibility,
+  }),
+});
+
+const reading = defineCollection({
+  loader: file('src/content/reading.yaml'),
+  schema: z.object({
+    title: z.string(),
+    authors: z.string().optional(),
+    year: z.number().optional(),
+    url: z.string().optional(),
+    themes: z.array(z.string()).default([]),
+    note: z.string().optional(),
+    visibility: visibility.default('draft'),
+  }),
+});
+
+/** Tools beyond the ones already evidenced in projects. Keyed: exploring, developing. */
+const toolbox = defineCollection({
+  loader: file('src/content/toolbox.yaml'),
+  schema: z.object({
+    title: z.string(),
+    note: z.string().optional(),
+    items: z.array(z.string()),
+  }),
+});
+
+const story = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/story' }),
+  schema: z.object({
+    order: z.number(),
+    marker: z.string(),
+    title: z.string(),
+    sketch: z.string().optional(),
+    photo: image.optional(),
+    connects: z
+      .object({ label: z.string(), href: z.string() })
+      .optional(),
+    visibility,
+    verification,
+  }),
+});
+
+export const collections = {
+  profile,
+  sections,
+  publications,
+  projects,
+  experience,
+  interests,
+  courses,
+  directions,
+  people,
+  documents,
+  reading,
+  toolbox,
+  story,
+};

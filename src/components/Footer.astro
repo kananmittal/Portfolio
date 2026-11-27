@@ -1,0 +1,83 @@
+---
+import Sketch from './Sketch.astro';
+import DoodleToggle from './DoodleToggle.astro';
+import { buildDate } from '../lib/site';
+
+interface Props {
+  name: string;
+  links: { label: string; url: string }[];
+}
+const { name, links } = Astro.props;
+const updated = buildDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<footer class="foot">
+  <div class="page foot__inner">
+    <div class="foot__sketch" aria-hidden="true"><Sketch name="notebook" /></div>
+    <div class="foot__text">
+      <p class="foot__sign hand">— {name.split(' ')[0]}</p>
+      <ul class="link-row">
+        {
+          links.map((l) => (
+            <li>
+              <a class="ink-link" href={l.url} rel="noopener">
+                {l.label}
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+        <li><a class="ink-link" href="#intro">Back to the first page <span class="arrow" aria-hidden="true">↑</span></a></li>
+      </ul>
+      <p class="foot__colophon">
+        Last updated <time datetime={buildDate.toISOString().slice(0, 10)}>{updated}</time>. Set in Fraunces, Source Serif,
+        Caveat and IBM Plex Mono. Built with Astro as a static site — no cookies, no trackers, and no chatbot pretending to be me
+        (yet).
+      </p>
+      <p class="foot__doodles"><DoodleToggle /></p>
+      <p class="foot__copy mono">© {buildDate.getFullYear()} {name}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    border-top: 1px solid var(--rule-strong);
+    padding-block: 3.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+  .foot__inner {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (min-width: 700px) {
+    .foot__inner {
+      grid-template-columns: 6rem minmax(0, 1fr);
+    }
+  }
+  .foot__sketch {
+    width: 5.5rem;
+    color: var(--pencil-faint);
+  }
+  .foot__sign {
+    font-size: 2.2rem;
+    color: var(--ink);
+    margin: 0 0 1rem;
+  }
+  .foot__colophon {
+    margin-top: 1.6rem;
+    font-size: 0.9rem;
+    color: var(--pencil);
+    max-width: 40rem;
+  }
+  .foot__doodles {
+    margin: 0 0 1rem;
+  }
+  .foot__copy {
+    color: var(--pencil);
+    margin: 0;
+  }
+</style>

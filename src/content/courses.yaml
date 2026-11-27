@@ -1,0 +1,71 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  COURSEWORK
+#  A starting list, built from subjects Kanan has studied or discussed. Titles,
+#  semesters and credits still need checking against the official IGDTUW scheme
+#  or a transcript — add `semester`, `credits` and `syllabus` (official URL) as
+#  you confirm them. Nothing private (roll numbers, marks, full transcripts) goes here.
+#
+#  area: signals | systems | computing | ai | broader
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: dsp
+  title: Digital Signal Processing
+  area: signals
+  connection: The maths under MFCCs and spectrograms — the features my speech emotion work runs on.
+  verification: user-provided
+- id: digital-comm
+  title: Digital Communication Systems
+  area: signals
+  verification: user-provided
+- id: emft
+  title: Electromagnetic Fields and Transmission
+  area: signals
+  verification: user-provided
+- id: wireless
+  title: Wireless Communication
+  area: signals
+  verification: user-provided
+
+- id: control
+  title: Control Systems
+  area: systems
+  connection: Feedback loops — which is also how I think about a robot reacting to a person.
+  verification: user-provided
+- id: networks
+  title: Computer Networks
+  area: systems
+  verification: user-provided
+- id: optimisation
+  title: Optimization and Decision Making
+  area: systems
+  connection: Integer programming shows up again in Gridlock's officer-allocation step.
+  verification: user-provided
+
+- id: java-oop
+  title: Object-Oriented Programming with Java
+  area: computing
+  verification: user-provided
+
+- id: deep-learning
+  title: Deep Learning
+  area: ai
+  verification: user-provided
+- id: multimodal-ai
+  title: Multimodal AI
+  area: ai
+  connection: The course version of the question my research keeps asking.
+  verification: user-provided
+- id: computer-vision
+  title: Computer Vision
+  area: ai
+  verification: user-provided
+- id: conversational-ai
+  title: Conversational AI
+  area: ai
+  verification: user-provided
+
+- id: disaster-management
+  title: Disaster Management
+  area: broader
+  connection: A reminder that systems get used on people's worst days, not their best.
+  verification: user-provided

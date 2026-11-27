@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  PUBLIC DOCUMENTS — CV, posters, slides, author-accepted manuscripts.
+#  Put the file in public/documents/ and add an entry. If the file is missing,
+#  the entry is skipped automatically (so a typo never shows a broken link).
+#
+#  Before adding a paper PDF: check the publisher's sharing policy. IEEE allows
+#  the *accepted manuscript* on a personal site, not the final published PDF.
+#  Never add transcripts, ID documents, or anything with a roll number on it.
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: cv
+  title: Curriculum vitae
+  description: One page, kept current.
+  file: documents/kanan-mittal-cv.pdf
+  kind: cv
+  visibility: public

@@ -1,0 +1,159 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource/caveat/500.css';
+import '@fontsource/caveat/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { publicFileExists, withBase } from '../lib/site';
+import FloatingSketches from '../components/FloatingSketches.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+const { title, description, image } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image && publicFileExists(image) ? new URL(withBase(image), Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f7f2e8" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      // Turn on reveal animations only if JS runs AND the reader hasn't asked for less motion.
+      // Without this class, everything is simply visible.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+    <FloatingSketches />
+    <div class="frame">
+      <slot name="nav" />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <slot name="footer" />
+    </div>
+
+    <script>
+      // 1. Reveal things gently as they enter the viewport.
+      // 2. Mark the current section in the navigation.
+      const html = document.documentElement;
+
+      if (html.classList.contains('motion')) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        document.querySelectorAll('[data-reveal], [data-settle], [data-draw]').forEach((el) => io.observe(el));
+        // Safety net: never leave anything hidden for long.
+        window.setTimeout(() => {
+          document.querySelectorAll('[data-reveal], [data-settle], [data-draw]').forEach((el) => el.classList.add('is-in'));
+        }, 6000);
+      }
+
+      // 3. The margin doodles: a pause toggle (remembered per browser).
+      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-doodle-toggle]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const store = {
+        get: () => {
+          try {
+            return localStorage.getItem('doodles');
+          } catch {
+            return null;
+          }
+        },
+        set: (v: string) => {
+          try {
+            localStorage.setItem('doodles', v);
+          } catch {
+            /* private mode etc. — fine, just not remembered */
+          }
+        },
+      };
+      const applyDoodles = (paused: boolean) => {
+        html.classList.toggle('doodles-paused', paused);
+        toggles.forEach((t) => {
+          t.setAttribute('aria-pressed', String(paused));
+          const label = t.querySelector('[data-doodle-label]');
+          if (label) label.textContent = paused ? 'play doodles' : 'pause doodles';
+        });
+      };
+      if (!reduce) {
+        toggles.forEach((t) => {
+          t.hidden = false;
+          t.addEventListener('click', () => {
+            const paused = !html.classList.contains('doodles-paused');
+            applyDoodles(paused);
+            store.set(paused ? 'paused' : 'playing');
+          });
+        });
+        applyDoodles(store.get() === 'paused');
+      }
+
+      const links = new Map<string, HTMLAnchorElement>();
+      document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => links.set(a.dataset.nav!, a));
+      const sections = [...links.keys()]
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => !!el);
+
+      const setCurrent = (id: string) => {
+        links.forEach((a, key) => {
+          if (key === id) {
+            a.setAttribute('aria-current', 'location');
+            // keep the active tab in view on the mobile strip
+            const strip = a.closest('ol');
+            if (strip && strip.scrollWidth > strip.clientWidth) {
+              const delta = a.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+              strip.scrollTo({ left: strip.scrollLeft + delta - 12, behavior: 'smooth' });
+            }
+          } else a.removeAttribute('aria-current');
+        });
+      };
+
+      if (sections.length && 'IntersectionObserver' in window) {
+        // A thin horizontal band ~40% down the viewport: whichever section
+        // crosses it is the one being read. Works for sections of any height.
+        const spy = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
+          },
+          { rootMargin: '-40% 0px -59% 0px', threshold: 0 },
+        );
+        sections.forEach((s) => spy.observe(s));
+      }
+    </script>
+  </body>
+</html>

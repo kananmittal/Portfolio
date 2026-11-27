@@ -1,0 +1,83 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  THE NEXT CHAPTER
+#  kind: question   -> an open research question (numbered on the site)
+#        direction  -> a direction I want to move in
+#        invitation -> who I'd like to hear from
+#  These are intentions, not achievements. Keep them honest and a little unfinished.
+#  No application strategy, target schools or exam scores here — this page is public.
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: q-disagreement
+  kind: question
+  title: When the voice says one thing and the words say another, what should the system believe?
+  body: >-
+    Most fusion methods average the disagreement away. I suspect the disagreement is often the
+    most informative part.
+  themes: [multimodal, affective]
+
+- id: q-calibrated-affect
+  kind: question
+  title: Can a model's uncertainty about someone's emotional state be calibrated well enough for a robot to act on it — or to decide not to?
+  themes: [trustworthy, hri]
+
+- id: q-lab-to-room
+  kind: question
+  title: What does it take for an emotion recognition result to survive a real room?
+  body: >-
+    A real accent, a real microphone, a real bad day. The gap between lab and deployment is
+    well documented. I want to understand it, not just report it.
+  themes: [affective, embodied]
+
+- id: q-trajectories
+  kind: question
+  title: Affect isn't a snapshot. How do you model where someone's state is heading — and how an agent's own actions change it?
+  themes: [affective, hri]
+
+- id: q-care
+  kind: question
+  title: In care settings, who decides what an "appropriate" response is?
+  body: >-
+    And how do you build that decision into the system from the start, instead of bolting an
+    ethics section onto the end?
+  themes: [care, trustworthy]
+
+- id: q-trust
+  kind: question
+  title: What does trust between a person and a robot look like when the robot is allowed to say "I'm not sure"?
+  themes: [hri, trustworthy]
+
+- id: d-research
+  kind: direction
+  title: Deeper research
+  body: >-
+    I want to keep doing research — in environments where these questions are taken seriously
+    and where I can learn from people who've been asking them for longer than I have.
+
+- id: d-build
+  kind: direction
+  title: Keep building
+  body: >-
+    I don't want to only write about systems. I want to keep building ones that work outside
+    the notebook, and measuring them honestly when they don't.
+
+- id: d-people
+  kind: direction
+  title: Find my people
+  body: >-
+    Mentors, collaborators, other students stuck on the same questions. Most of what I've done
+    so far started with a conversation.
+
+- id: i-researchers
+  kind: invitation
+  title: Researchers
+  body: Working on affective computing, HRI, calibration or care robotics — I'd love to compare notes, or hear where you think I'm wrong.
+
+- id: i-students
+  kind: invitation
+  title: Students
+  body: Curious how an undergraduate ends up co-authoring papers? Ask. I'll tell you what actually happened, not the polished version.
+
+- id: i-builders
+  kind: invitation
+  title: People building in care, safety or robotics
+  body: If you're deploying systems that have to read people, I'm interested in what breaks.

@@ -1,0 +1,161 @@
+---
+/**
+ * A photograph pinned into the notebook.
+ *   variant="polaroid"  white border, handwritten caption (default)
+ *   variant="plain"     no border, for technical images
+ *   variant="cutout"    thick white border, no caption strip
+ * If the file is missing from public/, a pencil sketch takes its place —
+ * so pages never break while photographs are still being chosen.
+ */
+import Sketch from './Sketch.astro';
+import { imageSize, publicFileExists, withBase } from '../lib/site';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  caption?: string;
+  tilt?: number; // degrees
+  tape?: 'top' | 'corners' | 'none';
+  variant?: 'polaroid' | 'plain' | 'cutout';
+  fallback?: string; // sketch name used if the image is missing
+  fallbackLabel?: string;
+  eager?: boolean;
+  class?: string;
+  sizes?: string;
+}
+const {
+  src,
+  alt = '',
+  caption,
+  tilt = 0,
+  tape = 'top',
+  variant = 'polaroid',
+  fallback = 'pencil',
+  fallbackLabel = 'photo coming soon',
+  eager = false,
+  class: cls = '',
+} = Astro.props;
+
+const exists = publicFileExists(src);
+const dims = exists && src ? await imageSize(src) : null;
+---
+
+<figure
+  class:list={['photo', `photo--${variant}`, cls, { 'photo--empty': !exists }]}
+  style={`--tilt:${tilt}deg`}
+  data-settle
+>
+  {tape === 'top' && <span class="tape tape--top" aria-hidden="true" />}
+  {
+    tape === 'corners' && (
+      <>
+        <span class="tape tape--tl" aria-hidden="true" />
+        <span class="tape tape--br" aria-hidden="true" />
+      </>
+    )
+  }
+  <div class="photo__frame">
+    {
+      exists && src ? (
+        <img
+          src={withBase(src)}
+          alt={alt}
+          width={dims?.width}
+          height={dims?.height}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      ) : (
+        <div class="photo__placeholder">
+          <Sketch name={fallback} class="photo__sketch" />
+          <span class="hand">{fallbackLabel}</span>
+        </div>
+      )
+    }
+  </div>
+  {caption && variant !== 'cutout' && <figcaption class="hand">{caption}</figcaption>}
+</figure>
+
+<style>
+  .photo {
+    position: relative;
+    margin: 0;
+    transform: rotate(var(--tilt));
+    transition:
+      transform 0.6s var(--ease),
+      translate 0.45s var(--ease);
+    max-width: 100%;
+  }
+  .photo:hover {
+    translate: 0 -3px;
+  }
+  .photo--polaroid,
+  .photo--cutout {
+    background: #fffdf8;
+    padding: 0.65rem 0.65rem 0;
+    box-shadow: var(--shadow-lift);
+    border: 1px solid rgb(38 37 31 / 0.06);
+  }
+  .photo--cutout {
+    padding: 0.55rem;
+  }
+  .photo__frame {
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+  .photo__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.88) contrast(1.02) sepia(0.06);
+  }
+  figcaption {
+    font-size: 1.3rem;
+    color: var(--ink-soft);
+    padding: 0.45rem 0.2rem 0.7rem;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .photo__placeholder {
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.6rem;
+    color: var(--pencil-faint);
+    background:
+      linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 18px 18px,
+      var(--paper-deep);
+    padding: 1.5rem;
+  }
+  .photo__placeholder .hand {
+    font-size: 1.2rem;
+    color: var(--pencil);
+  }
+  :global(.photo__sketch) {
+    width: 55%;
+    max-width: 9rem;
+  }
+  .tape--top {
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  .tape--tl {
+    top: -0.5rem;
+    left: -1.4rem;
+    transform: rotate(-38deg);
+  }
+  .tape--br {
+    bottom: -0.4rem;
+    right: -1.4rem;
+    transform: rotate(-38deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo:hover {
+      translate: none;
+    }
+  }
+</style>

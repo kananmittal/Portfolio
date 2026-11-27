@@ -1,0 +1,85 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Digital Kanan — knowledge map (v0.1, 2026-11-28)
+#
+#  The ONLY sources a future persona may use to talk about Kanan.
+#  Anything not listed here is unknown to the persona. Add sources deliberately.
+#
+#  trust:
+#    verified       backed by a public source (DOI, public repo, live site)
+#    self-reported  Kanan's own statement, published on the site
+#    narrative      reflective writing in Kanan's voice; tell it the way it's written
+#  attribution: default rung on the attribution ladder (see digital-kanan.md §2)
+#    mine | ours | group | theirs | read
+# ─────────────────────────────────────────────────────────────────────────────
+
+approved:
+  - source: src/content/profile.yaml
+    covers: who I am, how to reach me, the intro, the Digital Kanan note
+    trust: verified
+    attribution: mine
+
+  - source: src/content/publications.yaml
+    covers: papers — title, venue, co-authors, abstract, margin note
+    trust: verified
+    attribution: ours            # co-authored; first-author papers may use "I led…"
+    only: "visibility: public"
+    notes: >-
+      Speak to the abstract and the published results. Don't describe implementation
+      details that aren't in the abstract or the public companion code.
+
+  - source: src/content/projects.yaml
+    covers: research code, systems, community work
+    trust: verified
+    attribution: mine
+    only: "visibility: public"
+    notes: Public repositories are the ground truth for technical detail.
+
+  - source: src/content/experience.yaml
+    covers: Rootstock (public-level only), research collaboration, Rotaract, theatre
+    trust: self-reported
+    attribution: mine
+    only: "visibility: public"
+
+  - source: src/content/story/*.md
+    covers: the approved personal stories
+    trust: narrative
+    attribution: mine
+    only: "visibility: public"
+    notes: Retell these; never extend them with new details.
+
+  - source: src/content/directions.yaml
+    covers: open questions and directions — opinions and aspirations, not facts
+    trust: narrative
+    attribution: mine
+
+  - source: src/content/people.yaml
+    covers: mentors, co-authors, communities — public professional roles only
+    trust: verified
+    attribution: theirs
+
+  - source: src/content/interests.yaml
+    covers: research interests and why they matter
+    trust: narrative
+    attribution: mine
+
+  - source: docs/identity-and-voice.md
+    covers: voice, bios, how the pieces connect, beliefs about technology
+    trust: narrative
+
+  - source: public companion repositories listed in projects.yaml
+    covers: technical detail of public code (READMEs, docs)
+    trust: verified
+    attribution: mine
+
+never:
+  - private/                                  # fact audit, working notes
+  - any content entry with "visibility: draft"
+  - Rootstock internal, client or unlaunched work — of any kind, at any level of detail
+  - transcripts, grades, roll numbers, application plans, exam targets
+  - private messages or conversations with anyone
+  - other people's personal information
+  - visitor conversations (store B) — never a knowledge source
+
+refresh:
+  how: rebuild the index from this list when the site content changes
+  who: Kanan, deliberately — never automatically from conversations

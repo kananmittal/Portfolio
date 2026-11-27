@@ -1,0 +1,114 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  THE PEOPLE
+#  group: mentor | coauthor | research-community | community | teacher | friend
+#
+#  Rules for this page:
+#   - No invented quotes, testimonials or endorsements. Ever.
+#   - Only public, professional information about other people.
+#   - Friends and teachers stay as drafts unless they've said they're happy to
+#     be named. Ask first.
+#   - image: optional, under public/images/people/, only with permission.
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: rashmi-chawla
+  name: Dr. Rashmi Chawla
+  group: mentor
+  affiliation: Associate Professor, ECE, J.C. Bose University of Science and Technology, YMCA, Faridabad · Postdoctoral researcher, University of Calabria
+  relation: Mentor and co-author
+  note: >-
+    Central to how my research started and how it's grown. She's a co-author on SAFE-GUARD
+    and on the human–robot collaboration review, and she's the reason a lot of my questions
+    turned into papers instead of staying questions.
+  url: https://www.linkedin.com/in/rashmi-chawla-710348128/
+  visibility: public
+  verification: verified
+  sources:
+    - https://doi.org/10.1007/s44430-026-00028-2 (affiliation)
+    - https://music4-d.vercel.app (title)
+
+- id: giancarlo-fortino
+  name: Prof. Giancarlo Fortino
+  group: coauthor
+  affiliation: Full Professor, DIMES, University of Calabria · IEEE Fellow
+  relation: Co-author — SAFE-GUARD (IEEE CAI 2026) and the HRC review (Discover Robotics 2026)
+  url: https://projects.dimes.unical.it/music4d/il-team/
+  visibility: public
+  verification: verified
+  sources: [https://doi.org/10.1109/CAI68641.2026.11536405]
+
+- id: nidhi-goel
+  name: Nidhi Goel
+  group: coauthor
+  affiliation: ECE Department, IGDTUW
+  relation: Co-author — Speech Emotion Recognition with Dual-Stream Channel Attention (IEEE ICHMS 2026)
+  visibility: public
+  verification: verified
+  sources: [https://doi.org/10.1109/ICHMS69701.2026.11602152]
+
+- id: nikhilsingh-parihar
+  name: Nikhilsingh Parihar
+  group: coauthor
+  affiliation: IIIT Hyderabad
+  relation: Co-author — the HRC review (Discover Robotics 2026)
+  visibility: public
+  verification: verified
+  sources: [https://doi.org/10.1007/s44430-026-00028-2]
+
+- id: divyanshi-agarwal
+  name: Divyanshi Agarwal
+  group: coauthor
+  relation: Co-author — Speech Emotion Recognition with Dual-Stream Channel Attention (IEEE ICHMS 2026)
+  visibility: public
+  verification: verified
+  sources: [https://doi.org/10.1109/ICHMS69701.2026.11602152]
+
+- id: fabric-coauthors
+  name: Ritvik Chawla, Gaurav Singh & Chirag Kumar
+  group: coauthor
+  relation: Co-authors — Fabric Classification for Textile Waste Circular Economy (IEEE ICAI-TEMS 2025)
+  visibility: public
+  verification: verified
+  sources: [https://doi.org/10.1109/ICAI-TEMS64510.2025.11467654]
+
+- id: music4d-team
+  name: The MUSIC4D team
+  group: research-community
+  affiliation: DIMES, University of Calabria
+  relation: A research community I've been lucky to work alongside
+  note: >-
+    Robots, orchestras and emotion recognition in one project. Seeing a group take
+    human–robot collaboration that seriously — and that creatively — changed what I thought
+    the field could look like.
+  url: https://projects.dimes.unical.it/music4d/il-team/
+  visibility: public
+  verification: verified
+  sources: [https://music4-d.vercel.app]
+
+- id: igdtuw-ece
+  name: The ECE department at IGDTUW
+  group: community
+  relation: Where the degree — and most of the questions — started
+  visibility: public
+  verification: verified
+
+- id: rotaract-club
+  name: Rotaract Club of Delhi Dynamic Leaders
+  group: community
+  relation: Two years on the board, and a lot of people who taught me how things actually get done
+  visibility: public
+  verification: user-provided
+
+- id: theatre-people
+  name: Everyone I've done theatre with
+  group: community
+  relation: The street play, the stage play, and every rehearsal that ran too late
+  visibility: public
+  verification: user-provided
+
+# ── Add people here once they've said yes ───────────────────────────────────
+- id: example-teacher
+  name: "[Teacher's name]"
+  group: teacher
+  relation: "[what they taught you — not just the subject]"
+  visibility: draft
+  verification: user-provided

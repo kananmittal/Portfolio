@@ -94,12 +94,14 @@ const restrictedPaths = files.filter((f) => /(^|\/)(private|persona|docs)\//.tes
 for (const f of restrictedPaths) errors.push(`restricted file shipped: ${rel(f)}`);
 
 const textFiles = files.filter((f) => /\.(html|js|css|json|txt|xml|svg|md|webmanifest)$/.test(f));
-// Confidential names must never appear publicly — but listing them here in plain text
+// Confidential names (e.g. clients who haven't agreed to be named) must never appear publicly — but listing them here in plain text
 // would itself leak them, since this script is committed. So they're stored as SHA-256
 // hashes of the lower-cased word. Extra terms can go in private/restricted-terms.txt
 // (one per line; gitignored, local only).
 const restrictedHashes = new Set([
-  '0368a6dd11599876f993a3c1ab77b1354de945fb39a75d57a8e8b7f89fd5543a',
+  '8259a19a11477954e6466041ed56f086e12aee8c2bdfc810fadd72394af2cd07',
+  'ee9a6dae8ddf882691b7ee011c3f44562f164adaf1fb4d501ebfd5a09dd530cc',
+  'e5b293e56723181c62414caaeea1c8e28b357e0d8611a31f398fddded9988f9b',
 ]);
 const localTerms = (() => {
   try {
@@ -114,8 +116,10 @@ const localTerms = (() => {
 })();
 const sha = (w) => crypto.createHash('sha256').update(w).digest('hex');
 function restrictedHit(text) {
-  const words = new Set(text.toLowerCase().match(/[a-z0-9][a-z0-9-]{2,}/g) ?? []);
-  for (const w of words) if (restrictedHashes.has(sha(w))) return true;
+  const list = text.toLowerCase().match(/[a-z0-9][a-z0-9-]{2,}/g) ?? [];
+  const grams = new Set(list);
+  for (let i = 0; i < list.length - 1; i++) grams.add(`${list[i]} ${list[i + 1]}`); // two-word names
+  for (const w of grams) if (restrictedHashes.has(sha(w))) return true;
   const lower = text.toLowerCase();
   return localTerms.some((t) => lower.includes(t));
 }

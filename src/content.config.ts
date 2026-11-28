@@ -138,6 +138,20 @@ const experience = defineCollection({
     reflection: z.string().optional(),
     initiatives: z.array(z.string()).default([]),
     links: z.array(link).default([]),
+    /** Products/projects built by the organisation's team (shown under the entry). */
+    productsIntro: z.string().optional(),
+    products: z
+      .array(
+        z.object({
+          name: z.string(),
+          kind: z.string(),
+          summary: z.string(),
+          status: z.enum(['live', 'in-development', 'pilot']).optional(),
+          link: link.optional(),
+          stack: z.array(z.string()).default([]),
+        }),
+      )
+      .default([]),
     visibility,
     verification,
     sources: z.array(z.string()).default([]),

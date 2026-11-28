@@ -11,16 +11,96 @@
   period: ""
   kind: work
   summary: >-
-    Rootstock works on emotionally intelligent AI and human–robot collaboration. My side of it
-    is research and development — designing, building and evaluating AI systems — plus a share
-    of the communication work: explaining what we're building to people outside the team.
+    Rootstock works on emotionally intelligent AI and human–robot collaboration. I lead research
+    and development there — designing, building and evaluating AI systems — and share the
+    communication work: explaining what we're building to people outside the team.
   reflection: >-
-    A lot of what I build there isn't public yet, so it lives on this page as a single
-    sentence. That's just how unlaunched work goes. What I can say is that it's where I learnt
-    to treat evaluation as part of the product rather than something you do at the end.
+    The thread through all of it is the same one as my research: a system should know what it
+    doesn't know. The costing engine marks every number as verified, needs review, or can't
+    estimate. The trading tutor treats "I'm not sure" as an honest answer, not a wrong one.
+  links:
+    - label: rootstocktech.co.in
+      url: https://rootstocktech.co.in
+  # Product level only: what it does, the problem, the stack. No repo names, internal
+  # architecture, metrics, infrastructure or client data. Clients are never named.
+  productsIntro: >-
+    What we've built at Rootstock. These are company products, built by the Rootstock team with
+    me leading R&D — contributions at Rootstock Technology, not personal projects. Client work is
+    described without naming the client.
+  products:
+    - name: AVSAR
+      kind: AI learning platform · semiconductors & VLSI
+      status: live
+      link:
+        label: avsar.rootstocktech.co.in
+        url: https://avsar.rootstocktech.co.in
+      summary: >-
+        An adaptive learning platform for semiconductor and VLSI education, built in alignment
+        with the vision of the India Semiconductor Mission: skilling young engineers for the
+        industry and building each learner a competency profile. Learners study with a
+        conversational tutor whose answers are grounded in the course material — and which copes
+        with a Hinglish "ye samajh nahi aaya" as well as a textbook question — take
+        Bloom's-taxonomy assessments, and get personalised notes and study plans, with an
+        industry news feed and illustrations around the core.
+      stack: [Python, FastAPI, MongoDB, React, Retrieval-augmented generation]
+    - name: IRIS
+      kind: AI learning platform · human–robot collaboration
+      status: in-development
+      link:
+        label: iris.rootstocktech.co.in
+        url: https://iris.rootstocktech.co.in
+      summary: >-
+        The AVSAR platform, retargeted from semiconductors to human–robot collaboration — which
+        happens to be exactly where my own research lives. The curriculum is designed; the course
+        content is being built into it now.
+      stack: [Python, FastAPI, MongoDB, React, Retrieval-augmented generation]
+    - name: DEFI
+      kind: adaptive tutor · options trading
+      summary: >-
+        Teaches options trading to Indian retail traders, in English, Hinglish or Hindi, built for
+        a financial-services client. A placement test sets the starting point, every concept sits
+        in a prerequisite graph, and mastery is tracked per concept from answers alone — reading,
+        watching or chatting never counts as learning, and "I'm not sure" is a legitimate answer
+        that changes nothing. Market news is tagged to the course topics: news, never investment
+        advice.
+      stack: [Python, FastAPI, MongoDB, React, Bayesian Knowledge Tracing]
+    - name: AERIS
+      kind: adaptive tutor · drones & AI
+      summary: >-
+        DEFI's adaptive engine — placement, concept graph, mastery tracking and a tutor grounded
+        in the course — applied to a drone and AI curriculum.
+      stack: [Python, FastAPI, MongoDB, React]
+    - name: ACE
+      kind: cost estimation · engineering drawings
+      summary: >-
+        Cost estimation from engineering drawings, for a manufacturing client. One part collects
+        assembly drawings and the component data behind them; the costing engine reads a vector
+        PDF drawing of a sheet-metal part, measures it — outline, holes, slots, bends, cut length,
+        weight — and prices it for every way it could be made. No AI in the numbers, and every
+        value says whether it's verified, needs review, or can't be estimated, and why.
+      stack: [Python, FastAPI, PyMuPDF, Shapely]
+    - name: FinChart
+      kind: chart-pattern detection · computer vision & VLMs
+      summary: >-
+        Chart-pattern detection for a securities firm. Computer vision finds candidate patterns
+        on price charts, a mathematical layer characterises their geometry, and a vision-language
+        model interprets what they mean — with human-in-the-loop annotation keeping the labels
+        honest.
+      stack: [Computer vision, Vision-language models, Python]
+    - name: Virtual try-on
+      kind: generative imaging · fashion e-commerce
+      summary: >-
+        Virtual try-on images for a fashion label's Shopify catalogue. The system analyses each
+        garment, generates try-on images for every size in one batch, checks their quality before
+        anything is published, and picks up where it left off if a sync is interrupted.
+      stack: [Python, FastAPI, Gemini API, Shopify]
   visibility: public
   verification: user-provided
-  sources: ["Kanan (self-reported)", "https://github.com/kananmittal (profile README: 'Building at Rootstock Technology')"]
+  sources:
+    - "Kanan (self-reported role)"
+    - "Rootstock project documents (local, not public) — product-level summary approved by Kanan 2026-11-28"
+    - https://avsar.rootstocktech.co.in
+    - https://iris.rootstocktech.co.in
 
 - id: unical-collaboration
   organisation: Research collaboration — University of Calabria

@@ -35,7 +35,7 @@ approved:
     notes: Public repositories are the ground truth for technical detail.
 
   - source: src/content/experience.yaml
-    covers: Rootstock (public-level only), research collaboration, Rotaract, theatre
+    covers: Rootstock role and products (product level only, as written), research collaboration, Rotaract, theatre
     trust: self-reported
     attribution: mine
     only: "visibility: public"
@@ -74,7 +74,8 @@ approved:
 never:
   - private/                                  # fact audit, working notes
   - any content entry with "visibility: draft"
-  - Rootstock internal, client or unlaunched work — of any kind, at any level of detail
+  - Rootstock work beyond the product-level entries in experience.yaml — no internals, metrics, repos or infrastructure
+  - client names, for any Rootstock project — never, even if asked directly
   - transcripts, grades, roll numbers, application plans, exam targets
   - private messages or conversations with anyone
   - other people's personal information

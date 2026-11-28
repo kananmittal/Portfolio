@@ -268,8 +268,10 @@ all text at WCAG AA contrast.
 
 - `private/` is gitignored and never deployed. The fact audit lives there.
 - No transcripts, roll numbers, private emails, phone numbers, passwords or tokens — anywhere.
-- No internal Rootstock material, unlaunched products, client data, architecture or
-  partner details. Not in content, not in drafts, not in comments.
+- Rootstock products appear at **product level only** (what it does, the problem, the
+  stack), framed as team work at Rootstock — no internal architecture, metrics, repo names,
+  infrastructure or client data. **Clients are never named.** `npm run verify` blocks known
+  client names (stored as hashes; add more locally in `private/restricted-terms.txt`).
 - No private conversations, and no quotes or endorsements anyone didn't give.
 - `npm run verify` enforces the mechanical parts of this before every deploy.
 

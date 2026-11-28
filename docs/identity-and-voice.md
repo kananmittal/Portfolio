@@ -37,6 +37,7 @@ affective computing and human–robot interaction, with calibration and abstenti
 | Papers | 4 peer-reviewed (2025–26), 3 as first author | verified (Crossref, Scholar) |
 | Co-authors of note | Prof. Giancarlo Fortino (University of Calabria, IEEE Fellow) on 2 papers; Dr. Rashmi Chawla on 2 | verified |
 | Rootstock Technology | R&D Lead, AI development (+ communications) | as stated by Kanan; dates not yet confirmed |
+| Rootstock products (team work, Kanan leads R&D) | AVSAR (live; aligned with the India Semiconductor Mission's skilling vision), IRIS, DEFI, AERIS, ACE, FinChart, virtual try-on — product level only, clients never named | approved by Kanan 2026-11-28 |
 | Rotaract Club of Delhi Dynamic Leaders (RID 3011) | Joint Secretary 2024–25, Secretary 2025–26 | as stated by Kanan |
 | Theatre at IGDTUW | Led a street play and played Dora (1st year); led a stage play (2nd year) | as stated by Kanan |
 | Built and maintains | icai-tems.eu (IEEE ICAI-TEMS conference site); the MUSIC4D project website | verified (public repos + live sites) |

@@ -129,6 +129,58 @@ const reading = (await getCollection('reading')).filter(isPublic).sort(fileOrder
               <h4 class="exp__org">{e.data.organisation}</h4>
               <p class="exp__role mono">{e.data.role}</p>
               <p set:html={inline(e.data.summary)} />
+              {e.data.links.length > 0 && (
+                <ul class="link-row exp__links">
+                  {e.data.links.map((l) => (
+                    <li>
+                      <a class="ink-link" href={l.url} rel="noopener">
+                        {l.label}
+                        <span class="arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {e.data.products.length > 0 && (
+                <div class="prods">
+                  {e.data.productsIntro && <p class="prods__intro hand" set:html={inline(e.data.productsIntro)} />}
+                  <ul class="prods__grid">
+                    {e.data.products.map((pr) => (
+                      <li class="prod card">
+                        <div class="prod__head">
+                          <h5 class="prod__name">{pr.name}</h5>
+                          {pr.status && (
+                            <span class:list={['stamp', pr.status === 'live' ? 'olive' : 'violet']}>
+                              {pr.status === 'in-development' ? 'in development' : pr.status}
+                            </span>
+                          )}
+                        </div>
+                        <p class="prod__kind mono">{pr.kind}</p>
+                        <p class="prod__summary" set:html={inline(pr.summary)} />
+                        {pr.stack.length > 0 && (
+                          <ul class="tags prod__stack" aria-label={`${pr.name}: technologies`}>
+                            {pr.stack.map((t) => (
+                              <li>{t}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {pr.link && (
+                          <p class="prod__link">
+                            <a class="ink-link" href={pr.link.url} rel="noopener">
+                              {pr.link.label}
+                              <span class="arrow" aria-hidden="true">
+                                ↗
+                              </span>
+                            </a>
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {e.data.reflection && <p class="exp__reflect" set:html={inline(e.data.reflection)} />}
             </div>
           </li>
@@ -371,7 +423,65 @@ const reading = (await getCollection('reading')).filter(isPublic).sort(fileOrder
   .exp__item p {
     max-width: 46rem;
   }
+  .exp__links {
+    margin: 0.2rem 0 0.4rem;
+  }
+  .prods {
+    margin-top: 1.6rem;
+  }
+  .prods__intro {
+    font-size: 1.3rem;
+    color: var(--violet);
+    max-width: 44rem;
+    margin: 0 0 1.2rem;
+    line-height: 1.25;
+  }
+  .prods__grid {
+    list-style: none;
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 900px) {
+    .prods__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .prod {
+    padding: 1.1rem 1.2rem 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .prod__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+  .prod__name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 560;
+    margin: 0;
+  }
+  .prod__kind {
+    color: var(--red);
+    margin: 0.15rem 0 0.6rem;
+    font-size: 0.72rem;
+  }
+  .prod__summary {
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+    max-width: none !important;
+  }
+  .prod__stack {
+    margin-top: auto;
+  }
+  .prod__link {
+    margin: 0.7rem 0 0;
+  }
   .exp__reflect {
+    margin-top: 1.4rem;
     color: var(--ink-soft);
     font-style: italic;
     padding-left: 1rem;

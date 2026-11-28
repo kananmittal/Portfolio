@@ -30,38 +30,56 @@ function initials(name: string) {
   <div class="page">
     <SectionHead id="people-heading" number={head.number} title={head.title} kicker={head.kicker} lede={head.lede} aside={head.aside} />
 
-    {
-      mentors.map((m) => {
-        const hasImg = m.data.image && publicFileExists(m.data.image.src);
-        return (
-          <article class="mentor card" aria-labelledby={`p-${m.id}`} data-reveal>
-            <div class="mentor__badge">
-              {hasImg && m.data.image ? (
-                <Photo src={m.data.image.src} alt={m.data.image.alt} variant="cutout" tape="none" tilt={-2} />
-              ) : (
-                <span class="mentor__initials" aria-hidden="true">
-                  {initials(m.data.name)}
-                </span>
-              )}
-            </div>
-            <div>
-              <p class="label mentor__label">{m.data.relation}</p>
-              <h3 id={`p-${m.id}`} class="mentor__name">
-                {m.data.url ? (
-                  <a href={m.data.url} rel="noopener">
-                    {m.data.name}
-                  </a>
+    <div class="mentors">
+      {
+        mentors.map((m, i) => {
+          const hasImg = m.data.image && publicFileExists(m.data.image.src);
+          const tilt = [-6, 4, -3][i % 3];
+          const linkName = m.data.url && m.data.links.length === 0;
+          return (
+            <article class="mentor card" aria-labelledby={`p-${m.id}`} data-reveal>
+              <div class="mentor__badge">
+                {hasImg && m.data.image ? (
+                  <Photo src={m.data.image.src} alt={m.data.image.alt} variant="cutout" tape="none" tilt={-2} />
                 ) : (
-                  m.data.name
+                  <span class="mentor__initials" style={`--tilt: ${tilt}deg`} aria-hidden="true">
+                    {initials(m.data.name)}
+                  </span>
                 )}
-              </h3>
-              {m.data.affiliation && <p class="mentor__aff mono">{m.data.affiliation}</p>}
-              {m.data.note && <p class="mentor__note" set:html={inline(m.data.note)} />}
-            </div>
-          </article>
-        );
-      })
-    }
+              </div>
+              <div>
+                <p class="label mentor__label">{m.data.relation}</p>
+                <h3 id={`p-${m.id}`} class="mentor__name">
+                  {linkName ? (
+                    <a href={m.data.url} rel="noopener">
+                      {m.data.name}
+                    </a>
+                  ) : (
+                    m.data.name
+                  )}
+                </h3>
+                {m.data.affiliation && <p class="mentor__aff mono">{m.data.affiliation}</p>}
+                {m.data.note && <p class="mentor__note" set:html={inline(m.data.note)} />}
+                {m.data.links.length > 0 && (
+                  <ul class="link-row mentor__links" aria-label={`${m.data.name} online`}>
+                    {m.data.links.map((l) => (
+                      <li>
+                        <a class="ink-link" href={l.url} rel="noopener">
+                          {l.label}
+                          <span class="arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
 
     <div class="ack">
       {
@@ -167,12 +185,16 @@ function initials(name: string) {
 </section>
 
 <style>
+  .mentors {
+    display: grid;
+    gap: clamp(1.2rem, 0.9rem + 1.2vw, 1.8rem);
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4rem);
+  }
   .mentor {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem 2.2rem;
     padding: clamp(1.4rem, 1rem + 2vw, 2.4rem);
-    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4rem);
     background:
       linear-gradient(90deg, transparent 0, transparent 0.5rem, rgb(156 58 46 / 0.08) 0.5rem, rgb(156 58 46 / 0.08) calc(0.5rem + 2px), transparent calc(0.5rem + 2px)),
       var(--paper-card);
@@ -192,7 +214,7 @@ function initials(name: string) {
     font-family: var(--font-hand);
     font-size: 2.6rem;
     color: var(--red);
-    transform: rotate(-6deg);
+    transform: rotate(var(--tilt, -6deg));
   }
   .mentor__label {
     color: var(--red);
@@ -218,6 +240,10 @@ function initials(name: string) {
     line-height: 1.55;
     color: var(--ink-soft);
     margin: 0;
+  }
+  .mentor__links {
+    margin-top: 1.1rem;
+    font-size: 0.95rem;
   }
 
   .ack {

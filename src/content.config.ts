@@ -208,6 +208,9 @@ const people = defineCollection({
     relation: z.string(),
     note: z.string().optional(),
     url: z.string().optional(),
+    // Public, professional profiles only (Scholar, ORCID, LinkedIn, homepage). Each one
+    // checked against the person's own page or their publication record.
+    links: z.array(link).default([]),
     image: image.optional(),
     visibility,
     verification,

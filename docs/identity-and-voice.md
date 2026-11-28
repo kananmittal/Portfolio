@@ -35,7 +35,7 @@ affective computing and human–robot interaction, with calibration and abstenti
 | Degree | B.Tech. in Electronics and Communication Engineering with Artificial Intelligence | as stated by Kanan; confirm exact title against the official scheme |
 | Graduation | 2027 | as stated by Kanan |
 | Papers | 4 peer-reviewed (2025–26), 3 as first author | verified (Crossref, Scholar) |
-| Co-authors of note | Prof. Giancarlo Fortino (University of Calabria, IEEE Fellow) on 2 papers; Dr. Rashmi Chawla on 2 | verified |
+| Mentors (and co-authors) | Dr. Rashmi Chawla (2 papers); Prof. Nidhi Goel, IGDTUW (1 paper); Prof. Giancarlo Fortino, University of Calabria, IEEE Fellow (2 papers) | papers verified; mentorship as stated by Kanan — say "guided", never "supervised" |
 | Rootstock Technology | R&D Lead, AI development (+ communications) | as stated by Kanan; dates not yet confirmed |
 | Rootstock products (team work, Kanan leads R&D) | AVSAR (live; aligned with the India Semiconductor Mission's skilling vision), IRIS, DEFI, AERIS, ACE, FinChart, virtual try-on — product level only, clients never named | approved by Kanan 2026-11-28 |
 | Rotaract Club of Delhi Dynamic Leaders (RID 3011) | Joint Secretary 2024–25, Secretary 2025–26 | as stated by Kanan |

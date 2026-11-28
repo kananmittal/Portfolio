@@ -19,31 +19,69 @@
     Central to how my research started and how it's grown. She's a co-author on SAFE-GUARD
     and on the human–robot collaboration review, and she's the reason a lot of my questions
     turned into papers instead of staying questions.
-  url: https://www.linkedin.com/in/rashmi-chawla-710348128/
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/rashmi-chawla-710348128/
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=UANLlcsAAAAJ
+    - label: ORCID
+      url: https://orcid.org/0000-0001-9816-6831
   visibility: public
   verification: verified
   sources:
     - https://doi.org/10.1007/s44430-026-00028-2 (affiliation)
     - https://music4-d.vercel.app (title)
+    - OpenAlex A5047796563 (ORCID; works match the Scholar profile)
+
+- id: nidhi-goel
+  name: Prof. Nidhi Goel
+  group: mentor
+  affiliation: Professor, Department of Electronics and Communication Engineering, IGDTUW, Delhi
+  relation: Mentor and co-author
+  note: >-
+    She's seen my research journey up close, here at IGDTUW — guiding it, and helping me grow
+    as a researcher along the way. She's also my co-author on the dual-stream speech emotion
+    recognition paper at IEEE ICHMS.
+  links:
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=gDpJuRwAAAAJ
+    - label: ORCID
+      url: https://orcid.org/0000-0001-7089-7077
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/nidhi-gooel-7bb48222/
+  visibility: public
+  verification: verified
+  sources:
+    - https://doi.org/10.1109/ICHMS69701.2026.11602152
+    - OpenAlex A5062926793 (ORCID, IGDTUW; top works match the Scholar profile)
+    - "Kanan (mentorship, 2026-11-28)"
 
 - id: giancarlo-fortino
   name: Prof. Giancarlo Fortino
-  group: coauthor
-  affiliation: Full Professor, DIMES, University of Calabria · IEEE Fellow
-  relation: Co-author — SAFE-GUARD (IEEE CAI 2026) and the HRC review (Discover Robotics 2026)
-  url: https://projects.dimes.unical.it/music4d/il-team/
+  group: mentor
+  affiliation: Full Professor of Computer Engineering, DIMES, University of Calabria · IEEE Fellow
+  relation: Mentor and co-author
+  note: >-
+    He's seen my research journey and guided me through a good part of it. We've written two
+    papers together — SAFE-GUARD at IEEE CAI and the human–robot collaboration review in
+    Discover Robotics — and his group's work on emotion-aware human–robot collaboration is
+    very much where my own questions are heading.
+  links:
+    - label: Homepage
+      url: https://labs.dimes.unical.it/speme/people/giancarlo-fortino/
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=ecImn1MAAAAJ
+    - label: ORCID
+      url: https://orcid.org/0000-0002-4039-891X
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/giancarlo-fortino-2040067/
   visibility: public
   verification: verified
-  sources: [https://doi.org/10.1109/CAI68641.2026.11536405]
-
-- id: nidhi-goel
-  name: Nidhi Goel
-  group: coauthor
-  affiliation: ECE Department, IGDTUW
-  relation: Co-author — Speech Emotion Recognition with Dual-Stream Channel Attention (IEEE ICHMS 2026)
-  visibility: public
-  verification: verified
-  sources: [https://doi.org/10.1109/ICHMS69701.2026.11602152]
+  sources:
+    - https://doi.org/10.1109/CAI68641.2026.11536405
+    - https://labs.dimes.unical.it/speme/people/giancarlo-fortino/ (title, LinkedIn, Scholar)
+    - https://orcid.org/0000-0002-4039-891X
+    - "Kanan (mentorship, 2026-11-28)"
 
 - id: nikhilsingh-parihar
   name: Nikhilsingh Parihar

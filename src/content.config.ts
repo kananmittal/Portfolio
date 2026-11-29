@@ -308,8 +308,9 @@ const journey = defineCollection({
     built: z.object({
       heading: lines,
       lede: z.string(),
-      scrap: lines,
-      groups: z.array(z.object({ key: z.enum(['research', 'systems', 'community']), title: z.string(), note: lines })),
+      groups: z.array(
+        z.object({ key: z.enum(['research', 'systems', 'community']), title: z.string(), note: lines, fact: lines.optional() }),
+      ),
       status: z.record(z.string(), z.string()),
       more: z.string(),
       paper: z.string(),

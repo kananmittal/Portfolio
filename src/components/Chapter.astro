@@ -12,11 +12,18 @@ interface Props {
   stage?: string;
   class?: string;
   label?: string;
+  /** Steps (from 0) that have a note in the head, id `${id}-n${k + 1}`, written as the page lands, before the page's own notes. */
+  notes?: number[];
 }
-const { id, steps, stage = 'min(470px, 62svh)', class: cls } = Astro.props;
+const { id, steps, stage = 'min(470px, 62svh)', class: cls, notes = [] } = Astro.props;
 const last = pageRange(steps - 1, steps);
 const plays = Array.from({ length: steps }, (_, k) => {
-  const list = [k === 0 ? `#${id}-head` : '', `#${id}-p${k + 1}`, k === steps - 1 ? `#${id}-foot` : ''];
+  const list = [
+    k === 0 ? `#${id}-head` : '',
+    notes.includes(k) ? `#${id}-n${k + 1}` : '',
+    `#${id}-p${k + 1}`,
+    k === steps - 1 ? `#${id}-foot` : '',
+  ];
   return list.filter(Boolean).join(',');
 });
 const style = `--steps:${steps}; --tl:--tl-${id}; --stage-h:${stage}; --f0:${steps > 1 ? last.from : '0%'}; --f1:${steps > 1 ? last.to : '0%'}`;

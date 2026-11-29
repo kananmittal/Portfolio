@@ -46,7 +46,9 @@ function beatsOf(scene) {
   const list = [];
   targets.forEach((t) => {
     if (t.dataset.beat) list.push(t);
-    list.push(...t.querySelectorAll('[data-beat]'));
+    // A [data-own] block (a head note that belongs to a later page) only plays when it is the target.
+    const own = t.closest('[data-own]');
+    list.push(...[...t.querySelectorAll('[data-beat]')].filter((b) => (b.closest('[data-own]') ?? own) === own));
   });
   return list.sort((a, b) => (Number(a.dataset.order) || 0) - (Number(b.dataset.order) || 0));
 }

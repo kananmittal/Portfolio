@@ -4,7 +4,7 @@
 #  to the next, margin notes, the experiment, and button labels.
 #
 #  The site moves one stop at a time. In order:
-#    hello → experiment → work → built → where → papers → next → directions
+#    hello → experiment → work → built → papers → where → next → directions
 #    → story → people → close
 #
 #  Handwritten text is written as a list: one item per line, because the pen
@@ -24,8 +24,8 @@ site:
     - { target: try, label: Experiment }
     - { target: work, label: What I work on }
     - { target: built, label: "Things I've built" }
-    - { target: where, label: Where the work happens }
     - { target: papers, label: Papers }
+    - { target: where, label: Where the work happens }
     - { target: next, label: The next chapter }
     - { target: story, label: The story }
     - { target: people, label: The people }
@@ -86,17 +86,21 @@ site:
   built:
     heading: ["Things I've", "built"]
     lede: The code behind the papers, the systems meant to be used, and a few things built for other people.
-    scrap: ["papers first.", "code is the receipt."]
+    # `fact` is the sticky note beside each page: one true, specific reason to look.
+    # It changes as each page arrives. Leave it out and that page has no note.
     groups:
       - key: research
         title: Research code
         note: ["the receipts for the papers,", "and the work that hasn't become one yet"]
+        fact: ["two of these", "became papers"]
       - key: systems
         title: "Systems I've built"
         note: ["things meant to be used,", "not just evaluated"]
+        fact: ["one of these was", "built for a", "government office"]
       - key: community
         title: For other people
         note: ["sites and tools I built for groups I'm part of"]
+        fact: ["my first paper", "was published at", "the conference", "whose site I built"]
     status:
       in-progress: in progress
       active: ongoing
@@ -119,7 +123,7 @@ site:
       ai: Artificial intelligence
       computing: Computing
       broader: Beyond engineering
-    bridge: and where I build things with a team
+    bridge: and what made it into print
 
   where:
     heading: ["Where the work happens"]
@@ -129,7 +133,7 @@ site:
       pilot: pilot
     more: Read more
     close: Close
-    bridge: and what made it into print
+    bridge: still curious where this leads
 
   papers:
     heading: ["Papers"]
@@ -150,7 +154,7 @@ site:
     abstractTitle: Abstract
     pages: pp.
     close: Close
-    bridge: still curious where this leads
+    bridge: and where I build things with a team
 
   next:
     heading: ["The next chapter"]

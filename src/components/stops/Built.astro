@@ -27,17 +27,33 @@ const courseGroups = areaKeys
   .filter((g) => g.items.length);
 
 const steps = pages.length + 2;
+// Each page's sticky note shows while that page is up: from halfway in to halfway out.
+const noteStyle = (i: number) => {
+  const step = 100 / Math.max(1, steps - 1);
+  return `--s0:${Math.max(0, (i - 0.5) * step).toFixed(2)}%; --s1:${((i + 0.5) * step).toFixed(2)}%`;
+};
+const noted = pages.flatMap((g, i) => (g.fact ? [i] : []));
 const doi = (id?: string) => {
   const p = id ? pubs.get(id) : undefined;
   return p?.doi ? `https://doi.org/${p.doi}` : p?.url;
 };
 ---
 
-<Chapter id="built" steps={steps} stage="min(750px, 83svh)" class="built">
+<Chapter id="built" steps={steps} stage="min(750px, 83svh)" class="built" notes={noted}>
   <Fragment slot="head">
     <InkHeading chunks={b.heading} />
     <p class="lede" data-beat="rise" set:html={inline(b.lede)} />
-    <Hand class="scrap" lines={b.scrap} style="--rot:-3deg" />
+    <div class="step-notes">
+      {
+        pages.map((g, i) =>
+          g.fact ? (
+            <div class:list={['step-note', i === 0 && 'first']} id={`built-n${i + 1}`} data-own style={noteStyle(i)}>
+              <Hand class="scrap" lines={g.fact} style={`--rot:${i % 2 ? 3 : -3}deg`} />
+            </div>
+          ) : null,
+        )
+      }
+    </div>
   </Fragment>
 
   {
@@ -48,6 +64,7 @@ const doi = (id?: string) => {
             <h3>{g.title}</h3>
             <Hand class="page-note" lines={g.note} />
           </header>
+          {g.fact && <Hand class="scrap slide-note" lines={g.fact} style="--rot:2deg" />}
           <ul class="rows">
             {g.items.map((p) => {
               const status = b.status[p.data.status] ?? '';
@@ -146,7 +163,7 @@ const doi = (id?: string) => {
     </article>
   </div>
 
-  <Fragment slot="foot"><Bridge text={b.bridge} to="where" /></Fragment>
+  <Fragment slot="foot"><Bridge text={b.bridge} to="papers" /></Fragment>
 
   <Fragment slot="after">
     {

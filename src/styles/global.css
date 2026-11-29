@@ -968,6 +968,43 @@ main {
   inset: 0 0 auto 0;
   scroll-snap-align: none;
 }
+/* Built: one sticky note per page, beside the chapter heading. It shows while its page is up. */
+.step-notes,
+.pin-on .slide-note {
+  display: none;
+}
+.slide-note {
+  margin: 2px 0 18px;
+}
+.pin-on .chapter .step-notes {
+  display: block;
+  position: relative;
+  margin-top: 26px;
+  min-height: 150px;
+}
+.pin-on .step-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: stepNote linear both;
+  animation-timeline: var(--tl);
+  animation-range: contain var(--s0) contain var(--s1);
+}
+.pin-on .step-note.first {
+  animation-name: stepNoteFirst;
+}
+.pin-on .step-note .scrap {
+  margin: 0;
+}
+@keyframes stepNote {
+  0% { opacity: 0; }
+  25%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes stepNoteFirst {
+  0%, 50% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .pin-on .chapter .foot {
   margin: 0;
 }

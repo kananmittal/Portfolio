@@ -130,6 +130,10 @@ const experience = defineCollection({
     links: z.array(link).default([]),
     /** Products/projects built by the organisation's team (shown under the entry). */
     productsIntro: z.string().optional(),
+    /** Handwritten postcard text for a collaboration, one item per line. */
+    postcard: z.array(z.string()).optional(),
+    /** The word on the postcard's stamp. */
+    stamp: z.string().optional(),
     products: z
       .array(
         z.object({
@@ -138,6 +142,14 @@ const experience = defineCollection({
           summary: z.string(),
           /** The rest of the story, opened from "Read more". */
           more: z.string().optional(),
+          /** A few words for the product map: what it is for. Falls back to `kind`. */
+          short: z.string().optional(),
+          /** Name of the product this one was built from; draws an arrow on the map. */
+          from: z.string().optional(),
+          /** Handwritten label on that arrow, e.g. "same engine". */
+          fromNote: z.string().optional(),
+          /** A handwritten note under the product on the map, one item per line. */
+          note: z.array(z.string()).optional(),
           status: z.enum(['live', 'in-development', 'pilot']).optional(),
           link: link.optional(),
           stack: z.array(z.string()).default([]),
@@ -329,6 +341,9 @@ const journey = defineCollection({
     }),
     where: z.object({
       heading: lines,
+      caption: lines,
+      singles: z.string(),
+      credit: z.string(),
       status: z.record(z.string(), z.string()),
       more: z.string(),
       close: z.string(),

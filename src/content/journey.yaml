@@ -127,6 +127,10 @@ site:
 
   where:
     heading: ["Where the work happens"]
+    # The product map. {n} = number of products.
+    caption: ["{n} products, one rule:", "a system should know", "what it doesn't know"]
+    singles: "and {n} more"
+    credit: Built by the Rootstock team, with me leading R&D. Clients aren't named.
     status:
       live: live
       in-development: in development

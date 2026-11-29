@@ -13,9 +13,9 @@
   period: ""
   kind: work
   summary: >-
-    Rootstock works on emotionally intelligent AI and human-robot collaboration. I lead research
-    and development: designing, building and evaluating AI systems, and explaining them to
-    people outside the team.
+    Rootstock works on emotionally intelligent AI and human-robot collaboration. I lead
+    research and development there, designing, building and evaluating AI systems, and I share
+    the communication work: explaining what we're building to people outside the team.
   reflection: >-
     The thread through all of it is the same one as my research: *a system should know what it
     doesn't know*. The costing engine marks every number as verified, needs review, or can't
@@ -29,7 +29,6 @@
   products:
     - name: AVSAR
       kind: AI learning platform for semiconductors and VLSI
-      short: learning platform for chip design
       status: live
       link:
         label: avsar.rootstocktech.co.in
@@ -46,9 +45,6 @@
       stack: [Python, FastAPI, MongoDB, React, Retrieval-augmented generation]
     - name: IRIS
       kind: AI learning platform for human-robot collaboration
-      short: learning platform for human-robot work
-      from: AVSAR
-      fromNote: same platform
       status: in-development
       link:
         label: iris.rootstocktech.co.in
@@ -61,8 +57,6 @@
       stack: [Python, FastAPI, MongoDB, React, Retrieval-augmented generation]
     - name: DEFI
       kind: adaptive tutor for options trading
-      short: tutor for options trading
-      note: ["\"I'm not sure\" counts", "as an honest answer"]
       summary: >-
         Teaches options trading to Indian retail traders, in English, Hinglish or Hindi, built
         for a financial-services client.
@@ -74,9 +68,6 @@
       stack: [Python, FastAPI, MongoDB, React, Bayesian Knowledge Tracing]
     - name: AERIS
       kind: adaptive tutor for drones and AI
-      short: tutor for drones and AI
-      from: DEFI
-      fromNote: same engine
       summary: >-
         DEFI's adaptive engine applied to a drone and AI curriculum.
       more: >-
@@ -85,8 +76,6 @@
       stack: [Python, FastAPI, MongoDB, React]
     - name: ACE
       kind: cost estimation from engineering drawings
-      short: prices parts from drawings
-      note: ["every number says", "verified, needs review", "or can't estimate"]
       summary: >-
         Cost estimation from engineering drawings, for a manufacturing client. No AI in the
         numbers.
@@ -98,7 +87,6 @@
       stack: [Python, FastAPI, PyMuPDF, Shapely]
     - name: FinChart
       kind: chart-pattern detection with computer vision and VLMs
-      short: reads patterns in price charts
       summary: >-
         Chart-pattern detection on price charts, for a securities firm.
       more: >-
@@ -108,7 +96,6 @@
       stack: [Computer vision, Vision-language models, Python]
     - name: Virtual try-on
       kind: generative imaging for fashion e-commerce
-      short: try-on photos in every size
       summary: >-
         Virtual try-on images for a fashion label's Shopify catalogue, for every size in one
         batch.
@@ -130,8 +117,6 @@
   role: Co-author
   period: "since 2025"
   kind: research
-  postcard: ["two papers together,", "and I built the site", "for their MUSIC4D project"]
-  stamp: Calabria
   summary: >-
     Two of my papers, SAFE-GUARD at IEEE CAI and the human-robot collaboration review in
     Discover Robotics, are co-authored with Dr. Rashmi Chawla and Prof. Giancarlo Fortino, whose

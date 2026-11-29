@@ -16,7 +16,7 @@ const now = () => performance.now();
 
 /* ---------------- The pen ---------------- */
 const GAP = 90;
-const NON_INK = { rise: [550, 140], settle: [760, 420], drop: [950, 640], thump: [380, 260], pop: [420, 170] };
+const NON_INK = { rise: [550, 140], settle: [760, 420], drop: [950, 640], thump: [380, 260] };
 let penFree = 0;
 
 function time(ink, base = 0, k = 1) {

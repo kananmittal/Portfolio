@@ -1,15 +1,8 @@
 ---
-/**
- * Where the work happens: the role on the left, the products drawn as a small map on
- * the right (products built from another one sit on the same line, joined by an arrow),
- * and collaborations as postcards. Details open in a sheet, so the stop reads at a glance.
- */
 import { getCollection, getEntry } from 'astro:content';
 import Bridge from '../Bridge.astro';
-import Hand from '../Hand.astro';
 import InkHeading from '../InkHeading.astro';
-import Wipe from '../Wipe.astro';
-import { fileOrder, inline, isPublic } from '../../lib/site';
+import { fileOrder, inline, isPublic, penMark } from '../../lib/site';
 
 const w = (await getEntry('journey', 'site'))!.data.where;
 const entries = (await getCollection('experience'))
@@ -18,29 +11,6 @@ const entries = (await getCollection('experience'))
 const lead = entries.find((e) => e.data.products.length > 0) ?? entries[0];
 const others = entries.filter((e) => e !== lead);
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-type Product = NonNullable<typeof lead>['data']['products'][number];
-const prods: Product[] = lead?.data.products ?? [];
-const byName = new Map(prods.map((p) => [p.name, p]));
-const childOf = new Map<string, Product>();
-for (const p of prods) if (p.from && byName.has(p.from) && !childOf.has(p.from)) childOf.set(p.from, p);
-
-// A chain is a product and whatever was built from it, in order. Everything else is a single.
-const chains: Product[][] = [];
-const placed = new Set<string>();
-for (const p of prods) {
-  if (placed.has(p.name) || (p.from && byName.has(p.from)) || !childOf.has(p.name)) continue;
-  const chain = [p];
-  for (let c = childOf.get(p.name); c && !placed.has(c.name); c = childOf.get(c.name)) chain.push(c);
-  chain.forEach((c) => placed.add(c.name));
-  chains.push(chain);
-}
-const singles = prods.filter((p) => !placed.has(p.name));
-
-const fill = (s: string, n: number) => s.replace('{n}', String(n));
-const tilts = ['-1deg', '0.8deg', '-0.5deg', '1.1deg', '-0.9deg', '0.6deg', '-1.2deg'];
-let ti = 0;
-const tilt = () => tilts[ti++ % tilts.length];
 ---
 
 <section class="sec full stop where" id="where">
@@ -49,144 +19,88 @@ const tilt = () => tilts[ti++ % tilts.length];
       <InkHeading chunks={w.heading} />
     </div>
     <div class="where-grid">
-      <div class="where-left">
+      <div class="where-left" data-scene>
+        {
+          lead && (
+            <div class="org" data-beat="rise">
+              <h3>{lead.data.organisation}</h3>
+              <p class="role">{lead.data.role}{lead.data.period && ` · ${lead.data.period}`}</p>
+              <p set:html={inline(lead.data.summary)} />
+              {lead.data.links.length > 0 && (
+                <p class="org-links">
+                  {lead.data.links.map((l) => (
+                    <a class="ink-link" href={l.url} rel="noopener">
+                      {l.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
+          )
+        }
+        {lead?.data.reflection && <p class="reflect" data-beat="rise" set:html={penMark(inline(lead.data.reflection), { d: 560 })} />}
+        {
+          others.map((o) => (
+            <div class="collab" data-beat="rise">
+              <h3>{o.data.organisation}</h3>
+              <p class="role">{[o.data.role, o.data.period].filter(Boolean).join(' · ')}</p>
+              <p set:html={inline(o.data.summary)} />
+            </div>
+          ))
+        }
         <div data-scene>
-          {
-            lead && (
-              <div class="org" data-beat="rise">
-                <h3>{lead.data.organisation}</h3>
-                <p class="role">{[lead.data.role, lead.data.period].filter(Boolean).join(' · ')}</p>
-                <p set:html={inline(lead.data.summary)} />
-                {lead.data.links.length > 0 && (
-                  <p class="org-links">
-                    {lead.data.links.map((l) => (
-                      <a class="ink-link" href={l.url} rel="noopener">
-                        {l.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </p>
-                )}
-                {prods.length > 0 && <p class="pmap-credit">{w.credit}</p>}
-              </div>
-            )
-          }
-          {
-            others.map((o) => (
-              <button
-                type="button"
-                class="postcard"
-                data-beat="settle"
-                data-open={`dlg-org-${o.id}`}
-                aria-haspopup="dialog"
-                style="--r:-1.6deg; --r0:-8deg"
-              >
-                <span class="pc-title">{o.data.organisation.replace(/^Research collaboration:\s*/, '')}</span>
-                <span class="pc-meta">{[o.data.role, o.data.period].filter(Boolean).join(' · ')}</span>
-                {o.data.postcard ? <Hand lines={o.data.postcard} tag="span" /> : <span set:html={inline(o.data.summary)} />}
-                {o.data.stamp && (
-                  <span class="stamp-box" aria-hidden="true">
-                    {o.data.stamp}
-                  </span>
-                )}
-              </button>
-            ))
-          }
+          <Bridge text={w.bridge} to="next" />
         </div>
       </div>
-
       {
-        prods.length > 0 && (
-          <div class="pmap" data-scene>
-            <Hand class="pmap-caption" lines={w.caption.map((l) => fill(l, prods.length))} speed={22} />
-            {chains.map((chain) => (
-              <div class="lane">
-                {chain.map((pr, i) => (
-                  <Fragment>
-                    {i > 0 && (
-                      <div class="link-arrow" aria-hidden="true">
-                        <Hand lines={pr.fromNote ? [pr.fromNote] : []} speed={26}>
-                          <Wipe shape="across" d={340} />
-                        </Hand>
-                      </div>
-                    )}
-                    <div class="node">
-                      <button type="button" class="pcard" data-beat="pop" data-open={`dlg-pr-${slug(pr.name)}`} aria-haspopup="dialog" style={`--r:${tilt()}`}>
-                        <span class="pc-name">
-                          {pr.name}
-                          {pr.status && <span class={`pill ${pr.status}`}>{w.status[pr.status] ?? pr.status}</span>}
-                        </span>
-                        <span class="pc-short">{pr.short ?? pr.kind}</span>
-                      </button>
-                      {pr.note && <Hand class="node-note" lines={pr.note} order={5} speed={22} />}
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
-            ))}
-            {singles.length > 0 && (
-              <div class="lane singles">
-                {chains.length > 0 && <Hand class="lane-label" lines={[fill(w.singles, singles.length)]} />}
-                {singles.map((pr) => (
-                  <div class="node">
-                    <button type="button" class="pcard" data-beat="pop" data-open={`dlg-pr-${slug(pr.name)}`} aria-haspopup="dialog" style={`--r:${tilt()}`}>
-                      <span class="pc-name">
-                        {pr.name}
-                        {pr.status && <span class={`pill ${pr.status}`}>{w.status[pr.status] ?? pr.status}</span>}
-                      </span>
-                      <span class="pc-short">{pr.short ?? pr.kind}</span>
-                    </button>
-                    {pr.note && <Hand class="node-note" lines={pr.note} order={5} speed={22} />}
+        lead && lead.data.products.length > 0 && (
+          <div class="where-right" data-scene>
+            {lead.data.productsIntro && <p class="products-intro" data-beat="rise" set:html={inline(lead.data.productsIntro)} />}
+            <ul class="products">
+              {lead.data.products.map((pr) => (
+                <li class="product" data-beat="rise">
+                  <div class="pr-head">
+                    <h4>{pr.name}</h4>
+                    {pr.status && <span class={`pill ${pr.status}`}>{w.status[pr.status] ?? pr.status}</span>}
+                    <span class="pr-kind">{pr.kind}</span>
                   </div>
-                ))}
-              </div>
-            )}
-            <div class="pmap-foot" data-scene>
-              <Bridge text={w.bridge} to="next" />
-            </div>
+                  <p class="pr-sum">
+                    <span set:html={inline(pr.summary)} />
+                    {pr.link && (
+                      <a class="pr-link" href={pr.link.url} rel="noopener">
+                        {pr.link.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {pr.more && (
+                      <button type="button" class="pr-link" data-open={`dlg-pr-${slug(pr.name)}`}>
+                        {w.more}
+                      </button>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         )
       }
     </div>
   </div>
-
   {
-    prods.map((pr) => (
-      <dialog class="dlg" id={`dlg-pr-${slug(pr.name)}`} aria-labelledby={`dlg-pr-${slug(pr.name)}-t`}>
-        <div class="dlg-in">
-          <p class="dlg-meta">
-            {pr.kind}
-            {pr.status && ` · ${w.status[pr.status] ?? pr.status}`}
-          </p>
-          <h3 id={`dlg-pr-${slug(pr.name)}-t`}>{pr.name}</h3>
-          <p set:html={inline(pr.summary)} />
-          {pr.more && <p set:html={inline(pr.more)} />}
-          {pr.stack.length > 0 && <p class="stack">{pr.stack.join(' · ')}</p>}
-          {pr.link && (
-            <p>
-              <a class="ink-link" href={pr.link.url} rel="noopener">
-                {pr.link.label} <span aria-hidden="true">↗</span>
-              </a>
-            </p>
-          )}
-          <form method="dialog">
-            <button class="btn">{w.close}</button>
-          </form>
-        </div>
-      </dialog>
-    ))
-  }
-  {
-    others.map((o) => (
-      <dialog class="dlg" id={`dlg-org-${o.id}`} aria-labelledby={`dlg-org-${o.id}-t`}>
-        <div class="dlg-in">
-          <p class="dlg-meta">{[o.data.role, o.data.period].filter(Boolean).join(' · ')}</p>
-          <h3 id={`dlg-org-${o.id}-t`}>{o.data.organisation}</h3>
-          <p set:html={inline(o.data.summary)} />
-          <form method="dialog">
-            <button class="btn">{w.close}</button>
-          </form>
-        </div>
-      </dialog>
-    ))
+    lead?.data.products
+      .filter((pr) => pr.more)
+      .map((pr) => (
+        <dialog class="dlg" id={`dlg-pr-${slug(pr.name)}`} aria-labelledby={`dlg-pr-${slug(pr.name)}-t`}>
+          <div class="dlg-in">
+            <p class="dlg-meta">{pr.kind}</p>
+            <h3 id={`dlg-pr-${slug(pr.name)}-t`}>{pr.name}</h3>
+            <p set:html={inline(pr.summary)} />
+            <p set:html={inline(pr.more)} />
+            {pr.stack.length > 0 && <p class="stack">{pr.stack.join(' · ')}</p>}
+            <form method="dialog">
+              <button class="btn">{w.close}</button>
+            </form>
+          </div>
+        </dialog>
+      ))
   }
 </section>

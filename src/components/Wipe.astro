@@ -11,7 +11,6 @@ const SHAPES = {
   circle: { box: '0 0 200 88', d: 'M24 58C8 22 120 2 186 26 204 50 150 86 70 82 30 80 10 60 34 22' },
   strike: { box: '0 0 110 14', d: 'M2 9C30 4 70 10 108 4' },
   long: { box: '0 0 170 70', d: 'M164 4C150 40 90 62 10 60M24 48 8 60l18 8' },
-  across: { box: '0 0 120 28', d: 'M4 17C38 9 78 9 112 15M100 6l12 9-13 8' },
 } as const;
 interface Props {
   shape: keyof typeof SHAPES;

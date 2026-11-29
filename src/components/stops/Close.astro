@@ -1,0 +1,47 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Hand from '../Hand.astro';
+import InkHeading from '../InkHeading.astro';
+import { buildDate, fileOrder, inline, isPublic, publicFileExists, withBase } from '../../lib/site';
+
+const j = (await getEntry('journey', 'site'))!.data;
+const p = (await getEntry('profile', 'kanan'))!.data;
+const invitations = (await getCollection('directions'))
+  .filter((d) => isPublic(d) && d.data.kind === 'invitation')
+  .sort(fileOrder('directions.yaml'));
+const documents = (await getCollection('documents'))
+  .filter((d) => isPublic(d) && publicFileExists(d.data.file))
+  .sort(fileOrder('documents.yaml'));
+const updated = buildDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<section class="sec full stop close" id="say-hello">
+  <div class="col" data-scene>
+    <InkHeading chunks={j.close.heading} />
+    <ul class="invites">
+      {
+        invitations.map((d) => (
+          <li data-beat="rise">
+            <h3>{d.data.title}</h3>
+            {d.data.body && <p set:html={inline(d.data.body)} />}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="reach" data-beat="rise">
+      <h3>{j.close.reachTitle}</h3>
+      <p set:html={inline(j.close.reach)} />
+      <div class="links">
+        {p.links.map((l, i) => <a class:list={['btn', i === p.links.length - 1 && 'primary']} href={l.url} rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+        {documents.map((d) => <a class="btn" href={withBase(d.data.file)}>{d.data.title}</a>)}
+      </div>
+    </div>
+    <Hand class="signoff" lines={j.close.signoff} />
+  </div>
+  <footer class="foot-note">
+    <p>
+      {j.footer.updated} <time datetime={buildDate.toISOString().slice(0, 10)}>{updated}</time>. {j.footer.colophon}
+    </p>
+    <p>© {buildDate.getFullYear()} {p.name}</p>
+  </footer>
+</section>

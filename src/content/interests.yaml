@@ -1,8 +1,9 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  RESEARCH INTERESTS — drawn as a small map in The Work.
-#  `order` sets the position on the map, clockwise from the top-left.
-#  `connects` lists ids of other interests; the map draws a pencil line between them.
-#  Every node also connects to the centre ("the person on the other side").
+#  RESEARCH INTERESTS: the cards on the "What I work on" stop.
+#  `order` sets the reading order (left to right, top to bottom, two per row).
+#  Each card shows `line`, then `why`. Keep both short so six cards fit one screen.
+#  `colour` is the pen colour that underlines the title.
+#  `short` and `connects` are kept for future use (and the Digital Kanan knowledge map).
 # ─────────────────────────────────────────────────────────────────────────────
 
 - id: multimodal
@@ -10,9 +11,7 @@
   title: Multimodal AI
   short: multimodal
   line: Voice, words and faces rarely agree perfectly.
-  why: >-
-    I'm interested in what a model should do with that disagreement — not just how to fuse
-    modalities, but what it means when they point in different directions.
+  why: I want to know what a model should do with that disagreement, and what it means when they point in different directions.
   connects: [affective, trustworthy]
   colour: blue
 
@@ -21,21 +20,16 @@
   title: Affective computing
   short: affective
   line: Recognising emotion is the easy-sounding part.
-  why: >-
-    Responding to it appropriately — and knowing when *not* to act on a guess about someone's
-    feelings — is the hard part, and the part that matters to the person.
+  why: Knowing when *not* to act on a guess about someone's feelings is the hard part, and the part that matters to the person.
   connects: [hri]
   colour: red
 
 - id: hri
   order: 3
-  title: Human–robot interaction
-  short: human–robot
-  line: Capability means very little if the person beside it doesn't feel safe.
-  why: >-
-    A robot can be technically excellent and still be a bad colleague. I care about the
-    relationship between what a system can do, how safe it is, and how comfortable people are
-    working next to it.
+  title: Human-robot interaction
+  short: human-robot
+  line: A robot can be technically excellent and still be a bad colleague.
+  why: Capability means very little if the person beside it doesn't feel safe working next to it.
   connects: [embodied]
   colour: olive
 
@@ -44,31 +38,24 @@
   title: Embodied intelligence
   short: embodied
   line: Intelligence that has to deal with a body and a room.
-  why: >-
-    Latency, noise, bad lighting, people walking past. The real world, basically — which is
-    where most lab results quietly lose a chunk of their accuracy.
+  why: Latency, noise, bad lighting, people walking past. That's where most lab results lose a chunk of their accuracy.
   connects: [care]
   colour: graphite
+
+- id: care
+  order: 5
+  title: Care-oriented AI and robotics
+  short: care
+  line: The people a system affects often have the least say in how it was built.
+  why: That's why it has to be built around their actual needs, not around what's easy to measure.
+  connects: [trustworthy]
+  colour: red
 
 - id: trustworthy
   order: 6
   title: Trustworthy AI
   short: trustworthy
   line: Teaching a model to say "I don't know".
-  why: >-
-    Calibration, out-of-distribution detection, abstention, grounding. Not as a separate
-    ethics chapter at the end, but as part of how the system is built from the start.
+  why: Calibration, out-of-distribution detection, abstention and grounding, built in from the start.
   connects: []
   colour: violet
-
-- id: care
-  order: 5
-  title: Care-oriented AI and robotics
-  short: care
-  line: The people affected often have the least say.
-  why: >-
-    In care settings, the people a system affects are often the ones with the least say in how
-    it was built. That's exactly why it has to be built carefully — around their actual needs,
-    not around what's easy to measure.
-  connects: [trustworthy]
-  colour: red

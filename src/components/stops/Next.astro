@@ -1,0 +1,68 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Hand from '../Hand.astro';
+import Wipe from '../Wipe.astro';
+import Bridge from '../Bridge.astro';
+import InkHeading from '../InkHeading.astro';
+import { fileOrder, inline, isPublic } from '../../lib/site';
+
+const j = (await getEntry('journey', 'site'))!.data;
+const all = (await getCollection('directions')).filter(isPublic).sort(fileOrder('directions.yaml'));
+const questions = all.filter((d) => d.data.kind === 'question');
+const directions = all.filter((d) => d.data.kind === 'direction');
+---
+
+<section class="next" id="next">
+  <div class="sec full stop">
+    <div class="col">
+      <div class="next-head" data-scene>
+        <div>
+          <InkHeading chunks={j.next.heading} />
+          {j.next.lede.map((t) => <p class="lede" data-beat="rise" set:html={inline(t)} />)}
+        </div>
+        <Hand class="scrap blue" lines={j.next.scrap} style="--rot:3deg" />
+      </div>
+      <ol class="qgrid">
+        {
+          questions.map((q, i) => (
+            <li class="q" data-scene data-beat="rise">
+              <Hand class="q-num" lines={[`${i + 1}.`]} ariaHidden />
+              <div>
+                <p class="q-title" set:html={inline(q.data.title)} />
+                {q.data.body && <p class="q-body" set:html={inline(q.data.body)} />}
+                {q.data.themes.length > 0 && <p class="q-themes">{q.data.themes.map((t) => j.next.themes[t] ?? t).join(' · ')}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div data-scene>
+        <Bridge text={j.next.bridge} to="directions" />
+      </div>
+    </div>
+  </div>
+
+  <div class="sec full stop" id="directions">
+    <div class="col">
+      <div data-scene>
+        <InkHeading chunks={j.directions.heading} />
+      </div>
+      <div class="dirs">
+        {
+          directions.map((d, i) => (
+            <article class="dir" data-scene data-beat="rise">
+              <h3 class={`ink c-${['blue', 'red', 'olive', 'violet'][i % 4]}`} data-beat="ink">
+                <span class="area-title">{d.data.title}</span>
+                <Wipe shape={i % 2 ? 'under2' : 'under'} d={420} />
+              </h3>
+              {d.data.body && <p set:html={inline(d.data.body)} />}
+            </article>
+          ))
+        }
+      </div>
+      <div data-scene>
+        <Bridge text={j.directions.bridge} to="story" />
+      </div>
+    </div>
+  </div>
+</section>

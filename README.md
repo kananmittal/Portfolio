@@ -1,7 +1,17 @@
-# Kanan Mittal — research notebook
+# Kanan Mittal: research notebook
 
-The personal academic site of Kanan Mittal: a research diary in five sections —
-**Introduction, The Work, The Next Chapter, The Story, The People.**
+The personal academic site of Kanan Mittal: a research notebook that moves one stop at a
+time, with a pen that writes each stop's notes as you arrive.
+
+**Hello → Experiment → What I work on → Things I've built → Where the work happens →
+Papers → The next chapter → Where I'd like to go → The story → The people → Say hello.**
+
+Papers, projects and story pages are pinned chapters: the view stays put and each scroll
+brings in the next page. On phones, with reduced motion, or in browsers without
+scroll-driven animations, the same content reads top to bottom with everything written.
+`data-snap` on `<html>` in `src/layouts/Base.astro` sets how firmly the page moves stop to
+stop: `mandatory` (default), `proximity` or `off`. Phones always use `proximity`, because
+most phone stops are taller than the screen.
 
 It is a static site (Astro + TypeScript, no backend, no database, no paid services, no
 trackers) built for GitHub Pages. Everything the site *says* lives in plain YAML and
@@ -50,15 +60,16 @@ npm test           # type-check + build + verify, all in one
 
 ```
 src/content/              ← EVERYTHING THE SITE SAYS. Edit these.
-  profile.yaml            name, intro, links, portrait, "where to begin"
-  sections.yaml           opening lines of each of the five sections
-  publications.yaml       papers (with DOI, abstract, margin note, code link)
-  projects.yaml           research code, systems, community work
-  experience.yaml         Rootstock, research collaboration, Rotaract, theatre
-  interests.yaml          the research-interest map in The Work
+  profile.yaml            name, intro, links, portrait, the note beside the photo
+  journey.yaml            the page's own words: headings, the handwritten lines that lead
+                          from stop to stop, margin notes, the experiment, button labels
+  publications.yaml       papers (DOI, abstract, note, handwritten scribble, headline stats)
+  projects.yaml           research code, systems, community work (summary + "Read more")
+  experience.yaml         Rootstock and its products, research collaboration, Rotaract, theatre
+  interests.yaml          the six cards on "What I work on"
   toolbox.yaml            tools "explored" and "developing" (the "used" list is automatic)
   courses.yaml            coursework, grouped by area
-  directions.yaml         open questions, directions, invitations (The Next Chapter)
+  directions.yaml         open questions, directions, invitations (The next chapter, Say hello)
   people.yaml             mentors, co-authors, communities (The People)
   documents.yaml          CV and other public files
   reading.yaml            reading archive (hidden until it has a public entry)
@@ -88,6 +99,13 @@ private/                     fact audit & working notes — gitignored, never co
   (Publications are the exception: they sort newest-first by `date`.)
 - **Inline formatting** in text fields: `*italic*`, `**bold**`, `[label](https://…)`.
   HTML is escaped, so nothing in a content file can break the page.
+- **The pen underlines the first `*italic*` phrase** in the hello intro, the ledes in
+  `journey.yaml`, the experiment quote and Rootstock's `reflection`.
+- **Handwritten text is a list, one item per line** (`marginNote`, `scribble`, notes and
+  scraps in `journey.yaml`). The pen writes one line at a time and never wraps a line on a
+  computer, so keep each line short.
+- **Copy rules:** British English, no em or en dashes in visible text, no labels above
+  headings. Published abstracts and official course titles stay as published.
 - **`verification`** (`verified` / `user-provided` / `aspirational`) is never shown on the
   site. It's there so future edits stay honest — see `private/fact-audit.md`.
 - **The repository may be public.** A `draft` entry is hidden from the *site*, not from
@@ -114,6 +132,10 @@ Copy an entry in `src/content/publications.yaml`:
     Paste the published abstract.
   note: >-
     One or two first-person lines: why this paper matters to you.
+  scribble:                   # the short handwritten note on the card, one line each
+    - "Real speech is messy."
+  stats:                      # optional headline numbers from the abstract
+    - { value: "71.76%", label: accuracy }
   visibility: public
   verification: verified
 ```
@@ -134,7 +156,8 @@ Copy an entry in `src/content/projects.yaml`. Two things to know:
   sorted by evidence" section is generated from these lists, so it can never claim more
   than the code shows.
 
-`paper: <publication id>` adds a "→ the paper" link. `featured: true` adds tape and lines.
+`summary` is the one or two lines on the page; `body` opens in the "Read more" sheet.
+`paper: <publication id>` adds a "Paper" link.
 
 ### Add a story moment
 
@@ -143,28 +166,23 @@ Create `src/content/story/09-something.md`:
 ```markdown
 ---
 order: 9                    # position in The Story (it's deliberately not chronological)
-marker: second year         # the small red label — "now", "much earlier", "2025", …
+marker: second year         # handwritten in the page's corner: "now", "much earlier", "2025"
 title: A short title
-sketch: masks               # one of: laptop, robot-arm, waveform, network, masks, pot,
-                            #         notebook, people, plane, pencil, question
-photo:                      # optional — replaces the sketch if the file exists
-  src: images/story/stage.jpg
-  alt: Describe the photo for someone who can't see it.
-  caption: handwritten caption
-connects:                   # optional "connects to →" link
-  label: why speech, specifically
-  href: "#work"
 visibility: public
 ---
 
 Write it in first person. Short paragraphs. Only things that actually happened.
 ```
 
+Each story page gets its own screen, so keep a page to about 200 words. The "For the
+record" page at the end is built from the `leadership` and `community` entries in
+`experience.yaml`.
+
 The NCC Air Wing moment (`08-ncc.md`) is already there as a draft — fill it in and publish.
 
 ### Add a person
 
-`src/content/people.yaml`. Groups: `mentor` (gets the large card), `coauthor`,
+`src/content/people.yaml`. Groups: `mentor` (gets a card on its own stop), `coauthor`,
 `research-community`, `community`, `teacher`, `friend`. **Ask people before naming them**,
 use only public professional information, and never write a quote they didn't give you.
 
@@ -178,8 +196,8 @@ roll numbers or transcripts.
 
 1. Put the PDF in `public/documents/` — e.g. `public/documents/kanan-mittal-cv.pdf`.
 2. The CV entry already exists in `src/content/documents.yaml`; it appears automatically once
-   the file is there (in The Work → Documents). To also show a "CV" link in the
-   introduction, set `cv: documents/kanan-mittal-cv.pdf` in `profile.yaml`.
+   the file is there (beside the links on the last stop). To also show a "CV" button on
+   the first stop, set `cv: documents/kanan-mittal-cv.pdf` in `profile.yaml`.
 
 Missing files are skipped silently — a typo never shows a broken link.
 
@@ -206,8 +224,8 @@ scraped by every bot on the internet; otherwise LinkedIn is the contact route.
 ~80 or WebP). The site reads each image's dimensions at build time so nothing jumps while
 loading, and lazy-loads everything below the first screen.
 
-**Missing photos never break the page.** Any photo slot whose file doesn't exist shows a
-pencil sketch and a "photo to come" note instead.
+**Missing photos never break the page.** A portrait whose file doesn't exist is simply
+left out. Story pages and project rows don't show photos in this design.
 
 ---
 
@@ -255,12 +273,13 @@ Re-run the workflow from the Actions tab if the first run happened before Pages 
 | Privacy: no `private/` files, no restricted product names, no emails/phone numbers | `npm run verify` |
 | Secrets: API keys, tokens, private keys | `npm run verify` |
 | Clichés the brief rules out ("passionate", "cutting-edge"…) | `npm run verify` (warnings) |
-| Accessibility | Tested with axe-core (WCAG 2.1 AA + best practices): 0 violations |
-| Responsiveness | Tested at 375px, 820px and 1440px: no horizontal scroll |
+| Accessibility | axe-core (WCAG 2.1 AA): last run before the November 2026 notebook redesign; run it again |
+| Responsiveness | Every stop stepped through at 1440×900 and 390×844: no horizontal scroll, desktop stops fit one screen |
 
-The site respects `prefers-reduced-motion` (no reveals, no pencil-drawing, no smooth
-scroll), works fully without JavaScript, has a skip link, visible focus states, and keeps
-all text at WCAG AA contrast.
+The site respects `prefers-reduced-motion` (everything already written, no pinning, no
+smooth scroll), works without JavaScript (all text visible), has a skip link, visible focus
+states, and keeps all text at WCAG AA contrast. Motion uses only `transform` and `opacity`,
+and nothing runs per frame or on scroll events.
 
 ---
 

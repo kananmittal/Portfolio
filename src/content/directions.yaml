@@ -1,10 +1,9 @@
 # ─────────────────────────────────────────────────────────────────────────────
 #  THE NEXT CHAPTER
-#  kind: question   -> an open research question (numbered on the site)
-#        direction  -> a direction I want to move in
-#        invitation -> who I'd like to hear from
-#  These are intentions, not achievements. Keep them honest and a little unfinished.
-#  No application strategy, target schools or exam scores here — this page is public.
+#    kind: question    -> the open questions (numbered by the pen, in file order)
+#    kind: direction   -> "Where I'd like to go"
+#    kind: invitation  -> "Where a conversation could start" (the last stop)
+#  These are intentions and open questions, not achievements.
 # ─────────────────────────────────────────────────────────────────────────────
 
 - id: q-disagreement
@@ -17,7 +16,7 @@
 
 - id: q-calibrated-affect
   kind: question
-  title: Can a model's uncertainty about someone's emotional state be calibrated well enough for a robot to act on it — or to decide not to?
+  title: Can a model's uncertainty about someone's emotional state be calibrated well enough for a robot to act on it, or to decide not to?
   themes: [trustworthy, hri]
 
 - id: q-lab-to-room
@@ -30,7 +29,7 @@
 
 - id: q-trajectories
   kind: question
-  title: Affect isn't a snapshot. How do you model where someone's state is heading — and how an agent's own actions change it?
+  title: Affect isn't a snapshot. How do you model where someone's state is heading, and how an agent's own actions change it?
   themes: [affective, hri]
 
 - id: q-care
@@ -50,8 +49,8 @@
   kind: direction
   title: Deeper research
   body: >-
-    I want to keep doing research — in environments where these questions are taken seriously
-    and where I can learn from people who've been asking them for longer than I have.
+    I want to keep doing research in places where these questions are taken seriously, and
+    where I can learn from people who've been asking them for longer than I have.
 
 - id: d-build
   kind: direction
@@ -71,14 +70,14 @@
   kind: direction
   title: Build a digital me
   body: >-
-    Someday this notebook should be able to talk back — a digital version of me that can walk
+    Someday this notebook should be able to talk back: a digital version of me that can walk
     you through the research in my own voice, and say so honestly when it doesn't know
     something. It isn't built yet, and I'd rather not fake it.
 
 - id: i-researchers
   kind: invitation
   title: Researchers
-  body: Working on affective computing, HRI, calibration or care robotics — I'd love to compare notes, or hear where you think I'm wrong.
+  body: Working on affective computing, HRI, calibration or care robotics? I'd love to compare notes, or hear where you think I'm wrong.
 
 - id: i-students
   kind: invitation

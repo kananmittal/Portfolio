@@ -1,0 +1,61 @@
+---
+import { getEntry } from 'astro:content';
+import Hand from '../Hand.astro';
+import Wipe from '../Wipe.astro';
+import Bridge from '../Bridge.astro';
+import InkHeading from '../InkHeading.astro';
+import { inline, penMark } from '../../lib/site';
+
+const e = (await getEntry('journey', 'site'))!.data.experiment;
+const results = Object.fromEntries(e.choices.map((c) => [c.id, { label: c.result, v: c.confidence, notes: c.notes, abstain: c.abstain }]));
+const quote = penMark(inline(e.quote), { beat: false, className: 'wrap q-mark', d: 480 });
+const noteSlots = Math.max(3, ...e.choices.map((c) => c.notes.length));
+---
+
+<section class="sec full stop" id="try">
+  <div class="col">
+    <div data-scene>
+      <InkHeading chunks={e.heading} />
+      <p class="lede" data-beat="rise" set:html={inline(e.lede)} />
+    </div>
+
+    <div class="lab" data-state="idle" data-scene data-beat="rise" data-results={JSON.stringify(results)}>
+      <div class="choices ink" data-beat="ink" data-speed="30" role="group" aria-label={e.choicesLabel}>
+        {
+          e.choices.map((c) => (
+            <button class="choice" type="button" data-c={c.id} aria-pressed="false">
+              <span class="ln">
+                <span>
+                  <i aria-hidden="true" />
+                  {c.label}
+                </span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="wave" aria-hidden="true"></div>
+      <div class="result" aria-live="polite">
+        <div class="field">
+          <span class="flabel">{e.labelField}</span>
+          <div class="res-label ink" data-beat="ink"><span class="ln"><span>{e.idleLabel}</span></span><Wipe shape="strike" d={260} /></div>
+        </div>
+        <div class="field">
+          <span class="flabel">{e.confidenceField}</span>
+          <div class="confrow"><span class="conf"><span class="conf-fill"></span></span><span class="conf-num"></span></div>
+        </div>
+        <Hand class="res-note" speed={30} lines={[e.idleNote, ...Array(noteSlots - 1).fill('')]} tag="div" />
+      </div>
+      <div class="abstain ink" aria-hidden="true">
+        <Wipe shape="circle" d={380} class="circ" />
+        <span class="txt">{e.abstain.map((l, i) => <span class="ln" data-d={320 + i * 100}><span>{l}</span></span>)}</span>
+        <Wipe shape="long" d={420} dir="rtl" class="arr" />
+      </div>
+    </div>
+
+    <div data-scene>
+      <p class="quote" data-beat="rise" set:html={quote} />
+      <Bridge text={e.bridge} to="work" />
+    </div>
+  </div>
+</section>

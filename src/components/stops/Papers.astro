@@ -1,0 +1,114 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Chapter from '../Chapter.astro';
+import Hand from '../Hand.astro';
+import Bridge from '../Bridge.astro';
+import InkHeading from '../InkHeading.astro';
+import { fill, inline, isPublic, numberWord, pageStyle } from '../../lib/site';
+
+const j = (await getEntry('journey', 'site'))!.data.papers;
+const pubs = (await getCollection('publications'))
+  .filter(isPublic)
+  .sort((a, b) => (b.data.date ?? String(b.data.year)).localeCompare(a.data.date ?? String(a.data.year)));
+const published = pubs.filter((p) => p.data.status === 'published' || p.data.status === 'accepted');
+const first = published.filter((p) => p.data.me === 0).length;
+const lede = inline(fill(j.lede, { n: numberWord(published.length, true), first: numberWord(first) }));
+const steps = pubs.length;
+const link = (p: (typeof pubs)[number]) => (p.data.doi ? `https://doi.org/${p.data.doi}` : p.data.url);
+---
+
+<Chapter id="papers" steps={steps} stage="min(470px, 60svh)" class="papers">
+  <Fragment slot="head">
+    <InkHeading chunks={j.heading} />
+    <p class="lede" data-beat="rise" set:html={lede} />
+    <Hand class="scrap pink" lines={j.scrap} style="--rot:-4deg" />
+  </Fragment>
+
+  {
+    pubs.map((p, i) => (
+      <div class:list={['slide', i === 0 && 'first', i === steps - 1 && 'last']} id={`papers-p${i + 1}`} data-scene data-mode="flow" style={`${pageStyle(i, steps)};--r0:${i % 2 ? -3 : 3}deg`}>
+        <article class="paper sinker" id={`pub-${p.id}`}>
+          <div class="paper-grid">
+            <div>
+              <h3>{p.data.title}</h3>
+              <p class="venue">
+                {p.data.venueShort} · {j.kinds[p.data.kind] ?? p.data.kind}
+              </p>
+              <p class="authors">
+                {p.data.authors.map((a, k) => (
+                  <Fragment>
+                    {k > 0 && ', '}
+                    {k === p.data.me ? <b>{a}</b> : a}
+                  </Fragment>
+                ))}
+              </p>
+              {p.data.stats.length > 0 && (
+                <div class="stat">
+                  {p.data.stats.map((s) => (
+                    <div>
+                      <b>{s.value}</b>
+                      {s.label}
+                    </div>
+                  ))}
+                </div>
+              )}
+              <p class="acts">
+                {link(p) && (
+                  <a href={link(p)} rel="noopener">
+                    {j.doi} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {p.data.code && (
+                  <a href={p.data.code} rel="noopener">
+                    {j.code} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {(p.data.abstract || p.data.note) && (
+                  <button type="button" class="more" data-open={`dlg-${p.id}`}>
+                    {p.data.abstract ? j.abstract : j.noteOnly}
+                  </button>
+                )}
+              </p>
+            </div>
+            {p.data.scribble.length > 0 && <Hand class="side-note" lines={p.data.scribble} />}
+          </div>
+          {p.data.me === 0 && p.data.status === 'published' && (
+            <span class="stamp" data-beat="thump">
+              {j.stamp}
+            </span>
+          )}
+        </article>
+      </div>
+    ))
+  }
+
+  <Fragment slot="foot"><Bridge text={j.bridge} to="next" /></Fragment>
+
+  <Fragment slot="after">
+    {
+      pubs
+        .filter((p) => p.data.abstract || p.data.note)
+        .map((p) => (
+          <dialog class="dlg" id={`dlg-${p.id}`} aria-labelledby={`dlg-${p.id}-t`}>
+            <div class="dlg-in">
+              <p class="dlg-meta">
+                {p.data.venue}
+                {p.data.pages && ` · ${j.pages} ${p.data.pages}`}
+              </p>
+              <h3 id={`dlg-${p.id}-t`}>{p.data.title}</h3>
+              {p.data.note && <p class="dlg-note" set:html={inline(p.data.note)} />}
+              {p.data.abstract && (
+                <Fragment>
+                  <h4>{j.abstractTitle}</h4>
+                  <p set:html={inline(p.data.abstract)} />
+                </Fragment>
+              )}
+              <form method="dialog">
+                <button class="btn">{j.close}</button>
+              </form>
+            </div>
+          </dialog>
+        ))
+    }
+  </Fragment>
+</Chapter>

@@ -1,0 +1,173 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Chapter from '../Chapter.astro';
+import Hand from '../Hand.astro';
+import Bridge from '../Bridge.astro';
+import InkHeading from '../InkHeading.astro';
+import { fileOrder, inline, isPublic, pageStyle } from '../../lib/site';
+
+const b = (await getEntry('journey', 'site'))!.data.built;
+const projects = (await getCollection('projects')).filter(isPublic).sort(fileOrder('projects.yaml'));
+const pubs = new Map((await getCollection('publications')).filter(isPublic).map((p) => [p.id, p.data]));
+
+const pages = b.groups
+  .map((g) => ({ ...g, items: projects.filter((p) => p.data.group === g.key) }))
+  .filter((g) => g.items.length > 0);
+
+// Toolbox: "used in a project" is derived from the projects' stack lists.
+const used = new Map<string, number>();
+for (const p of projects) for (const t of p.data.stack) used.set(t, (used.get(t) ?? 0) + 1);
+const usedSorted = [...used.entries()].sort((a, z) => z[1] - a[1] || a[0].localeCompare(z[0]));
+const exploring = (await getEntry('toolbox', 'exploring'))?.data;
+const developing = (await getEntry('toolbox', 'developing'))?.data;
+const courses = (await getCollection('courses')).filter(isPublic).sort(fileOrder('courses.yaml'));
+const areaKeys = Object.keys(b.courseAreas);
+const courseGroups = areaKeys
+  .map((k) => ({ key: k, title: b.courseAreas[k], items: courses.filter((c) => c.data.area === k) }))
+  .filter((g) => g.items.length);
+
+const steps = pages.length + 2;
+const doi = (id?: string) => {
+  const p = id ? pubs.get(id) : undefined;
+  return p?.doi ? `https://doi.org/${p.doi}` : p?.url;
+};
+---
+
+<Chapter id="built" steps={steps} stage="min(750px, 83svh)" class="built">
+  <Fragment slot="head">
+    <InkHeading chunks={b.heading} />
+    <p class="lede" data-beat="rise" set:html={inline(b.lede)} />
+    <Hand class="scrap" lines={b.scrap} style="--rot:-3deg" />
+  </Fragment>
+
+  {
+    pages.map((g, i) => (
+      <div class:list={['slide', i === 0 && 'first']} id={`built-p${i + 1}`} data-scene data-mode="flow" style={pageStyle(i, steps)}>
+        <article class="page-card sinker">
+          <header class="page-head">
+            <h3>{g.title}</h3>
+            <Hand class="page-note" lines={g.note} />
+          </header>
+          <ul class="rows">
+            {g.items.map((p) => {
+              const status = b.status[p.data.status] ?? '';
+              const paper = doi(p.data.paper);
+              return (
+                <li class="row">
+                  <p class="yr">
+                    {p.data.year}
+                    {status && <span class="st">{status}</span>}
+                  </p>
+                  <div class="row-main">
+                    <h4>{p.data.title}</h4>
+                    {p.data.context && <p class="ctx">{p.data.context}</p>}
+                    <p class="sum" set:html={inline(p.data.summary)} />
+                    <div class="row-foot">
+                      <p class="stack">{p.data.stack.join(' · ')}</p>
+                      <p class="acts">
+                        {p.data.links.map((l) => (
+                          <a href={l.url} rel="noopener">
+                            {l.label} <span aria-hidden="true">↗</span>
+                          </a>
+                        ))}
+                        {paper && (
+                          <a href={paper} rel="noopener">
+                            {b.paper} <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                        {p.data.body && (
+                          <button type="button" class="more" data-open={`dlg-${p.id}`}>
+                            {b.more}
+                          </button>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </article>
+      </div>
+    ))
+  }
+  <div class="slide" id={`built-p${steps - 1}`} data-scene data-mode="flow" style={pageStyle(steps - 2, steps)}>
+    <article class="page-card sinker toolbox">
+      <header class="page-head">
+        <h3>{b.toolbox.title}</h3>
+        <Hand class="page-note" lines={b.toolbox.note} />
+      </header>
+      <div class="tb-cols">
+        <div>
+          <h4>{b.toolbox.used}</h4>
+          <p class="tb-hint">{b.toolbox.usedHint}</p>
+          <ul class="chips">
+            {usedSorted.map(([t, n]) => <li>{t} <b>{n}</b></li>)}
+          </ul>
+        </div>
+        <div>
+          {
+            [exploring, developing].filter(Boolean).map((list) => (
+              <Fragment>
+                <h4>{list!.title}</h4>
+                {list!.note && <p class="tb-hint" set:html={inline(list!.note)} />}
+                <ul class="tb-list">{list!.items.map((x) => <li set:html={inline(x)} />)}</ul>
+              </Fragment>
+            ))
+          }
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="slide last" id={`built-p${steps}`} data-scene data-mode="flow" style={pageStyle(steps - 1, steps)}>
+    <article class="page-card sinker toolbox">
+      <header class="page-head">
+        <h3>{b.toolbox.studied}</h3>
+        <Hand class="page-note" lines={b.toolbox.studiedNote} />
+      </header>
+      <p class="tb-hint tb-lead" set:html={inline(b.toolbox.studiedLead)} />
+      <dl class="courses">
+        {
+          courseGroups.map((g) => (
+            <div>
+              <dt>{g.title}</dt>
+              <dd>
+                {g.items.map((c) => (
+                  <span class="course">
+                    {c.data.title}
+                    {c.data.connection && <span class="conn" set:html={inline(c.data.connection)} />}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </article>
+  </div>
+
+  <Fragment slot="foot"><Bridge text={b.bridge} to="where" /></Fragment>
+
+  <Fragment slot="after">
+    {
+      projects
+        .filter((p) => p.data.body)
+        .map((p) => (
+          <dialog class="dlg" id={`dlg-${p.id}`} aria-labelledby={`dlg-${p.id}-t`}>
+            <div class="dlg-in">
+              <p class="dlg-meta">
+                {[p.data.year, p.data.context].filter(Boolean).join(' · ')}
+              </p>
+              <h3 id={`dlg-${p.id}-t`}>{p.data.title}</h3>
+              <p set:html={inline(p.data.summary)} />
+              <p set:html={inline(p.data.body)} />
+              {p.data.stack.length > 0 && <p class="stack">{p.data.stack.join(' · ')}</p>}
+              <form method="dialog">
+                <button class="btn">{b.close}</button>
+              </form>
+            </div>
+          </dialog>
+        ))
+    }
+  </Fragment>
+</Chapter>

@@ -6,13 +6,13 @@
 # ─────────────────────────────────────────────────────────────────────────────
 exploring:
   title: Explored through research
-  note: Models and methods I've read about, compared, or tried — not yet the backbone of a finished project.
+  note: Models and methods I've read about, compared or tried, but not yet the backbone of a finished project.
   items:
     - Vision-language models (Qwen-VL, InternVL)
-    - DeepSeek, LLaMA 3, Mistral, Qwen — compared for grounding
+    - DeepSeek, LLaMA 3, Mistral and Qwen, compared for grounding
     - Retrieval-augmented generation
-    - OpenMax & open-set recognition
-    - Temperature scaling & calibration
+    - OpenMax and open-set recognition
+    - Temperature scaling and calibration
     - Supervised contrastive learning
 
 developing:
@@ -21,4 +21,4 @@ developing:
   items:
     - Temporal affective-state modelling
     - Aligning audio and visual encoders on one time base
-    - Action-conditioned prediction for human–robot interaction
+    - Action-conditioned prediction for human-robot interaction

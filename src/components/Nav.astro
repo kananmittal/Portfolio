@@ -1,192 +1,35 @@
 ---
-import DoodleToggle from './DoodleToggle.astro';
-/**
- * Navigation.
- *  - Desktop (≥1100px): a fixed page index in the left margin, like the
- *    contents page of a notebook. Current section is circled in pencil.
- *  - Smaller screens: a slim sticky bar with a horizontally scrollable strip.
- *    No menu to open, no JavaScript required to use it.
- */
+/** Contents: a sidebar on a computer, a menu on a phone. */
 interface Props {
   name: string;
-  items: { id: string; number: string; title: string }[];
+  label: string;
+  items: { target: string; label: string }[];
 }
-const { name, items } = Astro.props;
+const { name, label, items } = Astro.props;
+const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<header class="site-nav">
-  <nav aria-label="Sections">
-    <a class="site-nav__name" href="#intro">
-      <span class="hand">{name}</span>
-    </a>
-    <p class="site-nav__label label" aria-hidden="true">contents</p>
-    <ol class="site-nav__list">
-      {
-        items.map((it) => (
-          <li>
-            <a href={`#${it.id}`} data-nav={it.id}>
-              <span class="site-nav__num" aria-hidden="true">{it.number}</span>
-              <span class="site-nav__title">{it.title}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <DoodleToggle class="site-nav__doodles" />
+<header class="topbar">
+  <div class="row">
+    <a class="sig" href="#hello">{name}</a>
+    <button class="menu" type="button" aria-label={label} aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+  </div>
+  <div class="bar" aria-hidden="true"></div>
+  <nav class="mnav" id="mnav" aria-label={label} inert>
+    {items.map((it, i) => <a href={`#${it.target}`}><span>{num(i)}</span>{it.label}</a>)}
   </nav>
 </header>
 
-<style>
-  .site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgb(247 242 232 / 0.92);
-    backdrop-filter: saturate(1.1) blur(6px);
-    -webkit-backdrop-filter: saturate(1.1) blur(6px);
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.35rem 0 0.35rem var(--gutter);
-    max-width: 100%;
-  }
-  .site-nav__name {
-    text-decoration: none;
-    color: var(--ink);
-    flex: none;
-    font-size: 1.45rem;
-    line-height: 1;
-    padding-block: 0.25rem;
-  }
-  .site-nav__label {
-    display: none;
-  }
-  .site-nav__list {
-    list-style: none;
-    display: flex;
-    gap: 0.15rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-right: var(--gutter);
-    mask-image: linear-gradient(90deg, transparent 0, #000 0.6rem, #000 calc(100% - 1.6rem), transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 0.6rem, #000 calc(100% - 1.6rem), transparent);
-    padding-left: 0.5rem;
-  }
-  .site-nav__list::-webkit-scrollbar {
-    display: none;
-  }
-  :global(.site-nav__doodles) {
-    display: none !important;
-  }
-  .site-nav__list a {
-    display: flex;
-    align-items: baseline;
-    gap: 0.3rem;
-    white-space: nowrap;
-    text-decoration: none;
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.02em;
-    padding: 0.55rem 0.55rem;
-    min-height: 44px;
-    align-items: center;
-    border-radius: 2px;
-    position: relative;
-  }
-  .site-nav__num {
-    color: var(--pencil);
-    font-size: 0.68rem;
-  }
-  .site-nav__list a:hover {
-    color: var(--red);
-  }
-  .site-nav__list a[aria-current] {
-    color: var(--ink);
-  }
-  .site-nav__list a[aria-current]::after {
-    content: '';
-    position: absolute;
-    left: 0.45rem;
-    right: 0.45rem;
-    bottom: 0.45rem;
-    height: 2px;
-    background: var(--red);
-    border-radius: 2px;
-    opacity: 0.8;
-  }
-
-  /* desktop: contents page in the left margin */
-  @media (min-width: 1100px) {
-    .site-nav {
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: var(--nav-w);
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border-bottom: 0;
-      border-right: 1px solid var(--rule-strong);
-    }
-    nav {
-      flex-direction: column;
-      align-items: flex-start;
-      height: 100%;
-      padding: 2.2rem 1.4rem 2rem 1.6rem;
-      gap: 0;
-    }
-    .site-nav__name {
-      font-size: 1.75rem;
-      margin-bottom: 2.6rem;
-    }
-    .site-nav__label {
-      display: block;
-      margin: 0 0 0.9rem;
-      font-size: 0.66rem;
-    }
-    .site-nav__list {
-      flex-direction: column;
-      gap: 0.2rem;
-      overflow: visible;
-      mask-image: none;
-      -webkit-mask-image: none;
-      padding: 0;
-      width: 100%;
-    }
-    .site-nav__list a {
-      font-family: var(--font-display);
-      font-size: 1.02rem;
-      letter-spacing: 0;
-      padding: 0.42rem 0.2rem;
-      min-height: 0;
-      gap: 0.7rem;
-      white-space: normal;
-    }
-    .site-nav__num {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      width: 1.4rem;
-      flex: none;
-    }
-    :global(.site-nav__doodles:not([hidden])) {
-      display: inline-flex !important;
-      margin-top: auto;
-    }
-    .site-nav__list a[aria-current]::after {
-      /* a pencil circle around the current number */
-      left: -0.42rem;
-      right: auto;
-      top: 50%;
-      bottom: auto;
-      width: 1.75rem;
-      height: 1.5rem;
-      background: none;
-      border: 1.5px solid var(--red);
-      border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
-      transform: translateY(-50%) rotate(-8deg);
-    }
-  }
-</style>
+<aside class="side">
+  <a class="sig" href="#hello">{name}</a>
+  <nav class="toc" aria-label={label}>
+    <div class="track" aria-hidden="true"><div class="fill"></div></div>
+    <ol>
+      {items.map((it, i) => <li><a href={`#${it.target}`}><span>{num(i)}</span>{it.label}</a></li>)}
+    </ol>
+  </nav>
+  <svg class="masks" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M8 14c10-6 26-6 34 0 2 14-2 30-17 32C10 44 6 28 8 14z"></path><path d="M16 24c2-2 5-2 7 0M29 24c2-2 5-2 7 0M18 35c4 4 10 4 14 0"></path>
+    <path d="M38 30c10-4 24-2 32 6-2 14-10 28-24 26-8-2-12-10-12-18"></path><path d="M48 42c2-1 4-1 6 1M59 45c2-1 4 0 5 2M50 56c3-4 9-5 13-2"></path>
+  </svg>
+</aside>

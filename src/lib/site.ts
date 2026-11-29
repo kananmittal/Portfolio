@@ -93,7 +93,7 @@ export function host(url: string): string {
 export const themeNames: Record<string, string> = {
   multimodal: 'multimodal AI',
   affective: 'affective computing',
-  hri: 'human–robot interaction',
+  hri: 'human-robot interaction',
   embodied: 'embodied intelligence',
   trustworthy: 'trustworthy AI',
   care: 'care-oriented AI',
@@ -124,3 +124,64 @@ export function fileOrder(contentFile: string): (a: { id: string }, b: { id: str
 }
 
 export const buildDate = new Date();
+
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+/** 3 -> "Three" (capitalised) or "three". Falls back to digits past twelve. */
+export function numberWord(n: number, capital = false): string {
+  const w = WORDS[n] ?? String(n);
+  return capital ? w : w.toLowerCase();
+}
+
+/** Replace {token}s in a content string. Unknown tokens are left as they are. */
+export function fill(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
+
+/** A string or a list of strings, always as a list (for handwritten lines). */
+export function asLines(v?: string | string[] | null): string[] {
+  if (!v) return [];
+  return Array.isArray(v) ? v : [v];
+}
+
+const UNDERLINES: Record<string, { box: string; d: string }> = {
+  single: { box: '0 0 200 16', d: 'M3 9C50 4 120 12 197 6' },
+  double: { box: '0 0 100 16', d: 'M3 9C25 4 55 13 97 6M8 14C40 10 70 12 90 11' },
+};
+
+/**
+ * The pen underlines the first *italic* phrase of a rendered string.
+ * `beat: false` leaves the timing to a script (the experiment's quote).
+ */
+export function penMark(
+  html: string,
+  opts: { beat?: boolean; order?: number; className?: string; d?: number; stroke?: 'single' | 'double' } = {},
+): string {
+  const { beat = true, order, className = '', d = 480, stroke = 'single' } = opts;
+  const u = UNDERLINES[stroke];
+  const attrs = [beat ? ' data-beat="ink"' : '', order != null ? ` data-order="${order}"` : ''].join('');
+  return html.replace(
+    /<em>([\s\S]*?)<\/em>/,
+    (_m, inner: string) =>
+      `<em class="mk ink ${className}"${attrs}>${inner}<span class="wipe" data-d="${d}" aria-hidden="true"><span><svg viewBox="${u.box}" preserveAspectRatio="none"><path d="${u.d}"/></svg></span></span></em>`,
+  );
+}
+
+/**
+ * Scroll ranges for a pinned chapter with `n` pages. Page i (from 1) slides in
+ * during its share of the chapter's scroll, and lands a little before its stop.
+ * Returned as CSS percentages for animation-range on a view timeline.
+ */
+export function pageRange(i: number, n: number): { from: string; to: string } {
+  const step = 100 / Math.max(1, n - 1);
+  const pad = step * 0.12;
+  const from = (i - 1) * step + pad;
+  const to = i * step - pad;
+  return { from: `${from.toFixed(2)}%`, to: `${to.toFixed(2)}%` };
+}
+
+/** Inline style for page i (from 0) of n in a pinned chapter: its own entry range and the next page's. */
+export function pageStyle(i: number, n: number): string {
+  const a = i > 0 ? pageRange(i, n) : null;
+  const b = i < n - 1 ? pageRange(i + 1, n) : null;
+  return [a && `--a0:${a.from};--a1:${a.to}`, b && `--b0:${b.from};--b1:${b.to}`].filter(Boolean).join(';');
+}

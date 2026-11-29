@@ -1,7 +1,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  PROFILE — the first page of the notebook.
+#  PROFILE: the first page of the notebook (the "Hello" stop).
 #  Edit freely. Keep it in first person. Keep it specific.
 #  Inline formatting allowed in text fields: *italic*, **bold**, [label](url)
+#  The first *italic* phrase in the last intro paragraph gets underlined by the pen.
 # ─────────────────────────────────────────────────────────────────────────────
 kanan:
   name: Kanan Mittal
@@ -12,10 +13,10 @@ kanan:
   degree: B.Tech. in Electronics and Communication Engineering with Artificial Intelligence
   university: Indira Gandhi Delhi Technical University for Women
   universityShort: IGDTUW
-  city: Delhi, India
+  city: Delhi
   graduation: "2027"
 
-  # Leave blank to hide. Use a public address only — never a personal one
+  # Leave blank to hide. Use a public address only, never a personal one
   # you don't want scraped.
   email: ""
 
@@ -23,22 +24,23 @@ kanan:
 
   intro:
     - >-
-      I'm an undergraduate researcher at IGDTUW in Delhi, studying Electronics and
-      Communication Engineering with AI. Most of my work is about emotion recognition —
-      getting a machine to pick up how a person is feeling from their voice, their words,
-      their face — usually in places where people and machines have to work together.
+      Most of my work is emotion recognition: getting a machine to pick up how a person is
+      feeling from their voice, their words and their face. Usually in places where people and
+      machines have to work together.
     - >-
-      The part I keep coming back to is what happens when the machine *isn't sure*. Next to
-      a robot, or in a safety system listening to a public space, a confident wrong answer is
-      worse than no answer at all. So honestly, I spend more time trying to make that failure
-      visible than trying to squeeze out one more point of accuracy.
+      The part I keep coming back to is what happens when the machine *isn't sure*. I spend
+      more time trying to make that failure visible than trying to squeeze out one more point
+      of accuracy.
 
-  marginNote: "professional extrovert, personal introvert. both true."
+  # Handwritten beside the photo, one line per item.
+  marginNote:
+    - "professional extrovert,"
+    - "personal introvert."
 
   portrait:
     src: images/profile/portrait.jpg
     alt: "Kanan Mittal standing outdoors in a black blazer with a Rotaract badge, smiling at the camera."
-    caption: "hi — that's me"
+    caption: "hi, that's me"
 
   links:
     - label: Google Scholar
@@ -54,23 +56,9 @@ kanan:
   # Path under public/, e.g. "documents/kanan-mittal-cv.pdf". Blank = hidden.
   cv: ""
 
-  whereToBegin:
-    - prompt: "Here for the research?"
-      target: "#work"
-      label: "The Work"
-    - prompt: "Curious where it's heading?"
-      target: "#next-chapter"
-      label: "The Next Chapter"
-    - prompt: "Want the person behind it?"
-      target: "#story"
-      label: "The Story"
-    - prompt: "Wondering who helped?"
-      target: "#people"
-      label: "The People"
-
   seo:
-    title: "Kanan Mittal — research notebook"
+    title: "Kanan Mittal: research notebook"
     description: >-
       Kanan Mittal is an undergraduate researcher at IGDTUW, Delhi, working on emotion
-      recognition, multimodal AI and human–robot interaction — and on making those systems
+      recognition, multimodal AI and human-robot interaction, and on making those systems
       honest about uncertainty.

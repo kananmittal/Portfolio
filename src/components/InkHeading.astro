@@ -1,0 +1,15 @@
+---
+/** A handwritten heading. Each chunk stays on one line; chunks can wrap. */
+interface Props {
+  chunks: string[];
+  level?: 1 | 2 | 3;
+  id?: string;
+  class?: string;
+}
+const { chunks, level = 2, id, class: cls } = Astro.props;
+const Tag = `h${level}` as any;
+---
+
+<Tag class:list={['h2 ink flow', cls]} data-beat="ink" id={id}
+  >{chunks.map((c, i) => <Fragment>{i > 0 && ' '}<span class="ln"><span>{c}</span></span></Fragment>)}</Tag
+>

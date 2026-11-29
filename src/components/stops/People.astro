@@ -1,0 +1,82 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Hand from '../Hand.astro';
+import InkHeading from '../InkHeading.astro';
+import { fileOrder, inline, isPublic } from '../../lib/site';
+
+const j = (await getEntry('journey', 'site'))!.data.people;
+const people = (await getCollection('people')).filter(isPublic).sort(fileOrder('people.yaml'));
+const by = (g: string) => people.filter((p) => p.data.group === g);
+const mentors = by('mentor');
+const groups = [
+  { title: j.coauthors, items: by('coauthor') },
+  { title: j.research, items: by('research-community') },
+  { title: j.communities, items: [...by('community'), ...by('teacher'), ...by('friend')] },
+].filter((g) => g.items.length);
+---
+
+<section class="people" id="people">
+  <div class="sec full stop">
+    <div class="col" data-scene>
+      <InkHeading chunks={j.heading} />
+      <p class="lede" data-beat="rise" set:html={inline(j.lede)} />
+      <div class="mentors">
+        {
+          mentors.map((m) => (
+            <article class="mentor" data-beat="rise">
+              <h3>{m.data.name}</h3>
+              {m.data.affiliation && <p class="aff">{m.data.affiliation}</p>}
+              <Hand class="rel" lines={[m.data.relation]} />
+              {m.data.note && <p set:html={inline(m.data.note)} />}
+              {m.data.links.length > 0 && (
+                <p class="acts">
+                  {m.data.links.map((l) => (
+                    <a href={l.url} rel="noopener">
+                      {l.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="sec full stop people-more">
+    <div class="col" data-scene>
+      <div class="ack">
+        {
+          groups.map((g) => (
+            <section class="ack-group" data-beat="rise" aria-label={g.title}>
+              <h3>{g.title}</h3>
+              <ul>
+                {g.items.map((p) => (
+                  <li>
+                    <p class="ack-name">
+                      {p.data.url ? (
+                        <a class="ink-link" href={p.data.url} rel="noopener">
+                          {p.data.name}
+                        </a>
+                      ) : (
+                        p.data.name
+                      )}
+                      {p.data.affiliation && <span class="ack-aff"> · {p.data.affiliation}</span>}
+                    </p>
+                    <p class="ack-rel" set:html={inline(p.data.relation)} />
+                    {p.data.note && <p class="ack-note" set:html={inline(p.data.note)} />}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+      <div class="missing" data-beat="rise">
+        <p set:html={inline(j.missing)} />
+      </div>
+      <Hand class="thanks" lines={j.thanks} />
+    </div>
+  </div>
+</section>

@@ -52,26 +52,12 @@ const profile = defineCollection({
     email: z.string().optional().default(''),
     greeting: z.string(),
     intro: z.array(z.string()),
-    marginNote: z.string().optional(),
+    /** Handwritten beside the photo, one item per line. */
+    marginNote: z.union([z.string(), z.array(z.string())]).optional(),
     portrait: image.optional(),
     links: z.array(link),
     cv: z.string().optional().default(''),
-    whereToBegin: z.array(
-      z.object({ prompt: z.string(), target: z.string(), label: z.string() }),
-    ),
     seo: z.object({ title: z.string(), description: z.string() }),
-  }),
-});
-
-/** Intro copy for each of the five sections. Keyed by section id. */
-const sections = defineCollection({
-  loader: file('src/content/sections.yaml'),
-  schema: z.object({
-    number: z.string(),
-    title: z.string(),
-    kicker: z.string(),
-    lede: z.array(z.string()),
-    aside: z.string().optional(),
   }),
 });
 
@@ -95,7 +81,11 @@ const publications = defineCollection({
     code: z.string().optional(),
     pdf: z.string().optional(), // path under public/documents/, only if publicly shareable
     abstract: z.string().optional(),
-    note: z.string().optional(), // a first-person marginal note
+    note: z.string().optional(), // a first-person note, shown with the abstract
+    /** The short handwritten margin note on the paper's card, one item per line. */
+    scribble: z.array(z.string()).default([]),
+    /** Headline numbers from the published abstract, e.g. { value: "90.65%", label: accuracy }. */
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     contribution: z.string().optional(), // only when established
     themes: z.array(z.string()).default([]),
     visibility,
@@ -146,6 +136,8 @@ const experience = defineCollection({
           name: z.string(),
           kind: z.string(),
           summary: z.string(),
+          /** The rest of the story, opened from "Read more". */
+          more: z.string().optional(),
           status: z.enum(['live', 'in-development', 'pilot']).optional(),
           link: link.optional(),
           stack: z.array(z.string()).default([]),
@@ -268,9 +260,132 @@ const story = defineCollection({
   }),
 });
 
+
+/**
+ * The words that belong to the page itself: headings, the handwritten lines that
+ * lead from one stop to the next, margin notes, the experiment and button labels.
+ * Lists of strings are written one line at a time by the pen.
+ */
+const lines = z.array(z.string());
+const journey = defineCollection({
+  loader: file('src/content/journey.yaml'),
+  schema: z.object({
+    skipLink: z.string(),
+    contentsLabel: z.string(),
+    nav: z.array(z.object({ target: z.string(), label: z.string() })),
+    hello: z.object({ meta: lines, handoff: z.string() }),
+    experiment: z.object({
+      heading: lines,
+      lede: z.string(),
+      choicesLabel: z.string(),
+      labelField: z.string(),
+      confidenceField: z.string(),
+      idleLabel: z.string(),
+      idleNote: z.string(),
+      choices: z.array(
+        z.object({
+          id: z.string(),
+          label: z.string(),
+          result: z.string(),
+          confidence: z.number().min(0).max(1),
+          abstain: z.boolean().default(false),
+          notes: lines,
+        }),
+      ),
+      abstain: lines,
+      quote: z.string(),
+      bridge: z.string(),
+    }),
+    work: z.object({
+      heading: lines,
+      lede: z.string(),
+      note: lines,
+      cardNotes: z
+        .array(z.object({ after: z.string(), style: z.enum(['note', 'scrap']).default('note'), lines }))
+        .default([]),
+      bridge: z.string(),
+    }),
+    built: z.object({
+      heading: lines,
+      lede: z.string(),
+      scrap: lines,
+      groups: z.array(z.object({ key: z.enum(['research', 'systems', 'community']), title: z.string(), note: lines })),
+      status: z.record(z.string(), z.string()),
+      more: z.string(),
+      paper: z.string(),
+      close: z.string(),
+      toolbox: z.object({
+        title: z.string(),
+        note: lines,
+        used: z.string(),
+        usedHint: z.string(),
+        studied: z.string(),
+        studiedNote: lines,
+        studiedLead: z.string(),
+      }),
+      courseAreas: z.record(z.string(), z.string()),
+      bridge: z.string(),
+    }),
+    where: z.object({
+      heading: lines,
+      status: z.record(z.string(), z.string()),
+      more: z.string(),
+      close: z.string(),
+      bridge: z.string(),
+    }),
+    papers: z.object({
+      heading: lines,
+      lede: z.string(),
+      scrap: lines,
+      stamp: z.string(),
+      kinds: z.record(z.string(), z.string()),
+      doi: z.string(),
+      code: z.string(),
+      abstract: z.string(),
+      noteOnly: z.string(),
+      abstractTitle: z.string(),
+      pages: z.string(),
+      close: z.string(),
+      bridge: z.string(),
+    }),
+    next: z.object({
+      heading: lines,
+      lede: lines,
+      scrap: lines,
+      themes: z.record(z.string(), z.string()),
+      bridge: z.string(),
+    }),
+    directions: z.object({ heading: lines, bridge: z.string() }),
+    story: z.object({
+      heading: lines,
+      lede: lines,
+      scrap: lines,
+      record: z.object({ title: z.string(), marker: z.string(), initiatives: z.string() }),
+      bridge: z.string(),
+    }),
+    people: z.object({
+      heading: lines,
+      lede: z.string(),
+      coauthors: z.string(),
+      research: z.string(),
+      communities: z.string(),
+      missing: z.string(),
+      thanks: lines,
+    }),
+    close: z.object({
+      heading: lines,
+      reachTitle: z.string(),
+      reach: z.string(),
+      cv: z.string(),
+      signoff: lines,
+    }),
+    footer: z.object({ updated: z.string(), colophon: z.string() }),
+  }),
+});
+
 export const collections = {
   profile,
-  sections,
+  journey,
   publications,
   projects,
   experience,

@@ -1,0 +1,53 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Hand from '../Hand.astro';
+import Wipe from '../Wipe.astro';
+import Bridge from '../Bridge.astro';
+import InkHeading from '../InkHeading.astro';
+import { fill, inline, isPublic, numberWord, penMark } from '../../lib/site';
+
+const w = (await getEntry('journey', 'site'))!.data.work;
+const interests = (await getCollection('interests')).filter(isPublic).sort((a, b) => a.data.order - b.data.order);
+const lede = penMark(inline(fill(w.lede, { n: numberWord(interests.length, true) })), { d: 520 });
+const groups: (typeof interests)[] = [];
+for (let i = 0; i < interests.length; i += 3) groups.push(interests.slice(i, i + 3));
+const noteFor = (id: string) => w.cardNotes.find((n) => n.after === id);
+---
+
+<section class="sec stop" id="work">
+  <div class="col">
+    <div data-scene>
+      <InkHeading chunks={w.heading} />
+      <div class="anno">
+        <p class="lede" data-beat="rise" set:html={lede} />
+        <Hand class="gn mnote drift" lines={w.note} style="--y:-14px; --amp:10px; --rot:-2deg"><Wipe shape="left" d={380} dir="rtl" class="arrow" /></Hand>
+      </div>
+    </div>
+    <div class="areas">
+      {
+        groups.map((g, gi) => (
+          <div class="work-grp">
+            {g.map((it, k) => {
+              const note = noteFor(it.id);
+              return (
+                <article class="area" data-scene data-beat="rise">
+                  <h3 class={`ink c-${it.data.colour}`} data-beat="ink">
+                    <span class="area-title">{it.data.title}</span>
+                    <Wipe shape={k % 2 ? 'under2' : 'under'} d={440} />
+                  </h3>
+                  <p set:html={`${inline(it.data.line)} ${inline(it.data.why)}`} />
+                  {note && <Hand class={note.style === 'scrap' ? 'gn scrap' : 'gn mnote c-blue'} lines={note.lines} style="--y:-6px; --rot:3deg" />}
+                </article>
+              );
+            })}
+            {gi === groups.length - 1 && (
+              <div data-scene>
+                <Bridge text={w.bridge} to="built" />
+              </div>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

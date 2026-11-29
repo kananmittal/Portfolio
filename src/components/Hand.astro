@@ -1,0 +1,29 @@
+---
+/**
+ * Handwritten text that the pen writes one line at a time.
+ * Each item in `lines` is one line; lines never wrap by themselves.
+ */
+interface Props {
+  lines: string[];
+  tag?: string;
+  class?: string;
+  beat?: boolean;
+  speed?: number;
+  order?: number;
+  style?: string;
+  id?: string;
+  ariaHidden?: boolean;
+}
+const { lines, tag = 'p', class: cls, beat = true, speed, order, style, id, ariaHidden } = Astro.props;
+const Tag = tag as any;
+---
+
+<Tag
+  class:list={['ink', cls]}
+  data-beat={beat ? 'ink' : undefined}
+  data-speed={speed}
+  data-order={order}
+  style={style}
+  id={id}
+  aria-hidden={ariaHidden ? 'true' : undefined}
+>{lines.map((l) => <span class="ln"><span>{l}</span></span>)}<slot /></Tag>

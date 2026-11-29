@@ -1,13 +1,11 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  PUBLICATIONS
-#  Order on the site: by year (newest first), then by `date`.
-#  `me` is the 0-based index of Kanan in `authors` (used to underline her name).
-#  Citation counts are deliberately NOT stored here — they change. Link to
-#  Google Scholar instead. Last checked against Crossref/OpenAlex/Scholar: 2026-11-28.
-#
-#  To add a paper under review: set kind: in-review, status: under-review and
-#  visibility: public only once you're happy to say it publicly. The site will
-#  label it "under review" and never "published".
+#  PUBLICATIONS: one card per paper on the "Papers" stop, newest first (by `date`).
+#  Only add what you can link to: DOI, publisher page or Scholar.
+#  `me` is the 0-based position of Kanan in `authors` (used to highlight the name
+#  and to stamp "first author" when it is 0).
+#  `scribble` is the short handwritten margin note on the card, one line per item.
+#  `stats` are optional headline numbers taken from the published abstract.
+#  `note` and `abstract` open in the "Read the abstract" sheet.
 # ─────────────────────────────────────────────────────────────────────────────
 
 - id: safe-guard-cai-2026
@@ -20,10 +18,21 @@
   status: published
   year: 2026
   date: "2026-05-08"
-  pages: "695–700"
+  pages: "695-700"
   doi: 10.1109/CAI68641.2026.11536405
   code: https://github.com/kananmittal/Emotion-Recognition
   themes: [affective, trustworthy, multimodal, care]
+  stats:
+    - value: "90.65%"
+      label: accuracy
+    - value: "98.72%"
+      label: recall on distress
+  scribble:
+    - "Audio instead of"
+    - "cameras, on purpose."
+    - "Keeping a space safe"
+    - "shouldn't mean watching"
+    - "everyone in it."
   abstract: >-
     Ensuring safety in privacy-sensitive environments requires unobtrusive monitoring methods
     that respect user dignity while remaining effective. Audio-based approaches provide a
@@ -40,9 +49,9 @@
     improves sensitivity. These results highlight the potential of our framework as a
     privacy-preserving solution for real-time abuse detection in sensitive spaces.
   note: >-
-    Audio instead of cameras, on purpose — the starting point is that keeping a space safe
-    shouldn't mean watching everyone in it. And the output isn't just a label: it's a distress
-    level, a confidence, the reasoning, and a suggested action. In a safety setting, "angry,
+    Audio instead of cameras, on purpose. The starting point is that keeping a space safe
+    shouldn't mean watching everyone in it. The output is more than a label: it's a distress
+    level, a confidence, the reasoning and a suggested action. In a safety setting, "angry,
     0.81" on its own doesn't help anybody.
   visibility: public
   verification: verified
@@ -60,12 +69,20 @@
   status: published
   year: 2026
   date: "2026-07-01"
-  pages: "257–262"
+  pages: "257-262"
   doi: 10.1109/ICHMS69701.2026.11602152
-  # NOTE: the GitHub repo "Multilingual-Multimodal-Speech-Emotion-Recognition" is labelled
-  # as this paper's code, but the abstract describes a different (MFCC-based) model.
-  # Not linked until that's resolved — see private/fact-audit.md.
   themes: [affective, trustworthy]
+  stats:
+    - value: "71.76%"
+      label: accuracy
+    - value: "72.72%"
+      label: UAR on IEMOCAP
+  scribble:
+    - "Real speech is messy."
+    - "Noise, different mics,"
+    - "long silences."
+    - "Small enough"
+    - "to deploy."
   abstract: >-
     Speech emotion recognition (SER) in real-world environment remains challenging due to
     noise, diverse recording conditions and the complexity of capturing expressive vocal cues
@@ -81,10 +98,10 @@
     practical SER systems. In the comparison experiments, our method achieves an overall
     accuracy of 71.76% and UAR of 72.72%.
   note: >-
-    Real speech is messy — noise, different microphones, long silences. This one is about
+    Real speech is messy: noise, different microphones, long silences. This one is about
     getting acoustic features stable enough to survive that, with denoising and voice-activity
-    detection doing a lot of quiet work before the model sees anything. Deliberately small
-    enough to actually deploy.
+    detection doing a lot of work before the model sees anything. Deliberately small enough to
+    actually deploy.
   visibility: public
   verification: verified
   sources:
@@ -104,6 +121,15 @@
   url: https://link.springer.com/article/10.1007/s44430-026-00028-2
   pdf: ""
   themes: [hri, affective, multimodal, embodied]
+  stats:
+    - value: "42"
+      label: studies reviewed
+  scribble:
+    - "Lab systems lose"
+    - "4 to 27.5% in the"
+    - "real world. That gap"
+    - "is where I want"
+    - "to work."
   abstract: >-
     Emotion recognition is fundamental to building socially intelligent robotic systems
     capable of effective and adaptive Human-Robot Interaction (HRI) and Collaboration (HRC).
@@ -114,7 +140,7 @@
     their performance across diverse robotic platforms and environments. Multimodal systems
     accounted for over 50% of the studies, reflecting the field's shift toward fusion-based
     robustness. Across the literature, reported accuracies range from 68 to 96% under
-    controlled conditions, with real-world deployments typically facing 4–27.5% performance
+    controlled conditions, with real-world deployments typically facing 4-27.5% performance
     degradation. Despite notable progress, challenges persist in deploying emotion-aware
     systems under real-world conditions due to acoustic variability, sensor limitations, and
     a lack of generalizable models. We discuss practical mitigation techniques, including
@@ -139,25 +165,26 @@
   status: published
   year: 2025
   date: "2025-11-11"
-  pages: "1–6"
+  pages: "1-6"
   doi: 10.1109/ICAI-TEMS64510.2025.11467654
   code: https://github.com/kananmittal/Fabric-Classification
   themes: [vision]
+  scribble:
+    - "Sorting textile waste"
+    - "by sight. MobileNetV2,"
+    - "because it has to run"
+    - "on a sorting line."
   note: >-
     The earliest paper here, and a slightly unexpected one: computer vision for sorting
     textile waste. Deciding whether a piece of fabric can be reused is the first gate in any
     recycling pipeline, and nobody can do that by hand at waste-stream volumes. MobileNetV2
-    over a heavier backbone, because the realistic home for this is edge hardware on a
-    sorting line, not a GPU server.
+    over a heavier backbone, because the realistic home for this is edge hardware on a sorting
+    line, not a GPU server.
   visibility: public
   verification: verified
   sources:
     - https://doi.org/10.1109/ICAI-TEMS64510.2025.11467654
 
-# ── In progress ─────────────────────────────────────────────────────────────
-# Kanan has submitted a paper to SPIN. Title, edition and status are not public,
-# so this stays a draft. Fill in the title, set kind: in-review,
-# status: under-review, and flip visibility to public when you want it shown.
 - id: spin-submission
   title: "[Title to be added]"
   authors: [Kanan Mittal]

@@ -17,7 +17,7 @@
   relation: Mentor and co-author
   note: >-
     Central to how my research started and how it's grown. She's a co-author on SAFE-GUARD
-    and on the human–robot collaboration review, and she's the reason a lot of my questions
+    and on the human-robot collaboration review, and she's the reason a lot of my questions
     turned into papers instead of staying questions.
   links:
     - label: LinkedIn
@@ -39,8 +39,8 @@
   affiliation: Professor, Department of Electronics and Communication Engineering, IGDTUW, Delhi
   relation: Mentor and co-author
   note: >-
-    She's seen my research journey up close, here at IGDTUW — guiding it, and helping me grow
-    as a researcher along the way. She's also my co-author on the dual-stream speech emotion
+    She's watched my research up close, here at IGDTUW, guiding it and helping me grow as a
+    researcher along the way. She's also my co-author on the dual-stream speech emotion
     recognition paper at IEEE ICHMS.
   links:
     - label: Google Scholar
@@ -62,10 +62,10 @@
   affiliation: Full Professor of Computer Engineering, DIMES, University of Calabria · IEEE Fellow
   relation: Mentor and co-author
   note: >-
-    He's seen my research journey and guided me through a good part of it. We've written two
-    papers together — SAFE-GUARD at IEEE CAI and the human–robot collaboration review in
-    Discover Robotics — and his group's work on emotion-aware human–robot collaboration is
-    very much where my own questions are heading.
+    He's guided me through a good part of my research. We've written two papers together,
+    SAFE-GUARD at IEEE CAI and the human-robot collaboration review in Discover Robotics, and
+    his group's work on emotion-aware human-robot collaboration is very much where my own
+    questions are heading.
   links:
     - label: Homepage
       url: https://labs.dimes.unical.it/speme/people/giancarlo-fortino/
@@ -87,7 +87,7 @@
   name: Nikhilsingh Parihar
   group: coauthor
   affiliation: IIIT Hyderabad
-  relation: Co-author — the HRC review (Discover Robotics 2026)
+  relation: Co-author of the HRC review (Discover Robotics 2026)
   visibility: public
   verification: verified
   sources: [https://doi.org/10.1007/s44430-026-00028-2]
@@ -95,15 +95,15 @@
 - id: divyanshi-agarwal
   name: Divyanshi Agarwal
   group: coauthor
-  relation: Co-author — Speech Emotion Recognition with Dual-Stream Channel Attention (IEEE ICHMS 2026)
+  relation: Co-author of Speech Emotion Recognition with Dual-Stream Channel Attention (IEEE ICHMS 2026)
   visibility: public
   verification: verified
   sources: [https://doi.org/10.1109/ICHMS69701.2026.11602152]
 
 - id: fabric-coauthors
-  name: Ritvik Chawla, Gaurav Singh & Chirag Kumar
+  name: Ritvik Chawla, Gaurav Singh and Chirag Kumar
   group: coauthor
-  relation: Co-authors — Fabric Classification for Textile Waste Circular Economy (IEEE ICAI-TEMS 2025)
+  relation: Co-authors of Fabric Classification for Textile Waste Circular Economy (IEEE ICAI-TEMS 2025)
   visibility: public
   verification: verified
   sources: [https://doi.org/10.1109/ICAI-TEMS64510.2025.11467654]
@@ -115,8 +115,8 @@
   relation: A research community I've been lucky to work alongside
   note: >-
     Robots, orchestras and emotion recognition in one project. Seeing a group take
-    human–robot collaboration that seriously — and that creatively — changed what I thought
-    the field could look like.
+    human-robot collaboration that seriously, and that creatively, changed what I thought the
+    field could look like.
   url: https://projects.dimes.unical.it/music4d/il-team/
   visibility: public
   verification: verified
@@ -125,7 +125,7 @@
 - id: igdtuw-ece
   name: The ECE department at IGDTUW
   group: community
-  relation: Where the degree — and most of the questions — started
+  relation: Where the degree, and most of the questions, started
   visibility: public
   verification: verified
 

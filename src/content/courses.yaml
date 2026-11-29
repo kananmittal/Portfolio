@@ -11,7 +11,7 @@
 - id: dsp
   title: Digital Signal Processing
   area: signals
-  connection: The maths under MFCCs and spectrograms — the features my speech emotion work runs on.
+  connection: The maths under MFCCs and spectrograms, the features my speech emotion work runs on.
   verification: user-provided
 - id: digital-comm
   title: Digital Communication Systems
@@ -29,7 +29,7 @@
 - id: control
   title: Control Systems
   area: systems
-  connection: Feedback loops — which is also how I think about a robot reacting to a person.
+  connection: Feedback loops, which is also how I think about a robot reacting to a person.
   verification: user-provided
 - id: networks
   title: Computer Networks

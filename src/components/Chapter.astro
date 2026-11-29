@@ -1,0 +1,39 @@
+---
+/**
+ * A pinned chapter: the section is `steps` screens long, its view stays put,
+ * and each screen brings in one more page. Markers give the page one stop per
+ * screen and tell the pen which page has just arrived. Without scroll-driven
+ * animations (or on small screens) it reads top to bottom instead.
+ */
+import { pageRange } from '../lib/site';
+interface Props {
+  id: string;
+  steps: number;
+  stage?: string;
+  class?: string;
+  label?: string;
+}
+const { id, steps, stage = 'min(470px, 62svh)', class: cls } = Astro.props;
+const last = pageRange(steps - 1, steps);
+const plays = Array.from({ length: steps }, (_, k) => {
+  const list = [k === 0 ? `#${id}-head` : '', `#${id}-p${k + 1}`, k === steps - 1 ? `#${id}-foot` : ''];
+  return list.filter(Boolean).join(',');
+});
+const style = `--steps:${steps}; --tl:--tl-${id}; --stage-h:${stage}; --f0:${steps > 1 ? last.from : '0%'}; --f1:${steps > 1 ? last.to : '0%'}`;
+---
+
+<section class:list={['chapter', cls, steps === 1 && 'single']} id={id} style={style}>
+  <div class="pin">
+    <div class="head" id={`${id}-head`} data-scene data-mode="flow">
+      <slot name="head" />
+    </div>
+    <div class="stage">
+      <slot />
+    </div>
+    <div class="foot" id={`${id}-foot`} data-scene data-mode="flow">
+      <slot name="foot" />
+    </div>
+  </div>
+  {plays.map((p, k) => <i class="mark" style={`--k:${k}`} data-scene data-mode="pinned" data-plays={p} />)}
+  <slot name="after" />
+</section>

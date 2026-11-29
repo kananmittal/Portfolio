@@ -1,0 +1,106 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Bridge from '../Bridge.astro';
+import InkHeading from '../InkHeading.astro';
+import { fileOrder, inline, isPublic, penMark } from '../../lib/site';
+
+const w = (await getEntry('journey', 'site'))!.data.where;
+const entries = (await getCollection('experience'))
+  .filter((e) => isPublic(e) && (e.data.kind === 'work' || e.data.kind === 'research'))
+  .sort(fileOrder('experience.yaml'));
+const lead = entries.find((e) => e.data.products.length > 0) ?? entries[0];
+const others = entries.filter((e) => e !== lead);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<section class="sec full stop where" id="where">
+  <div class="col">
+    <div data-scene>
+      <InkHeading chunks={w.heading} />
+    </div>
+    <div class="where-grid">
+      <div class="where-left" data-scene>
+        {
+          lead && (
+            <div class="org" data-beat="rise">
+              <h3>{lead.data.organisation}</h3>
+              <p class="role">{lead.data.role}{lead.data.period && ` · ${lead.data.period}`}</p>
+              <p set:html={inline(lead.data.summary)} />
+              {lead.data.links.length > 0 && (
+                <p class="org-links">
+                  {lead.data.links.map((l) => (
+                    <a class="ink-link" href={l.url} rel="noopener">
+                      {l.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
+          )
+        }
+        {lead?.data.reflection && <p class="reflect" data-beat="rise" set:html={penMark(inline(lead.data.reflection), { d: 560 })} />}
+        {
+          others.map((o) => (
+            <div class="collab" data-beat="rise">
+              <h3>{o.data.organisation}</h3>
+              <p class="role">{[o.data.role, o.data.period].filter(Boolean).join(' · ')}</p>
+              <p set:html={inline(o.data.summary)} />
+            </div>
+          ))
+        }
+        <div data-scene>
+          <Bridge text={w.bridge} to="papers" />
+        </div>
+      </div>
+      {
+        lead && lead.data.products.length > 0 && (
+          <div class="where-right" data-scene>
+            {lead.data.productsIntro && <p class="products-intro" data-beat="rise" set:html={inline(lead.data.productsIntro)} />}
+            <ul class="products">
+              {lead.data.products.map((pr) => (
+                <li class="product" data-beat="rise">
+                  <div class="pr-head">
+                    <h4>{pr.name}</h4>
+                    {pr.status && <span class={`pill ${pr.status}`}>{w.status[pr.status] ?? pr.status}</span>}
+                    <span class="pr-kind">{pr.kind}</span>
+                  </div>
+                  <p class="pr-sum">
+                    <span set:html={inline(pr.summary)} />
+                    {pr.link && (
+                      <a class="pr-link" href={pr.link.url} rel="noopener">
+                        {pr.link.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {pr.more && (
+                      <button type="button" class="pr-link" data-open={`dlg-pr-${slug(pr.name)}`}>
+                        {w.more}
+                      </button>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </div>
+  {
+    lead?.data.products
+      .filter((pr) => pr.more)
+      .map((pr) => (
+        <dialog class="dlg" id={`dlg-pr-${slug(pr.name)}`} aria-labelledby={`dlg-pr-${slug(pr.name)}-t`}>
+          <div class="dlg-in">
+            <p class="dlg-meta">{pr.kind}</p>
+            <h3 id={`dlg-pr-${slug(pr.name)}-t`}>{pr.name}</h3>
+            <p set:html={inline(pr.summary)} />
+            <p set:html={inline(pr.more)} />
+            {pr.stack.length > 0 && <p class="stack">{pr.stack.join(' · ')}</p>}
+            <form method="dialog">
+              <button class="btn">{w.close}</button>
+            </form>
+          </div>
+        </dialog>
+      ))
+  }
+</section>

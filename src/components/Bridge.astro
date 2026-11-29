@@ -1,0 +1,14 @@
+---
+/** The handwritten line at the end of a stop that leads into the next one. */
+import Wipe from './Wipe.astro';
+interface Props {
+  text: string;
+  to: string;
+  class?: string;
+}
+const { text, to, class: cls } = Astro.props;
+---
+
+<a class:list={['bridge ink', cls]} data-beat="ink" href={`#${to}`}
+  ><span class="ln"><span>{text}</span></span><Wipe shape="bridge" d={360} /></a
+>

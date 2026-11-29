@@ -2,27 +2,24 @@
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import Intro from '../components/sections/Intro.astro';
-import Work from '../components/sections/Work.astro';
-import NextChapter from '../components/sections/NextChapter.astro';
-import Story from '../components/sections/Story.astro';
-import People from '../components/sections/People.astro';
+import Hello from '../components/stops/Hello.astro';
+import Experiment from '../components/stops/Experiment.astro';
+import Areas from '../components/stops/Areas.astro';
+import Built from '../components/stops/Built.astro';
+import Where from '../components/stops/Where.astro';
+import Papers from '../components/stops/Papers.astro';
+import Next from '../components/stops/Next.astro';
+import Story from '../components/stops/Story.astro';
+import People from '../components/stops/People.astro';
+import Close from '../components/stops/Close.astro';
 import { isPublic } from '../lib/site';
 
 const profile = (await getEntry('profile', 'kanan'))!.data;
-const s = Object.fromEntries((await getCollection('sections')).map((e) => [e.id, e.data]));
-
-const navItems = [
-  { id: 'intro', number: s.intro.number, title: s.intro.title },
-  { id: 'work', number: s.work.number, title: s.work.title },
-  { id: 'next-chapter', number: s.next.number, title: s.next.title },
-  { id: 'story', number: s.story.number, title: s.story.title },
-  { id: 'people', number: s.people.number, title: s.people.title },
-];
+const journey = (await getEntry('journey', 'site'))!.data;
 
 // Structured data so search engines can connect this page to the papers.
 const pubs = (await getCollection('publications')).filter((p) => isPublic(p) && p.data.status === 'published');
+const interests = (await getCollection('interests')).filter(isPublic).sort((a, b) => a.data.order - b.data.order);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -31,7 +28,7 @@ const jsonLd = {
   affiliation: { '@type': 'CollegeOrUniversity', name: profile.university },
   address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
   sameAs: profile.links.map((l) => l.url),
-  knowsAbout: ['Affective computing', 'Multimodal AI', 'Human–robot interaction', 'Speech emotion recognition', 'Trustworthy AI'],
+  knowsAbout: interests.map((i) => i.data.title),
   subjectOf: pubs.map((p) => ({
     '@type': 'ScholarlyArticle',
     headline: p.data.title,
@@ -41,13 +38,17 @@ const jsonLd = {
 };
 ---
 
-<Base title={profile.seo.title} description={profile.seo.description} image={profile.portrait?.src}>
+<Base title={profile.seo.title} description={profile.seo.description} image={profile.portrait?.src} skipLink={journey.skipLink}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
-  <Nav slot="nav" name={profile.name} items={navItems} />
-  <Intro profile={profile} />
-  <Work />
-  <NextChapter />
+  <Nav slot="nav" name={profile.name} label={journey.contentsLabel} items={journey.nav} />
+  <Hello />
+  <Experiment />
+  <Areas />
+  <Built />
+  <Where />
+  <Papers />
+  <Next />
   <Story />
   <People />
-  <Footer slot="footer" name={profile.name} links={profile.links} />
+  <Close />
 </Base>

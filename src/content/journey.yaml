@@ -1,0 +1,222 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  JOURNEY: the words that belong to the page itself rather than to a paper,
+#  project or person. Headings, the handwritten lines that lead from one stop
+#  to the next, margin notes, the experiment, and button labels.
+#
+#  The site moves one stop at a time. In order:
+#    hello → experiment → work → built → where → papers → next → directions
+#    → story → people → close
+#
+#  Handwritten text is written as a list: one item per line, because the pen
+#  writes one line at a time and never wraps a line by itself.
+#  Headings are lists too: each item is a chunk that stays together.
+#  Inline formatting allowed in prose fields: *italic*, **bold**, [label](url).
+#  The first *italic* phrase in a lede or quote gets underlined by the pen.
+#  Tokens: {n} = a count, {first} = papers as first author, {role} etc. = profile fields.
+# ─────────────────────────────────────────────────────────────────────────────
+site:
+  skipLink: Skip to content
+  contentsLabel: Contents
+
+  # The contents list (sidebar on a computer, menu on a phone).
+  nav:
+    - { target: hello, label: Hello }
+    - { target: try, label: Experiment }
+    - { target: work, label: What I work on }
+    - { target: built, label: "Things I've built" }
+    - { target: where, label: Where the work happens }
+    - { target: papers, label: Papers }
+    - { target: next, label: The next chapter }
+    - { target: story, label: The story }
+    - { target: people, label: The people }
+    - { target: say-hello, label: Say hello }
+
+  hello:
+    meta:
+      - "{role} at {universityShort}, {city}."
+      - "{degree}, class of {graduation}."
+    handoff: "here's what I mean"
+
+  experiment:
+    heading: ["What does", "the model hear?"]
+    lede: My SAFE-GUARD model listens for distress in a voice. Give it a sound.
+    choicesLabel: Sound
+    labelField: label
+    confidenceField: confidence
+    idleLabel: "?"
+    idleNote: nothing to hear yet
+    choices:
+      - id: relaxed
+        label: A relaxed voice
+        result: neutral
+        confidence: 0.88
+        notes: ["distress: low", "why: steady pitch, even pace", "next: nothing to do"]
+      - id: raised
+        label: A raised voice
+        result: angry
+        confidence: 0.81
+        notes: ["distress: high", "why: pitch and energy spiked", "next: ask a person to check"]
+      - id: noisy
+        label: A noisy room
+        result: fear
+        confidence: 0.34
+        abstain: true
+        notes: ["distress: can't tell", "why: noise drowns the voice", "next: pass it to a person"]
+    abstain: ["not sure.", "holding back."]
+    quote: >-
+      Next to a robot, or in a safety system listening to a public space, a confident wrong
+      answer is worse than *no answer at all*.
+    bridge: that question sits under most of my work
+
+  work:
+    heading: ["What I work on"]
+    lede: "{n} areas. In each one, I want the model to *know when it doesn't know*."
+    note: ["every line runs back", "to the person on", "the other side"]
+    # Handwritten notes beside a card. `after` is an interest id; the note sits in
+    # the margin next to that card's row. style: note (ink) or scrap (sticky note).
+    cardNotes:
+      - after: embodied
+        style: note
+        lines: ["the disagreement is", "often the most", "informative part"]
+      - after: trustworthy
+        style: scrap
+        lines: ["systems should", "fail politely"]
+    bridge: "here's where it turns into code"
+
+  built:
+    heading: ["Things I've", "built"]
+    lede: The code behind the papers, the systems meant to be used, and a few things built for other people.
+    scrap: ["papers first.", "code is the receipt."]
+    groups:
+      - key: research
+        title: Research code
+        note: ["the receipts for the papers,", "and the work that hasn't become one yet"]
+      - key: systems
+        title: "Systems I've built"
+        note: ["things meant to be used,", "not just evaluated"]
+      - key: community
+        title: For other people
+        note: ["sites and tools I built for groups I'm part of"]
+    status:
+      in-progress: in progress
+      active: ongoing
+      complete: ""
+      archived: archived
+    more: Read more
+    paper: Paper
+    close: Close
+    toolbox:
+      title: Toolbox, sorted by evidence
+      note: ["a tool only shows up here", "if it's actually in the code"]
+      used: Used in my projects
+      usedHint: "The number is how many projects use it."
+      studied: Coursework
+      studiedNote: ["electronics underneath,", "AI on top"]
+      studiedLead: The two halves meet more often than you'd expect. A lot of speech emotion recognition is signal processing wearing a neural network.
+    courseAreas:
+      signals: Signals and communication
+      systems: Systems and control
+      ai: Artificial intelligence
+      computing: Computing
+      broader: Beyond engineering
+    bridge: and where I build things with a team
+
+  where:
+    heading: ["Where the work happens"]
+    status:
+      live: live
+      in-development: in development
+      pilot: pilot
+    more: Read more
+    close: Close
+    bridge: and what made it into print
+
+  papers:
+    heading: ["Papers"]
+    lede: "{n} papers, {first} as first author. Citation counts are on [Google Scholar](https://scholar.google.com/citations?user=Ov1pJ-0AAAAJ)."
+    scrap: ['why does "neutral"', 'keep eating "sad"?']
+    stamp: first author
+    kinds:
+      journal: journal article
+      conference: conference paper
+      preprint: preprint
+      chapter: book chapter
+      in-review: under review
+      in-preparation: in preparation
+    doi: DOI
+    code: Code
+    abstract: Read the abstract
+    noteOnly: Read my note
+    abstractTitle: Abstract
+    pages: pp.
+    close: Close
+    bridge: still curious where this leads
+
+  next:
+    heading: ["The next chapter"]
+    lede:
+      - >-
+        I have a direction. I don't have all of it figured out, and I'd be a little suspicious
+        of anyone at my stage who said they did.
+      - >-
+        What I do know is the shape of it: multimodal, affective, embodied, and built for the
+        people on the other side of the system.
+    scrap: ["the ones I can't", "stop poking at"]
+    themes:
+      multimodal: multimodal AI
+      affective: affective computing
+      hri: human-robot interaction
+      embodied: embodied intelligence
+      trustworthy: trustworthy AI
+      care: care-oriented AI
+      vision: computer vision
+    bridge: "where I'd like to take it"
+
+  directions:
+    heading: ["Where I'd like", "to go"]
+    bridge: and the person behind all this
+
+  story:
+    heading: ["The story,", "not in order"]
+    lede:
+      - >-
+        This isn't a timeline. I don't think people actually happen in order. You pick things
+        up, put them down, and years later realise two of them were about the same thing.
+      - >-
+        So here are a few pages, in roughly the order they make sense. It's selective on
+        purpose.
+    scrap: ["some pages stay", "in the drawer."]
+    record:
+      title: For the record
+      marker: the small print
+      initiatives: Projects I was part of
+    bridge: and the people who helped
+
+  people:
+    heading: ["Very little of this", "was done alone"]
+    lede: >-
+      Think of this as the acknowledgements page you'd find at the front of a thesis. I haven't
+      written the thesis yet, so I'm getting a head start.
+    coauthors: "People I've written papers with"
+    research: Research communities
+    communities: Communities
+    missing: >-
+      There are people missing from this page, on purpose. Some of the most important ones
+      would rather not be on the internet, and I respect that more than I want a complete
+      list. If you're one of them: you know.
+    thanks: ["thank you."]
+
+  close:
+    heading: ["Where a conversation", "could start"]
+    reachTitle: Talk to the real me
+    reach: >-
+      The quickest way to reach me is LinkedIn. If it's about research, tell me what you're
+      working on. I'm much better at conversations that start with a question.
+    cv: CV
+    signoff: ["Kanan"]
+
+  footer:
+    updated: Last updated
+    colophon: >-
+      Set in Fraunces, Source Serif, Caveat and IBM Plex Mono. Built with Astro as a static
+      site: no cookies, no trackers, and no chatbot pretending to be me (yet).

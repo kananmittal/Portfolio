@@ -1,0 +1,43 @@
+---
+import { getEntry } from 'astro:content';
+import Hand from '../Hand.astro';
+import Wipe from '../Wipe.astro';
+import { asLines, fill, imageSize, inline, penMark, publicFileExists, withBase } from '../../lib/site';
+
+const p = (await getEntry('profile', 'kanan'))!.data;
+const j = (await getEntry('journey', 'site'))!.data;
+const vars = { role: p.role, universityShort: p.universityShort, university: p.university, city: p.city, degree: p.degree, graduation: p.graduation };
+const intro = p.intro.map((t, i) => (i === p.intro.length - 1 ? penMark(inline(t), { order: 9, d: 420, stroke: 'double' }) : inline(t)));
+const portrait = p.portrait && publicFileExists(p.portrait.src) ? p.portrait : null;
+const size = portrait ? await imageSize(portrait.src) : null;
+const nameWords = p.name.split(' ');
+---
+
+<section class="hero stop" id="hello" data-scene="load">
+  <div class="hero-text">
+    <h1 class="ink" data-beat="ink" aria-label={p.name}>
+      {nameWords.map((w, i) => <span class:list={['ln', i > 0 && 'l2']} data-d={440 + i * 60} aria-hidden="true"><span>{w}</span></span>)}
+      <Wipe shape="name" d={280} />
+    </h1>
+    <p class="meta rl">{j.hello.meta.map((m, i) => <Fragment>{i > 0 && <br />}{fill(m, vars)}</Fragment>)}</p>
+    {intro.map((html) => <p class="body rl" set:html={html} />)}
+    <div class="links rl">
+      {p.links.map((l, i) => <a class:list={['btn', i === 0 && 'primary']} href={l.url} rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+      {p.cv && publicFileExists(p.cv) && <a class="btn" href={withBase(p.cv)}>{j.close.cv}</a>}
+    </div>
+    <a class="handoff ink" data-beat="ink" data-order="10" href="#try"><Wipe shape="thread" dir="ttb" d={560} class="thread" /><span class="ln"><span>{j.hello.handoff}</span></span></a>
+  </div>
+  <div class="polaroid-wrap">
+    <svg class="doodle d-face" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="30" cy="30" r="25"></circle><path d="M21 25h.5M38 25h.5M21 41c5-3 13-3 18 0"></path></svg>
+    {
+      portrait && (
+        <figure class="polaroid" data-beat="drop">
+          <span class="tape" aria-hidden="true" />
+          <img src={withBase(portrait.src)} width={size?.width} height={size?.height} alt={portrait.alt} fetchpriority="high" decoding="async" />
+          {portrait.caption && <Hand tag="figcaption" lines={[portrait.caption]} />}
+        </figure>
+      )
+    }
+    <Hand class="note-intro" lines={asLines(p.marginNote)} speed={40}><Wipe shape="up" d={300} /></Hand>
+  </div>
+</section>

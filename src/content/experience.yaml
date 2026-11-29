@@ -1,117 +1,127 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  EXPERIENCE, RESEARCH COLLABORATION, LEADERSHIP
-#  `period` is left blank where dates haven't been confirmed — blank is better
-#  than wrong. Add dates once you've checked them against an offer letter,
-#  certificate, or club record.
+#  EXPERIENCE
+#    kind: work / research    -> the "Where the work happens" stop
+#    kind: leadership / community -> the "For the record" page at the end of The Story
+#  The first *italic* phrase in `reflection` gets underlined by the pen.
+#  Products: `summary` is the line on the page; `more` opens in the "Read more" sheet.
+#  Client work is described without naming the client. Never add client names here.
 # ─────────────────────────────────────────────────────────────────────────────
 
 - id: rootstock
   organisation: Rootstock Technology Pvt. Ltd.
-  role: R&D Lead · AI development
+  role: R&D Lead, AI development
   period: ""
   kind: work
   summary: >-
-    Rootstock works on emotionally intelligent AI and human–robot collaboration. I lead research
-    and development there — designing, building and evaluating AI systems — and share the
-    communication work: explaining what we're building to people outside the team.
+    Rootstock works on emotionally intelligent AI and human-robot collaboration. I lead
+    research and development there, designing, building and evaluating AI systems, and I share
+    the communication work: explaining what we're building to people outside the team.
   reflection: >-
-    The thread through all of it is the same one as my research: a system should know what it
-    doesn't know. The costing engine marks every number as verified, needs review, or can't
+    The thread through all of it is the same one as my research: *a system should know what it
+    doesn't know*. The costing engine marks every number as verified, needs review, or can't
     estimate. The trading tutor treats "I'm not sure" as an honest answer, not a wrong one.
   links:
     - label: rootstocktech.co.in
       url: https://rootstocktech.co.in
-  # Product level only: what it does, the problem, the stack. No repo names, internal
-  # architecture, metrics, infrastructure or client data. Clients are never named.
   productsIntro: >-
-    What we've built at Rootstock. These are company products, built by the Rootstock team with
-    me leading R&D — contributions at Rootstock Technology, not personal projects. Client work is
-    described without naming the client.
+    Company products, built by the Rootstock team with me leading R&D. Client work is described
+    without naming the client.
   products:
     - name: AVSAR
-      kind: AI learning platform · semiconductors & VLSI
+      kind: AI learning platform for semiconductors and VLSI
       status: live
       link:
         label: avsar.rootstocktech.co.in
         url: https://avsar.rootstocktech.co.in
       summary: >-
         An adaptive learning platform for semiconductor and VLSI education, built in alignment
-        with the vision of the India Semiconductor Mission: skilling young engineers for the
-        industry and building each learner a competency profile. Learners study with a
-        conversational tutor whose answers are grounded in the course material — and which copes
-        with a Hinglish "ye samajh nahi aaya" as well as a textbook question — take
-        Bloom's-taxonomy assessments, and get personalised notes and study plans, with an
-        industry news feed and illustrations around the core.
+        with the vision of the India Semiconductor Mission.
+      more: >-
+        It skills young engineers for the industry and builds each learner a competency
+        profile. Learners study with a conversational tutor whose answers are grounded in the
+        course material, and which copes with a Hinglish "ye samajh nahi aaya" as well as a
+        textbook question. They take Bloom's-taxonomy assessments and get personalised notes
+        and study plans, with an industry news feed and illustrations around the core.
       stack: [Python, FastAPI, MongoDB, React, Retrieval-augmented generation]
     - name: IRIS
-      kind: AI learning platform · human–robot collaboration
+      kind: AI learning platform for human-robot collaboration
       status: in-development
       link:
         label: iris.rootstocktech.co.in
         url: https://iris.rootstocktech.co.in
       summary: >-
-        The AVSAR platform, retargeted from semiconductors to human–robot collaboration — which
-        happens to be exactly where my own research lives. The curriculum is designed; the course
-        content is being built into it now.
+        The AVSAR platform, retargeted to human-robot collaboration, which happens to be exactly
+        where my own research lives.
+      more: >-
+        The curriculum is designed, and the course content is being built into it now.
       stack: [Python, FastAPI, MongoDB, React, Retrieval-augmented generation]
     - name: DEFI
-      kind: adaptive tutor · options trading
+      kind: adaptive tutor for options trading
       summary: >-
-        Teaches options trading to Indian retail traders, in English, Hinglish or Hindi, built for
-        a financial-services client. A placement test sets the starting point, every concept sits
-        in a prerequisite graph, and mastery is tracked per concept from answers alone — reading,
-        watching or chatting never counts as learning, and "I'm not sure" is a legitimate answer
-        that changes nothing. Market news is tagged to the course topics: news, never investment
-        advice.
+        Teaches options trading to Indian retail traders, in English, Hinglish or Hindi, built
+        for a financial-services client.
+      more: >-
+        A placement test sets the starting point, every concept sits in a prerequisite graph,
+        and mastery is tracked per concept from answers alone. Reading, watching or chatting
+        never counts as learning, and "I'm not sure" is a legitimate answer that changes
+        nothing. Market news is tagged to the course topics: news, never investment advice.
       stack: [Python, FastAPI, MongoDB, React, Bayesian Knowledge Tracing]
     - name: AERIS
-      kind: adaptive tutor · drones & AI
+      kind: adaptive tutor for drones and AI
       summary: >-
-        DEFI's adaptive engine — placement, concept graph, mastery tracking and a tutor grounded
-        in the course — applied to a drone and AI curriculum.
+        DEFI's adaptive engine applied to a drone and AI curriculum.
+      more: >-
+        Placement, the concept graph, mastery tracking and a tutor grounded in the course, all
+        carried over from DEFI.
       stack: [Python, FastAPI, MongoDB, React]
     - name: ACE
-      kind: cost estimation · engineering drawings
+      kind: cost estimation from engineering drawings
       summary: >-
-        Cost estimation from engineering drawings, for a manufacturing client. One part collects
-        assembly drawings and the component data behind them; the costing engine reads a vector
-        PDF drawing of a sheet-metal part, measures it — outline, holes, slots, bends, cut length,
-        weight — and prices it for every way it could be made. No AI in the numbers, and every
+        Cost estimation from engineering drawings, for a manufacturing client. No AI in the
+        numbers.
+      more: >-
+        One part collects assembly drawings and the component data behind them. The costing
+        engine reads a vector PDF drawing of a sheet-metal part, measures it (outline, holes,
+        slots, bends, cut length, weight) and prices it for every way it could be made. Every
         value says whether it's verified, needs review, or can't be estimated, and why.
       stack: [Python, FastAPI, PyMuPDF, Shapely]
     - name: FinChart
-      kind: chart-pattern detection · computer vision & VLMs
+      kind: chart-pattern detection with computer vision and VLMs
       summary: >-
-        Chart-pattern detection for a securities firm. Computer vision finds candidate patterns
-        on price charts, a mathematical layer characterises their geometry, and a vision-language
-        model interprets what they mean — with human-in-the-loop annotation keeping the labels
-        honest.
+        Chart-pattern detection on price charts, for a securities firm.
+      more: >-
+        Computer vision finds candidate patterns, a mathematical layer characterises their
+        geometry, and a vision-language model interprets what they mean, with human-in-the-loop
+        annotation keeping the labels honest.
       stack: [Computer vision, Vision-language models, Python]
     - name: Virtual try-on
-      kind: generative imaging · fashion e-commerce
+      kind: generative imaging for fashion e-commerce
       summary: >-
-        Virtual try-on images for a fashion label's Shopify catalogue. The system analyses each
-        garment, generates try-on images for every size in one batch, checks their quality before
-        anything is published, and picks up where it left off if a sync is interrupted.
+        Virtual try-on images for a fashion label's Shopify catalogue, for every size in one
+        batch.
+      more: >-
+        The system analyses each garment, generates try-on images for every size in one batch,
+        checks their quality before anything is published, and picks up where it left off if a
+        sync is interrupted.
       stack: [Python, FastAPI, Gemini API, Shopify]
   visibility: public
   verification: user-provided
   sources:
     - "Kanan (self-reported role)"
-    - "Rootstock project documents (local, not public) — product-level summary approved by Kanan 2026-11-28"
+    - "Rootstock project documents (local, not public): product-level summary approved by Kanan 2026-11-28"
     - https://avsar.rootstocktech.co.in
     - https://iris.rootstocktech.co.in
 
 - id: unical-collaboration
-  organisation: Research collaboration — University of Calabria
+  organisation: "Research collaboration: University of Calabria"
   role: Co-author
-  period: "2025 →"
+  period: "since 2025"
   kind: research
   summary: >-
-    Two of my papers — SAFE-GUARD at IEEE CAI and the human–robot collaboration review in
-    Discover Robotics — are co-authored with Dr. Rashmi Chawla and Prof. Giancarlo Fortino,
-    whose group at DIMES, University of Calabria, works on emotion-aware human–robot
-    collaboration. I also built the website for their MUSIC4D project.
+    Two of my papers, SAFE-GUARD at IEEE CAI and the human-robot collaboration review in
+    Discover Robotics, are co-authored with Dr. Rashmi Chawla and Prof. Giancarlo Fortino, whose
+    group at DIMES, University of Calabria, works on emotion-aware human-robot collaboration. I
+    also built the website for their MUSIC4D project.
   visibility: public
   verification: verified
   sources:
@@ -120,19 +130,17 @@
 
 - id: rotaract
   organisation: Rotaract Club of Delhi Dynamic Leaders (RID 3011)
-  role: Secretary (2025–26) · Joint Secretary (2024–25)
-  period: "2024 → 2026"
+  role: Secretary (2025 to 2026), Joint Secretary (2024 to 2025)
+  period: "2024 to 2026"
   kind: leadership
   summary: >-
-    Two years on the club's board — first as Joint Secretary, then as Secretary. Initiatives
-    I've been part of include Eco Sevika, Project Unnati, and work with the Breast Cancer
-    Prevention Action Group.
+    Two years on the club's board, first as Joint Secretary, then as Secretary.
   reflection: >-
     Being Secretary taught me that most of leadership is the part nobody sees: the follow-up
-    message, the checklist, making sure the person who said yes actually knows where to be.
-    It also taught me that people show up for things they feel part of, not things they're
-    told about. I think about that more than I expected to when I'm designing anything that
-    a person has to use.
+    message, the checklist, making sure the person who said yes actually knows where to be. It
+    also taught me that people show up for things they feel part of, not things they're told
+    about. I think about that more than I expected to when I'm designing anything a person has
+    to use.
   initiatives: [Eco Sevika, Project Unnati, Breast Cancer Prevention Action Group]
   visibility: public
   verification: user-provided
@@ -140,18 +148,15 @@
 
 - id: theatre
   organisation: Theatre at IGDTUW
-  role: Led a street play (first year) · led a stage play (second year)
+  role: Led a street play (first year), led a stage play (second year)
   period: ""
   kind: community
   summary: >-
     In first year I led a street play and played Dora. In second year I led a stage play.
-    More on why that mattered in The Story.
   visibility: public
   verification: user-provided
   sources: ["Kanan (self-reported)"]
 
-# Participation details for NCC Air Wing haven't been confirmed yet.
-# Add role/years/what you did, then set visibility: public.
 - id: ncc-air-wing
   organisation: NCC Air Wing
   role: "[to be confirmed]"

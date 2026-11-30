@@ -1,0 +1,15 @@
+{
+  "name": "Kanan Mittal",
+  "short_name": "Kanan Mittal",
+  "description": "Research notebook of Kanan Mittal, undergraduate AI researcher at IGDTUW, Delhi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f5f0e6",
+  "theme_color": "#f5f0e6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

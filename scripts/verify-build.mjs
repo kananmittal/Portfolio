@@ -8,6 +8,7 @@
  *  3. nothing from private/ or other restricted material ended up in dist/
  *  4. no secret-looking strings (API keys, tokens, private keys)
  *  5. none of the generic portfolio clichés the brief rules out
+ *  6. search basics: title, description, canonical, og:image, valid JSON-LD, sitemap, robots
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -164,6 +165,37 @@ for (const f of htmlFiles) {
   for (const re of cliches) if (re.test(text)) warnings.push(`${rel(f)}: cliché "${text.match(re)[0]}" — rewrite it`);
 }
 
+// ── 6: search and link previews ─────────────────────────────────────────────
+// Every indexable page needs a title, a description and a canonical URL; structured data
+// must be valid JSON; the preview image and the sitemap must exist.
+const attr = (html, re) => html.match(re)?.[1];
+for (const f of htmlFiles) {
+  const html = fs.readFileSync(f, 'utf8');
+  if (/<meta name="robots" content="noindex/.test(html)) continue;
+  const title = attr(html, /<title>([^<]*)<\/title>/);
+  if (!title) errors.push(`${rel(f)}: missing <title>`);
+  else if (title.length > 65) warnings.push(`${rel(f)}: title is ${title.length} chars (search results cut at ~60)`);
+  const desc = attr(html, /<meta name="description" content="([^"]*)"/);
+  if (!desc) errors.push(`${rel(f)}: missing meta description`);
+  else if (desc.length > 165) warnings.push(`${rel(f)}: description is ${desc.length} chars (cut at ~160)`);
+  if (!/<link rel="canonical" href="https?:\/\//.test(html)) errors.push(`${rel(f)}: missing absolute canonical URL`);
+  const og = attr(html, /<meta property="og:image" content="([^"]+)"/);
+  if (!og) errors.push(`${rel(f)}: missing og:image (link previews)`);
+  else if (!resolveInternal(new URL(og).pathname).ok) errors.push(`${rel(f)}: og:image ${og} not in build`);
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      JSON.parse(json);
+    } catch {
+      errors.push(`${rel(f)}: structured data is not valid JSON`);
+    }
+  }
+}
+const sitemap = path.join(DIST, 'sitemap.xml');
+if (!fs.existsSync(sitemap)) errors.push('sitemap.xml missing');
+else if (!/<loc>https?:\/\/[^<]+<\/loc>/.test(fs.readFileSync(sitemap, 'utf8'))) errors.push('sitemap.xml has no absolute <loc>');
+const robots = path.join(DIST, 'robots.txt');
+if (!fs.existsSync(robots) || !/^Sitemap: https?:\/\//m.test(fs.readFileSync(robots, 'utf8'))) errors.push('robots.txt missing or has no Sitemap line');
+
 // ── report ──────────────────────────────────────────────────────────────────
 console.log(`verify: ${htmlFiles.length} pages, ${files.length} files checked (base ${BASE})`);
 for (const w of warnings) console.log(`  warn  ${w}`);
@@ -172,4 +204,4 @@ if (errors.length) {
   console.log(`\n${errors.length} problem(s). Fix before deploying.`);
   process.exit(1);
 }
-console.log('  ok    links, anchors, images, headings, privacy and secret checks all passed.');
+console.log('  ok    links, anchors, images, headings, search, privacy and secret checks all passed.');

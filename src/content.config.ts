@@ -57,7 +57,14 @@ const profile = defineCollection({
     portrait: image.optional(),
     links: z.array(link),
     cv: z.string().optional().default(''),
-    seo: z.object({ title: z.string(), description: z.string() }),
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
+      googleVerification: z.string().optional().default(''),
+      bingVerification: z.string().optional().default(''),
+    }),
   }),
 });
 

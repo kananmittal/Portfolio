@@ -9,18 +9,28 @@ import '@fontsource/ibm-plex-mono/500.css';
 import caveatBold from '@fontsource/caveat/files/caveat-latin-700-normal.woff2?url';
 import serifBody from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
 import '../styles/global.css';
-import { publicFileExists, withBase } from '../lib/site';
+import { imageSize, publicFileExists, withBase } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
+  /** Preview image under public/ (ideally 1200×630). */
   image?: string;
+  imageAlt?: string;
   skipLink?: string;
   bare?: boolean;
+  /** Keep this page out of search results (404, redirects). */
+  noindex?: boolean;
+  /** For og:type=profile. */
+  person?: { firstName: string; lastName: string };
+  /** Search Console / Bing Webmaster verification tokens. */
+  verification?: { google?: string; bing?: string };
 }
-const { title, description, image, skipLink = 'Skip to content', bare = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description, image, imageAlt, skipLink = 'Skip to content', bare = false, noindex = false, person, verification } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image && publicFileExists(image) ? new URL(withBase(image), Astro.site).href : undefined;
+const ogSize = ogImage && image ? await imageSize(image) : null;
+const siteName = person ? `${person.firstName} ${person.lastName}` : 'Kanan Mittal';
 ---
 
 <!doctype html>
@@ -31,18 +41,37 @@ const ogImage = image && publicFileExists(image) ? new URL(withBase(image), Astr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="author" content="Kanan Mittal" />
     <meta name="theme-color" content="#f5f0e6" />
     <meta name="color-scheme" content="light" />
+    <link rel="icon" href={withBase('favicon.ico')} sizes="48x48" />
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('site.webmanifest')} />
+    {!noindex && <link rel="sitemap" type="application/xml" href={withBase('sitemap.xml')} />}
     <link rel="preload" href={caveatBold} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifBody} as="font" type="font/woff2" crossorigin />
-    <meta property="og:type" content="profile" />
+    {verification?.google && <meta name="google-site-verification" content={verification.google} />}
+    {verification?.bing && <meta name="msvalidate.01" content={verification.bing} />}
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content={person ? 'profile' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {person && <meta property="profile:first_name" content={person.firstName} />}
+    {person && <meta property="profile:last_name" content={person.lastName} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && ogSize && <meta property="og:image:width" content={String(ogSize.width)} />}
+    {ogImage && ogSize && <meta property="og:image:height" content={String(ogSize.height)} />}
+    {ogImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {ogImage && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
     <meta name="generator" content={Astro.generator} />
     <script is:inline>
       // Motion only when JS runs and the reader hasn't asked for less of it.

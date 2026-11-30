@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { withBase } from '../lib/site';
 ---
 
-<Base title="Page not found: Kanan Mittal" description="This page doesn't exist." bare>
+<Base title="Page not found: Kanan Mittal" description="This page doesn't exist." bare noindex>
   <section class="sec full stop lost">
     <div class="col">
       <h1 class="h2">This page got torn out.</h1>
@@ -11,4 +11,8 @@ import { withBase } from '../lib/site';
       <p><a class="btn primary" href={withBase('/')}>Back to the first page</a></p>
     </div>
   </section>
+  <script is:inline define:vars={{ home: withBase('/') }}>
+    // The site used to live at /Portfolio/; send old links home instead of showing a 404.
+    if (home === '/' && /^\/portfolio(\/|$)/i.test(location.pathname)) location.replace('/' + location.hash);
+  </script>
 </Base>

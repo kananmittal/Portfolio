@@ -32,7 +32,7 @@ const updated = buildDate.toLocaleDateString('en-GB', { day: 'numeric', month: '
       <h3>{j.close.reachTitle}</h3>
       <p set:html={inline(j.close.reach)} />
       <div class="links">
-        {p.links.map((l, i) => <a class:list={['btn', i === p.links.length - 1 && 'primary']} href={l.url} rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+        {p.links.map((l, i) => <a class:list={['btn', i === p.links.length - 1 && 'primary']} href={l.url} rel="me noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
         {documents.map((d) => <a class="btn" href={withBase(d.data.file)}>{d.data.title}</a>)}
       </div>
     </div>

@@ -22,7 +22,7 @@ const nameWords = p.name.split(' ');
     <p class="meta rl">{j.hello.meta.map((m, i) => <Fragment>{i > 0 && <br />}{fill(m, vars)}</Fragment>)}</p>
     {intro.map((html) => <p class="body rl" set:html={html} />)}
     <div class="links rl">
-      {p.links.map((l, i) => <a class:list={['btn', i === 0 && 'primary']} href={l.url} rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+      {p.links.map((l, i) => <a class:list={['btn', i === 0 && 'primary']} href={l.url} rel="me noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
       {p.cv && publicFileExists(p.cv) && <a class="btn" href={withBase(p.cv)}>{j.close.cv}</a>}
     </div>
     <a class="handoff ink" data-beat="ink" data-order="10" href="#try"><Wipe shape="thread" dir="ttb" d={560} class="thread" /><span class="ln"><span>{j.hello.handoff}</span></span></a>

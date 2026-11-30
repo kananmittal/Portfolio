@@ -12,33 +12,97 @@ import Next from '../components/stops/Next.astro';
 import Story from '../components/stops/Story.astro';
 import People from '../components/stops/People.astro';
 import Close from '../components/stops/Close.astro';
-import { isPublic } from '../lib/site';
+import { buildDate, isPublic, publicFileExists, withBase } from '../lib/site';
 
 const profile = (await getEntry('profile', 'kanan'))!.data;
 const journey = (await getEntry('journey', 'site'))!.data;
 
-// Structured data so search engines can connect this page to the papers.
+// Structured data (schema.org): a ProfilePage about one Person, so search engines can
+// connect "Kanan Mittal" to this site, her profiles (sameAs) and her papers.
 const pubs = (await getCollection('publications')).filter((p) => isPublic(p) && p.data.status === 'published');
 const interests = (await getCollection('interests')).filter(isPublic).sort((a, b) => a.data.order - b.data.order);
+const rootstock = (await getCollection('experience')).find((e) => e.id === 'rootstock' && isPublic(e));
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const abs = (p: string) => new URL(withBase(p), Astro.site).href;
+const personId = `${siteUrl}#kanan`;
+const [firstName, ...rest] = profile.name.split(' ');
+const lastName = rest.join(' ');
+const portraitUrl = profile.portrait && publicFileExists(profile.portrait.src) ? abs(profile.portrait.src) : undefined;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  jobTitle: profile.role,
-  affiliation: { '@type': 'CollegeOrUniversity', name: profile.university },
-  address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
-  sameAs: profile.links.map((l) => l.url),
-  knowsAbout: interests.map((i) => i.data.title),
-  subjectOf: pubs.map((p) => ({
-    '@type': 'ScholarlyArticle',
-    headline: p.data.title,
-    datePublished: p.data.date ?? String(p.data.year),
-    ...(p.data.doi ? { sameAs: `https://doi.org/${p.data.doi}` } : {}),
-  })),
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: profile.name,
+      inLanguage: 'en-GB',
+      about: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}#profile`,
+      url: siteUrl,
+      name: profile.seo.title,
+      description: profile.seo.description,
+      inLanguage: 'en-GB',
+      isPartOf: { '@id': `${siteUrl}#website` },
+      mainEntity: { '@id': personId },
+      dateModified: buildDate.toISOString(),
+      ...(profile.seo.image && publicFileExists(profile.seo.image) ? { primaryImageOfPage: abs(profile.seo.image) } : {}),
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      givenName: firstName,
+      familyName: lastName,
+      // Some indexes (Crossref, IEEE) list her under the single name "Kanan".
+      alternateName: profile.givenName,
+      url: siteUrl,
+      ...(portraitUrl ? { image: portraitUrl } : {}),
+      description: profile.seo.description,
+      jobTitle: profile.role,
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: profile.university,
+        alternateName: profile.universityShort,
+        url: 'https://www.igdtuw.ac.in/',
+      },
+      ...(rootstock
+        ? {
+            worksFor: {
+              '@type': 'Organization',
+              name: rootstock.data.organisation,
+              ...(rootstock.data.links[0] ? { url: rootstock.data.links[0].url } : {}),
+            },
+          }
+        : {}),
+      address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'IN' },
+      sameAs: profile.links.map((l) => l.url),
+      knowsAbout: interests.map((i) => i.data.title),
+    },
+    ...pubs.map((p) => ({
+      '@type': 'ScholarlyArticle',
+      headline: p.data.title,
+      author: p.data.authors.map((a, i) => (i === p.data.me ? { '@id': personId } : { '@type': 'Person', name: a })),
+      datePublished: p.data.date ?? String(p.data.year),
+      isPartOf: { '@type': 'Periodical', name: p.data.venue },
+      ...(p.data.doi ? { sameAs: `https://doi.org/${p.data.doi}`, url: `https://doi.org/${p.data.doi}` } : {}),
+    })),
+  ],
 };
 ---
 
-<Base title={profile.seo.title} description={profile.seo.description} image={profile.portrait?.src} skipLink={journey.skipLink}>
+<Base
+  title={profile.seo.title}
+  description={profile.seo.description}
+  image={profile.seo.image ?? profile.portrait?.src}
+  imageAlt={profile.seo.imageAlt ?? profile.portrait?.alt}
+  skipLink={journey.skipLink}
+  person={{ firstName, lastName }}
+  verification={{ google: profile.seo.googleVerification, bing: profile.seo.bingVerification }}
+>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <Nav slot="nav" name={profile.name} label={journey.contentsLabel} items={journey.nav} />
   <Hello />

@@ -26,6 +26,7 @@ Markdown files, so updating it never means touching a component.
 - [Updating content](#updating-content) — papers, projects, story, people, courses, CV
 - [Photos, sketches and documents](#photos-sketches-and-documents)
 - [Deploying to GitHub Pages](#deploying-to-github-pages)
+- [Search and link previews](#search-and-link-previews)
 - [Checks](#checks)
 - [Privacy rules for this repository](#privacy-rules-for-this-repository)
 - [Digital Kanan](#digital-kanan)
@@ -240,13 +241,15 @@ automatically, so the same setup works for either repository name:
 | `kananmittal.github.io` | `https://kananmittal.github.io/` | `/` |
 | `portfolio` (or anything else) | `https://kananmittal.github.io/portfolio/` | `/portfolio` |
 
-**This site:** repository [`kananmittal/Portfolio`](https://github.com/kananmittal/Portfolio),
-published at **https://kananmittal.github.io/Portfolio/** (Pages source: GitHub Actions).
+**This site:** repository [`kananmittal/kananmittal.github.io`](https://github.com/kananmittal/kananmittal.github.io),
+published at **https://kananmittal.github.io/** (Pages source: GitHub Actions). It lived at
+`/Portfolio/` until 2026-11-30; `public/Portfolio/index.html` and the 404 page send old links
+to the new address, keeping any `#section` in the link.
 
 **Setting it up again from scratch** (e.g. on a new machine or a new repo):
 
 ```bash
-git remote add origin https://github.com/kananmittal/Portfolio.git
+git remote add origin https://github.com/kananmittal/kananmittal.github.io.git
 git push -u origin main
 ```
 
@@ -263,6 +266,39 @@ Re-run the workflow from the Actions tab if the first run happened before Pages 
 
 ---
 
+## Search and link previews
+
+What's built in:
+
+| Piece | Where |
+|---|---|
+| Title + description (name first, ≤60 / ≤160 chars) | `profile.yaml → seo` |
+| Canonical URL, `robots` meta, author | `src/layouts/Base.astro` |
+| Link-preview card (LinkedIn, WhatsApp, Slack, X): 1200×630 | `public/images/og/kanan-mittal.png`, set in `profile.yaml → seo.image` |
+| Structured data: `ProfilePage` → `Person` (with `sameAs` profiles, IGDTUW, interests) + each published paper as `ScholarlyArticle` | `src/pages/index.astro` |
+| `sitemap.xml` (with the portrait) and `robots.txt` | `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts` |
+| Icons for tabs, search results, phones' home screens | `public/favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `site.webmanifest` |
+| `rel="me"` on the GitHub / Scholar / LinkedIn buttons | `Hello.astro`, `Close.astro` |
+
+`npm run verify` fails the deploy if a page loses its title, description, canonical URL or
+preview image, if the structured data isn't valid JSON, or if the sitemap/robots go missing.
+
+**One-time setup (needs Kanan's own logins):**
+
+1. **Google Search Console** → Add property → *URL prefix* → `https://kananmittal.github.io/`
+   → verify with **HTML tag**. Paste only the `content="…"` token into
+   `profile.yaml → seo.googleVerification`, push, then press *Verify*.
+   Then *Sitemaps* → submit `sitemap.xml`, and *URL inspection* → *Request indexing*.
+2. **Bing Webmaster Tools** → *Import from Google Search Console* (covers Bing, DuckDuckGo
+   and Yahoo). Or use its meta-tag method with `seo.bingVerification`.
+3. Point every profile at the site: LinkedIn (Contact info → Website, and Featured),
+   Google Scholar (Edit → Homepage), GitHub (profile Website + README).
+
+**If the photo, role or university changes:** update `seo` in `profile.yaml` and regenerate
+the preview card (1200×630) so link previews don't go stale.
+
+---
+
 ## Checks
 
 | Check | How |
@@ -270,6 +306,7 @@ Re-run the workflow from the Actions tab if the first run happened before Pages 
 | Types & content schema | `npm run check` |
 | Build | `npm run build` |
 | Links, anchors, images, heading order, `lang` | `npm run verify` |
+| Search: title, description, canonical, preview image, JSON-LD, sitemap, robots | `npm run verify` |
 | Privacy: no `private/` files, no restricted product names, no emails/phone numbers | `npm run verify` |
 | Secrets: API keys, tokens, private keys | `npm run verify` |
 | Clichés the brief rules out ("passionate", "cutting-edge"…) | `npm run verify` (warnings) |

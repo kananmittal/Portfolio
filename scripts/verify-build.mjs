@@ -30,7 +30,9 @@ const walk = (dir) =>
     return d.isDirectory() ? walk(p) : [p];
   });
 const files = walk(DIST);
-const htmlFiles = files.filter((f) => f.endsWith('.html'));
+// Search-engine ownership files (e.g. Google's googleXXXX.html) aren't pages: one line, no markup.
+const isVerificationFile = (f) => /^(google[0-9a-f]+|BingSiteAuth)\.(html|xml)$/.test(path.basename(f));
+const htmlFiles = files.filter((f) => f.endsWith('.html') && !isVerificationFile(f));
 const rel = (f) => path.relative(DIST, f);
 
 // ── 1 & 2: links, anchors, images ────────────────────────────────────────────

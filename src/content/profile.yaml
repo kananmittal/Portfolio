@@ -66,8 +66,8 @@ kanan:
     # 1200×630 preview card under public/. Regenerate if the photo or role changes.
     image: images/og/kanan-mittal.png
     imageAlt: "Kanan Mittal, undergraduate researcher at IGDTUW, Delhi, with her photo."
-    # Search Console is verified with the file public/googlef5212e17a7c5533c.html
-    # (keep it, or Google un-verifies the site). These fields are only for the
+    # Google Search Console is verified by public/googlef5212e17a7c5533c.html and
+    # Bing Webmaster Tools by public/BingSiteAuth.xml. Keep both, or they un-verify. These fields are only for the
     # "HTML tag" method: paste just the content="..." token. Blank = no tag.
     googleVerification: ""
     bingVerification: ""
